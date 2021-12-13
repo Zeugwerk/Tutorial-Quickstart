@@ -4,6 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK UselessBoxSequenceAutomatic EXTENDS UselessBoxSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(UselessBoxStep.AutomaticBegin, UselessBoxStep.AutomaticEnd);
+  _timer : ZPlatform.Timer;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF(OnStart(_step)) THEN
@@ -103,12 +104,24 @@ REPEAT
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
       IF _step.OnEntry()
       THEN   
+        _timer.WaitAsync(1);
+      	_io.MagnetOn.Enable(FALSE);
+      END_IF
+      
+      Await2(obj1:=_actuator.CylinderY, obj2:=_timer, nextStep:=UselessBoxStep.AutomaticCylinderUp2);
+    
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    UselessBoxStep.AutomaticCylinderUp2:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN   
         _actuator.CylinderY.UpAsync(THIS^);     
       	_io.MagnetOn.Enable(FALSE);
       END_IF
       
       Await(obj1:=_actuator.CylinderY, nextStep:=UselessBoxStep.AutomaticBegin);
     
+	  
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     UselessBoxStep.AutomaticEnd:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)

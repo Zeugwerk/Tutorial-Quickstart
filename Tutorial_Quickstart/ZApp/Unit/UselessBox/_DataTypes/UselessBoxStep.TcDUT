@@ -23,7 +23,8 @@ TYPE UselessBoxStep :
   ,AutomaticCylinderYMoveUp
   ,AutomaticTransportXMoveLeft  
   ,AutomaticCylinderYMoveDown2
-  ,AutomaticMagnetOff  
+  ,AutomaticMagnetOff
+  ,AutomaticCylinderUp2
   ,AutomaticEnd
   
   ,GoHomeBegin
