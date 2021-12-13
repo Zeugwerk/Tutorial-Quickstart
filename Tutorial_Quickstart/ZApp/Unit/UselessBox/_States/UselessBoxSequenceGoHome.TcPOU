@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="UselessBoxSequenceGoHome" Id="{a9deddff-903f-4f12-a2ca-96fe0c6a345e}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK UselessBoxSequenceGoHome EXTENDS UselessBoxSequence IMPLEMENTS ZCore.ISequence
+VAR
+  _step : ZCore.Step(UselessBoxStep.GohomeBegin, UselessBoxStep.GohomeEnd);
+  _timer : ZPlatform.Timer;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF(OnStart(_step)) THEN
+  // init custom sequence variables here ...
+END_IF
+
+REPEAT
+  LogStep();
+
+  CASE _step.Index OF
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    UselessBoxStep.GoHomeBegin:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN
+	  	_alarming.Clear();
+        _timer.WaitAsync(5);
+	    _io.MagnetOn.Enable(FALSE);		
+		_io.ConveyorOn.Enable(TRUE);
+		_actuator.CylinderY.UpAsync(THIS^);
+		_axis.TransportX.MoveAbsoluteAsync(THIS^, 0, 10);
+	  END_IF
+      
+	  Await3(_actuator.CylinderY, _axis.TransportX, _timer, nextStep:=UselessBoxStep.GoHomeEnd);
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    UselessBoxStep.GoHomeEnd:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      _io.ConveyorOn.Enable(FALSE);	
+      SetBusy(FALSE);
+  
+  ELSE
+    Abort('sequence contains unhandled step');
+  END_CASE
+UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

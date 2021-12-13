@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="UselessBoxUnit" Id="{2d3324c2-1ab8-4b80-99f6-287d65ac5b3e}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Declaration of a distinct unit of this application
+FUNCTION_BLOCK UselessBoxUnit EXTENDS ZApplication.Unit IMPLEMENTS IUselessBox, ZAux.IStateMachineListener
+VAR
+  _equipment : UselessBoxEquipment(THIS^);
+  _data : UselessBoxData;
+  _com : REFERENCE TO UselessBoxCom;
+
+  _boot : UselessBoxSequenceBoot(THIS^);
+  _automatic : UselessBoxSequenceAutomatic(THIS^);
+  _stop : UselessBoxSequenceStop(THIS^);
+  _gohome : UselessBoxSequenceGoHome(THIS^);
+  _faultReaction : UselessBoxSequenceFaultReaction(THIS^);
+  
+  _statemachine : ZApplication.UnitStateMachine;
+END_VAR
+
+{attribute 'ZId' := 'b296fd1e-19a7-48a9-af5b-a51b8d353780'}]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Folder Name="StateMachineInterface" Id="{a2863c99-2f12-4bc4-a44f-f19cc806f095}" />
+    <Folder Name="UnitInterface" Id="{42e521a4-09aa-4285-a632-1f399a751452}" />
+    <Method Name="FB_init" Id="{f90342dc-e550-4e52-9365-55a5b484500a}">
+      <Declaration><![CDATA[METHOD FB_init : BOOL
+VAR_INPUT
+  bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
+  bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
+  parent : ZCore.IManagedObject; // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
+  identity : INT;  // identity of this unit, this is used for locking using a [Mutex](xref:ZPlatform.Mutex)
+  name : ZCore.ZString;  // name of this unit as it should show up in the logger
+  configdata : REFERENCE TO UselessBoxDataConfig;  // reference to the configuration data that is used during boot to configure the Units equipment
+  machinedata : REFERENCE TO UselessBoxDataMachine; // reference to the machine data that is used through most sequences of the unit (motor speed, axes positions, ...)
+  calibrationdata : REFERENCE TO UselessBoxDataCalibration;  // reference to calibration that is determined by calibration sequences of the unit (static offsets, shifts)
+  com : REFERENCE TO UselessBoxCom;  // reference to the communication interface that is used to control this Unit via ADS
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_name := name;
+
+// initialize local logger decorator
+_loggerDecorator.FB_init(bInitRetains, bInCopyCode, name, ZModuleProgram.Logger);
+_alarmingDecorator.FB_init(bInitRetains, bInCopyCode, name, ZModuleProgram.Alarming);
+
+// setup data
+_data.Config REF= configdata;
+_data.Machine REF= machinedata;
+_data.Calibration REF= calibrationdata;
+_com REF= com;
+
+// ------- sequence initialization, map sequences of this unit to the statemachine -------
+{attribute '__ZwPlcUnitInitSequenceImplementation__'} // Do not remove this attribute! It is used for code generation.
+_statemachine.SetSequence(ZApplication.UnitStateMachineState.Boot, _boot);
+_statemachine.SetSequence(ZApplication.UnitStateMachineState.FaultReaction, _faultReaction);
+_statemachine.SetSequence(ZApplication.UnitStateMachineState.Gohome, _gohome);
+_statemachine.SetSequence(ZApplication.UnitStateMachineState.Stop, _stop);
+_statemachine.SetSequence(ZApplication.UnitStateMachineState.Automatic, _automatic);
+
+_statemachine.SetName(_name);
+_statemachine.SetListener(THIS^);
+_statemachine.SetLogger(_loggerDecorator);
+
+// set initial state
+_statemachine.SetState(ZApplication.UnitStateMachineState.Boot);
+_statemachineIntrf := _statemachine;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ObserveCom" Id="{b48a1227-0024-4faf-b952-c74b92c278fe}">
+      <Declaration><![CDATA[/// This method takes care of monitoring and writing to the communication interface of the unit
+/// that can be accessed with ADS (e.g. from the HMI)
+METHOD PROTECTED ObserveCom]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// monitor _com for requested actions (e.g. start homing, start automatic mode, ...)
+ObserveRequest(_com.Subscribe.Request.Start, ZApplication.UnitStateMachineState.Automatic);
+ObserveRequest(_com.Subscribe.Request.Stop, ZApplication.UnitStateMachineState.Stop);
+ObserveRequest(_com.Subscribe.Request.Gohome, ZApplication.UnitStateMachineState.Gohome);
+
+// provide relevant information via ADS
+_com.Publish.Request.Stop := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Stop);
+_com.Publish.Request.Start := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Automatic);
+_com.Publish.Request.Gohome := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Gohome);
+
+_com.Publish.State := _stateMachine.State();
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStartTransitionFailed" Id="{a4af96f9-ee9e-4773-b49f-0bf33478394d}" FolderPath="StateMachineInterface\">
+      <Declaration><![CDATA[/// This method is called by a [Statemachine's startTransition method](xref:ZApplication.UnitStateMachine#startTransition)
+/// if a given transition was failed (e.g. the transition is not allowed according to the state diagram of the state machine).
+/// The State that was active previously in the StateMachine remains active and `requestedState` indicates which state transition
+/// was requested by the user.
+METHOD OnStartTransitionFailed
+VAR_INPUT
+  state : INT;  
+  requestedState : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStartTransitionSucceeded" Id="{dab7d1f9-ff65-4c40-8fce-1b751b22b6e2}" FolderPath="StateMachineInterface\">
+      <Declaration><![CDATA[/// This method is called by a [Statemachine's startTransition method](xref:ZApplication.UnitStateMachine#startTransition)
+/// if a given transition was successful. Please note, that at the time this event occurs, `state` still holds the
+/// state that was active before calling `startTransition`, there is still one more call to this `state` to allow it to 
+/// cleanup.
+METHOD OnStartTransitionSucceeded
+VAR_INPUT
+  state : INT;  
+  newState : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStateEntry" Id="{631d1828-0de2-4246-836d-7ad9517d40a7}" FolderPath="StateMachineInterface\">
+      <Declaration><![CDATA[/// This method is called after a transition succeeded, right before the [start method of a sequence](xref:ZAux#start) is called.
+/// The parameter `state` indicates the State that is active in the statemachine.
+METHOD OnStateEntry
+VAR_INPUT
+  state : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStateError" Id="{61366951-5557-4309-b92d-fd285d191108}" FolderPath="StateMachineInterface\">
+      <Declaration><![CDATA[/// This method is called after a sequence reported an error, but before the state machine starts its error handling.
+METHOD OnStateError
+VAR_INPUT
+  state : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStateExit" Id="{2e8aaff3-1991-4059-aff3-86a4cd48caa5}" FolderPath="StateMachineInterface\">
+      <Declaration><![CDATA[/// This method is called after a transition succeeded, right before the [stop method of a sequence](xref:ZAux#start) is called.
+/// The parameter `state` indicates the State that is active in the statemachine.
+METHOD OnStateExit
+VAR_INPUT
+  state : INT;  
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStateSuccess" Id="{8126a8ed-cfa1-4e4f-a3d3-69353837ddd9}" FolderPath="StateMachineInterface\">
+      <Declaration><![CDATA[/// This method if a State has been executed successfully.
+/// The parameter `state` indicates the State that is active in the statemachine.
+METHOD OnStateSuccess
+VAR_INPUT
+  state : INT;    
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

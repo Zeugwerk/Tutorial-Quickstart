@@ -1,0 +1,30 @@
+{
+  "name": "Tutorial_Quickstart.sln",
+  "plcprojects": [
+    {
+      "name": "Tutorial_Quickstart",
+      "version": "1.0.0.0",
+      "type": "App",
+      "zframework": {
+        "version": "0.8.1.80",
+        "references": [
+          "ZEquipmentBeckhoff",
+          "ZApplication",
+          "ZAux",
+          "ZCore",
+          "ZEquipment",
+          "ZPlatform"
+        ],
+        "hide": false
+      },
+      "system_references": {},
+      "bindings": {
+		  "cs": [
+			"UselessBoxCom", 
+			"ZApplication.AlarmingCom"
+		  ]
+	  }
+    }
+  ],
+  "repository": ""
+}

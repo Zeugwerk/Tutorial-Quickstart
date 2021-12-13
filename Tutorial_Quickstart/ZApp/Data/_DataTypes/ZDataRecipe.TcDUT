@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ZDataRecipe" Id="{bc6fbb97-fa61-4ff2-9588-7792dc30d690}">
+    <Declaration><![CDATA[TYPE ZDataRecipe :
+STRUCT
+  RecipeParam1 : LREAL;
+  RecipeParam2 : LREAL;
+  RecipeParam3 : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

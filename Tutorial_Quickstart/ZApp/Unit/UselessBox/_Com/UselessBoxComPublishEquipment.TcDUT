@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="UselessBoxComPublishEquipment" Id="{e656e35e-c902-4da0-b93f-6f3e0204bfbd}">
+    <Declaration><![CDATA[TYPE UselessBoxComPublishEquipment :
+STRUCT
+
+{region "TransportX : Axis"}
+  TransportX : ZApplication.AxisComPublish;
+  {attribute 'ZId' := 'e83772ec-58b4-4f30-b8fb-1d0c4a21c70f'}
+{endregion}
+
+{region "CylinderY : ActuatorDigital"}
+  CylinderY : ZApplication.ActuatorDigitalComPublish;
+  {attribute 'ZId' := '7080a48e-fcd5-4d16-aa6f-ba8b7d442901'}
+{endregion}
+
+{region "MagnetOn : Digital"}
+  MagnetOn : ZApplication.DigitalComPublish;
+  {attribute 'ZId' := '3a8586d6-c4ac-4a61-8fad-d838c9189257'}
+{endregion}
+
+{region "LimitSwitchLeft : Digital"}
+  LimitSwitchLeft : ZApplication.DigitalComPublish;
+  {attribute 'ZId' := '20d7c48f-46f1-458e-87d0-d4cb18641d60'}
+{endregion}
+
+{region "LimitSwitchRight : Digital"}
+  LimitSwitchRight : ZApplication.DigitalComPublish;
+  {attribute 'ZId' := '8352223f-9cc2-430e-8e62-6fd0baa995d0'}
+{endregion}
+
+{region "ConveyorOn : Digital"}
+  ConveyorOn : ZApplication.DigitalComPublish;
+  {attribute 'ZId' := '4759e894-8402-4043-9f7f-8a4df750482b'}
+{endregion}
+	 
+  CylinderYIsDown : ZApplication.DigitalComPublish;
+  CylinderYIsUp : ZApplication.DigitalComPublish;
+  CylinderYMoveDown : ZApplication.DigitalComPublish;
+  CylinderYMoveUp : ZApplication.DigitalComPublish;		 
+
+{attribute '__ZwPlcUnitComDeclaration__'} // Do not remove this attribute! It is used for code generation.
+
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

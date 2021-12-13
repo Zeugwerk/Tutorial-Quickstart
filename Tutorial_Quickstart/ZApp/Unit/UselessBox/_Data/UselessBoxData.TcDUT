@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="UselessBoxData" Id="{5eb8cc7f-b20c-4384-a71c-0f2f6806aa9a}">
+    <Declaration><![CDATA[/// container for all data that are used by the unit
+TYPE UselessBoxData :
+STRUCT
+  Config : REFERENCE TO UselessBoxDataConfig; // data required for booting the unit (axes configuration, simulation, parameters that have to be written in PREOP, ...)
+  Machine : REFERENCE TO UselessBoxDataMachine; // speeds, positions, ...
+  Calibration : REFERENCE TO UselessBoxDataCalibration; // offsets, shifts of nominal to actual values
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>
