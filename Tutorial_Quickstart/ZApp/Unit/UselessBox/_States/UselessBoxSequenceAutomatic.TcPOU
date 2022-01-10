@@ -23,10 +23,10 @@ REPEAT
 	  	_io.ConveyorOn.Enable(TRUE);
       END_IF
 	  
-	  IF _io.LimitSwitchRight.IsEnabled()
-	  THEN
-	  	_step.SetNext(UselessBoxStep.AutomaticConveyorStop);
-	  END_IF
+      IF _io.LimitSwitchRight.IsEnabled()
+      THEN
+        _step.SetNext(UselessBoxStep.AutomaticConveyorStop);
+      END_IF
 
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     UselessBoxStep.AutomaticConveyorStop:
@@ -81,7 +81,6 @@ REPEAT
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     UselessBoxStep.AutomaticTransportXMoveLeft:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
-	
       IF _step.OnEntry()
       THEN        
         _axis.TransportX.MoveAbsoluteAsync(THIS^, -3.1, 10);

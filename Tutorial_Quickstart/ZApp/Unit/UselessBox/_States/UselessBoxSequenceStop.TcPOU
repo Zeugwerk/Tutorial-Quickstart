@@ -20,10 +20,10 @@ REPEAT
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
       IF _step.OnEntry()
       THEN
-      	_io.ConveyorOn.Enable(FALSE);
-		_axis.TransportX.StopAsync(THIS^);
-		_actuator.CylinderY.StopAsync();	
-	  END_IF
+        _io.ConveyorOn.Enable(FALSE);
+        _axis.TransportX.StopAsync(THIS^);
+        _actuator.CylinderY.StopAsync();	
+      END_IF
       
       Await2(_actuator.CylinderY, _axis.TransportX, nextStep:=UselessBoxStep.StopEnd);
 
