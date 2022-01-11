@@ -28,7 +28,7 @@ TYPE UselessBoxStep :
   ,AutomaticEnd
   
   ,GoHomeBegin
-  ,GoHomeGoHomeStop
+  ,GoHomePositionAxis
   ,GoHomeEnd 
   
   ,FaultReactionBegin
