@@ -19,16 +19,10 @@ VAR_INPUT
   com : REFERENCE TO ApplicationComPublish;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[
-ZModuleProgram.LoggerFile.SetLevel(ZCore.LogLevel.Trace);
-ZModuleProgram.Logger.AddLogger(ZModuleProgram.LoggerFile);        
-{attribute '__ZwPlcAppZComModuleContext__'} // Do not remove this attribute! It is used for code generation.
-
-SetBootSequence(_boot);
+        <ST><![CDATA[SetBootSequence(_boot);
 SetBootFaultSequence(_bootFault);
 SetRunningSequence(_running);
 ]]></ST>
-
       </Implementation>
     </Method>
   </POU>
