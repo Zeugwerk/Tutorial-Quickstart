@@ -14,21 +14,21 @@ VAR
 
   // object that is used for handling alarms (messages for operators) in the framework
   Alarming : ZApplication.Alarming(App, datetime := Datetime, com := ZGlobal.Com.Alarming);
-
-  // monitoring objects for units that records messages that can be read from a none PLC context (e.g. HMI)
-  LoggerHmi : ZApplication.AdsMessages(App, datetime := Datetime, com := ZGlobal.Com.Messages);
+     
   LoggerFile : ZAux.LoggerFile7FF(App, datetime := Datetime, filePath:='C:\zgwk\logs\messages.log', target:='');
   Logger : ZAux.Logging;
+
+{attribute '__ZwPlcAppZComModuleContext__'} // Do not remove this attribute! It is used for code generation.
 
 {region "UselessBox"}
 {undefine RunInSeparateProgram}
 {IF NOT (defined (UselessBox_disabled)) AND NOT (defined (RunInSeparateProgram))}
   UselessBox : UselessBoxUnit(name := 'UselessBox', // name of the unit (for logging)
-					  parent := App, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
-						configdata := ZGlobal.Data.Config.UselessBox,
-						machinedata := ZGlobal.Data.Machine.UselessBox,
-						calibrationdata := ZGlobal.Data.Calibration.UselessBox,
-						com := ZGlobal.Com.Unit.UselessBox);
+                              parent := App, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
+                              configdata := ZGlobal.Data.Config.UselessBox,configdata := ZGlobal.Data.Config.UselessBox,
+                              machinedata := ZGlobal.Data.Machine.UselessBox,machinedata := ZGlobal.Data.Machine.UselessBox,
+                              calibrationdata := ZGlobal.Data.Calibration.UselessBox,
+                              com := ZGlobal.Com.Unit.UselessBox);com := ZGlobal.Com.Unit.UselessBox);
   {attribute 'section' := '__ZwPlcUnitProgramDeclaration__'}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {END_IF}
