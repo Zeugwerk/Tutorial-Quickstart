@@ -32,8 +32,9 @@ VAR_INPUT
   name : ZCore.ZString;  // name of this unit as it should show up in the logger
   configdata : REFERENCE TO UselessBoxDataConfig;  // reference to the configuration data that is used during boot to configure the Units equipment
   machinedata : REFERENCE TO UselessBoxDataMachine; // reference to the machine data that is used through most sequences of the unit (motor speed, axes positions, ...)
-  calibrationdata : REFERENCE TO UselessBoxDataCalibration;  // reference to calibration that is determined by calibration sequences of the unit (static offsets, shifts)
   com : REFERENCE TO UselessBoxCom;  // reference to the communication interface that is used to control this Unit via ADS
+
+{attribute '__ZwPlcUnitConstructData__'} // Do not remove this attribute! It is used for code generation.
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_name := name;
@@ -45,8 +46,9 @@ _alarmingDecorator.FB_init(bInitRetains, bInCopyCode, name, ZModuleProgram.Alarm
 // setup data
 _data.Config REF= configdata;
 _data.Machine REF= machinedata;
-_data.Calibration REF= calibrationdata;
 _com REF= com;
+
+{attribute '__ZwPlcUnitConstructData__'} // Do not remove this attribute! It is used for code generation.
 
 // ------- sequence initialization, map sequences of this unit to the statemachine -------
 {attribute '__ZwPlcUnitInitSequenceImplementation__'} // Do not remove this attribute! It is used for code generation.

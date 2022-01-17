@@ -34,12 +34,6 @@
     <Compile Include="ZApp\Data\_DataTypes\ZDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Data\_DataTypes\ZDataCalibration.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\Data\_DataTypes\ZDataRecipe.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="ZApp\Unit\UselessBox\IUselessBox.TcIO">
       <SubType>Code</SubType>
     </Compile>

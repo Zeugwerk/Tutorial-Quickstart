@@ -5,8 +5,9 @@
 STRUCT
   Config : ZDataConfig;
   Machine : ZDataMachine;
-  Calibration : ZDataCalibration;
-  Recipe : ZDataRecipe;
+
+{attribute '__ZwPlcAppDataModuleContext__'} // Do not remove this attribute! It is used for code generation.  
+  
 END_STRUCT
 END_TYPE
 ]]></Declaration>
