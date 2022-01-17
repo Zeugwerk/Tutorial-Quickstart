@@ -6,7 +6,7 @@
       "version": "1.0.0.0",
       "type": "App",
       "zframework": {
-        "version": "0.8.2.8",
+        "version": "0.8.2.9",
         "references": [
           "ZApplication",
           "ZAux",
@@ -25,5 +25,5 @@
       }
     }
   ],
-  "repository": ""
+  "repositories": []
 }

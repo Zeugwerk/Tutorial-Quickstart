@@ -31,9 +31,11 @@ END_IF
   TransportX.SetName(name:='TransportX');
   TransportX.SetSimulation(on:=_parent._data.Config.Simulated);
   _axisbridge.AddAxisPlcOpenMc(TransportX, publish := _parent._com.Publish.Equipment.TransportX, subscribe := _parent._com.Subscribe.Equipment.TransportX);
+
   {region "UserInitCode"}
   // put your individual init code for this Actuator here
   {endregion}
+
   {attribute 'ZId' := 'e83772ec-58b4-4f30-b8fb-1d0c4a21c70f'}
 {endregion}
 
