@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="ZAppSequenceBoot" Id="{c4cdc74a-19bb-4ff2-9bb0-e4bd3343a925}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK ZAppSequenceBoot EXTENDS ZApplication.Sequence IMPLEMENTS ZCore.ISequence
+    <Declaration><![CDATA[FUNCTION_BLOCK ZAppSequenceBoot EXTENDS ZAppSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(ZAppStep.BootBegin, ZAppStep.BootEnd);
 END_VAR]]></Declaration>
@@ -94,20 +94,6 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
 {endregion}
 
 {attribute '__ZwPlcUnitLoadDefaultDataInitialization__'} // Do not remove this attribute! It is used for code generation.]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="StepDecoded" Id="{6d50cfa6-8cad-44ab-b152-118af9329fd8}">
-      <Declaration><![CDATA[METHOD StepDecoded : ZCore.ZString
-VAR_INPUT
-  stepIndex : INT;
-END_VAR
-VAR_INST
-  _stepIndexDecoded : ZAppStep;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_stepIndexDecoded := stepIndex;
-StepDecoded := TO_STRING(_stepIndexDecoded);]]></ST>
       </Implementation>
     </Method>
   </POU>
