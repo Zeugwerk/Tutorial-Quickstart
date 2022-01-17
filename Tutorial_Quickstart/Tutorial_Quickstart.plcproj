@@ -67,9 +67,6 @@
     <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxData.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxDataCalibration.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
