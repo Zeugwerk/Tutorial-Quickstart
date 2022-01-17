@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="ZAppSequenceBootFault" Id="{6aba7093-d16b-4610-8f1b-29f4788be3be}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ZAppSequenceBootFault EXTENDS ZApplication.Sequence IMPLEMENTS ZCore.ISequence
+VAR
+  _step : ZCore.Step(ZAppStep.BootFaultBegin, ZAppStep.BootFaultEnd);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF OnStart(_step)
+THEN
+  // init custom sequence variables here ...
+END_IF
+
+REPEAT
+  LogStep();
+
+  CASE _step.Index OF
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    ZAppStep.BootFaultBegin:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+        _step.SetNext(ZAppStep.BootFaultEnd);
+      
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    ZAppStep.BootFaultEnd:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      SetBusy(FALSE);
+      
+  ELSE
+    Abort('sequence contains unhandled step');
+  END_CASE
+UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
+    </Implementation>
+    <Method Name="StepDecoded" Id="{7a66a427-a9af-46f7-b448-055eec9972ea}">
+      <Declaration><![CDATA[METHOD StepDecoded : ZCore.ZString
+VAR_INPUT
+  stepIndex : INT;
+END_VAR
+VAR_INST
+  _stepIndexDecoded : ZAppStep;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_stepIndexDecoded := stepIndex;
+StepDecoded := TO_STRING(_stepIndexDecoded);]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

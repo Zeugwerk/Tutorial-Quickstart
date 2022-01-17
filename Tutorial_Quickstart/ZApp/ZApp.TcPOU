@@ -3,62 +3,26 @@
   <POU Name="ZApp" Id="{5c4630db-f8bb-4420-b8db-69f8608a07ba}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ZApp EXTENDS ZApplication.Application
 VAR
-  _isCommissioning : BOOL := FALSE;
+  _boot : ZAppSequenceBoot;
+  _bootFault : ZAppSequenceBootFault;
+  _running : ZAppSequenceRunning;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="Initialize" Id="{750481e3-f2a1-421a-8b10-90e3961b3d25}">
-      <Declaration><![CDATA[METHOD Initialize
+    <Method Name="FB_init" Id="{b75cf818-75c4-401a-b032-332c8c2e06de}">
+      <Declaration><![CDATA[METHOD FB_init : BOOL
 VAR_INPUT
-END_VAR
-]]></Declaration>
+  bInitRetains : BOOL; /// if TRUE, the retain variables are initialized (warm start / cold start)
+  bInCopyCode : BOOL; /// if TRUE, the instance afterwards gets moved into the copy code (online change)
+  name : ZCore.ZString;
+  com : REFERENCE TO ApplicationComPublish;
+END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[ZModuleProgram.LoggerFile.SetLevel(ZCore.LogLevel.Trace);
-ZModuleProgram.Logger.AddLogger(ZModuleProgram.LoggerFile);
-
-ZModuleProgram.LoggerHmi.SetLevel(ZCore.LogLevel.Info);
-ZModuleProgram.Logger.AddLogger(ZModuleProgram.LoggerHmi);
-
-ZModuleProgram.Logger.Info('initialized application');]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsCommissioning" Id="{a3ea03ec-ee5f-4d37-b289-be135ee49366}">
-      <Declaration><![CDATA[/// Specified whether the application should run in commissioning mode or not
-/// By default this affects only persistent data that is reset to default mode if
-/// commissioning is enabled.
-/// (see [loadDefaultData](xref:ZApplication.Application#loadDefaultData)). 
-///
-/// Override this method to  implement the behavior for your application. Here some ideas
-/// * A hardware switch that decides whether commissioning should be used or not?
-/// * Pushing a button during restart might enable commissioning mode?
-/// * No bootdata at startup means comissioning is active? 
-/// * Commissioning is always active (e.g. default data is loaded on each boot) - default by Zeugwerk Creator
-METHOD  IsCommissioning : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsCommissioning := TRUE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="LoadDefaultData" Id="{fa9633c4-76dc-4ebb-990b-7115ef78f212}">
-      <Declaration><![CDATA[/// This method is called when the PLC is started, but only if commissioning is active (see [Application](xref:ZApplication.Application#isCommissioning).
-/// Implement this method to provide a sane data for commissioning.
-/// If the Zeugwerk Creator is used some data configuration data that is needed for proper booting (i.e. simulation flags)
-/// are filled in automatically.
-METHOD FINAL LoadDefaultData]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[
-{region "UselessBox"}
-  {IF NOT (defined (UselessBox_disabled))}
-  ZGlobal.Data.Config.UselessBox.Simulated := TRUE;
-  {region "UserInitCode"}
-  // put your individual init code for this unit here
-  {endregion}
-  {END_IF}
-  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
-{endregion}
-
-{attribute '__ZwPlcUnitDataConfigInitialization__'} // Do not remove this attribute! It is used for code generation.]]></ST>
+        <ST><![CDATA[SetBootSequence(_boot);
+SetBootFaultSequence(_bootFault);
+SetRunningSequence(_running);
+]]></ST>
       </Implementation>
     </Method>
   </POU>
