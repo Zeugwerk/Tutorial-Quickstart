@@ -45,6 +45,11 @@
               <Attribute Name="Simulated" AttributeDataType="xs:string">
                 <Value>Indeterminate</Value>
               </Attribute>
+              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
+                <Description>Shall the Unit Logger be added to the I/O.</Description>
+                <DefaultValue>true</DefaultValue>
+                <Value>True</Value>
+              </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
                 <Description>PLC Type of the I/O</Description>
                 <Value>DigitalOutput</Value>
@@ -52,11 +57,6 @@
               <Attribute Name="IoTest" AttributeDataType="xs:boolean">
                 <Description>Should the IO be added to the iobridge for I/O Test purposes on an HMI</Description>
                 <DefaultValue>false</DefaultValue>
-                <Value>True</Value>
-              </Attribute>
-              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
-                <Description>Shall the Unit Logger be added to the I/O.</Description>
-                <DefaultValue>true</DefaultValue>
                 <Value>True</Value>
               </Attribute>
               <Attribute Name="DigitalIo" AttributeDataType="xs:string">
@@ -174,6 +174,11 @@
               <Attribute Name="Simulated" AttributeDataType="xs:string">
                 <Value>Indeterminate</Value>
               </Attribute>
+              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
+                <Description>Shall the Unit Logger be added to the I/O.</Description>
+                <DefaultValue>true</DefaultValue>
+                <Value>True</Value>
+              </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
                 <Description>PLC Type of the I/O</Description>
                 <Value>DigitalInput</Value>
@@ -181,11 +186,6 @@
               <Attribute Name="IoTest" AttributeDataType="xs:boolean">
                 <Description>Should the IO be added to the iobridge for I/O Test purposes on an HMI</Description>
                 <DefaultValue>false</DefaultValue>
-                <Value>True</Value>
-              </Attribute>
-              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
-                <Description>Shall the Unit Logger be added to the I/O.</Description>
-                <DefaultValue>true</DefaultValue>
                 <Value>True</Value>
               </Attribute>
               <Attribute Name="DigitalIo" AttributeDataType="xs:string">
@@ -303,6 +303,11 @@
               <Attribute Name="Simulated" AttributeDataType="xs:string">
                 <Value>Indeterminate</Value>
               </Attribute>
+              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
+                <Description>Shall the Unit Logger be added to the I/O.</Description>
+                <DefaultValue>true</DefaultValue>
+                <Value>True</Value>
+              </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
                 <Description>PLC Type of the I/O</Description>
                 <Value>DigitalInput</Value>
@@ -310,11 +315,6 @@
               <Attribute Name="IoTest" AttributeDataType="xs:boolean">
                 <Description>Should the IO be added to the iobridge for I/O Test purposes on an HMI</Description>
                 <DefaultValue>false</DefaultValue>
-                <Value>True</Value>
-              </Attribute>
-              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
-                <Description>Shall the Unit Logger be added to the I/O.</Description>
-                <DefaultValue>true</DefaultValue>
                 <Value>True</Value>
               </Attribute>
               <Attribute Name="DigitalIo" AttributeDataType="xs:string">
@@ -432,6 +432,11 @@
               <Attribute Name="Simulated" AttributeDataType="xs:string">
                 <Value>Indeterminate</Value>
               </Attribute>
+              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
+                <Description>Shall the Unit Logger be added to the I/O.</Description>
+                <DefaultValue>true</DefaultValue>
+                <Value>True</Value>
+              </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
                 <Description>PLC Type of the I/O</Description>
                 <Value>DigitalOutput</Value>
@@ -439,11 +444,6 @@
               <Attribute Name="IoTest" AttributeDataType="xs:boolean">
                 <Description>Should the IO be added to the iobridge for I/O Test purposes on an HMI</Description>
                 <DefaultValue>false</DefaultValue>
-                <Value>True</Value>
-              </Attribute>
-              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
-                <Description>Shall the Unit Logger be added to the I/O.</Description>
-                <DefaultValue>true</DefaultValue>
                 <Value>True</Value>
               </Attribute>
               <Attribute Name="DigitalIo" AttributeDataType="xs:string">
@@ -561,6 +561,10 @@
               <Attribute Name="Simulated" AttributeDataType="xs:string">
                 <Value>Indeterminate</Value>
               </Attribute>
+              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
+                <Description>Shall the Unit Logger be added to the I/O.</Description>
+                <DefaultValue>true</DefaultValue>
+              </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
                 <Description>PLC Type of the Actuator</Description>
                 <Value>ActuatorDigitalBiLsPlusMinus</Value>
@@ -607,7 +611,7 @@
                   </Attribute>
                   <Attribute Name="Simulation" AttributeDataType="xs:double">
                     <Description>Simulated move duration</Description>
-                    <Value>3</Value>
+                    <Value>1</Value>
                   </Attribute>
                   <Attribute Name="SimulationUncertainty" AttributeDataType="xs:double">
                     <Description>Random range of simulation time in percent</Description>
@@ -638,7 +642,7 @@
                   </Attribute>
                   <Attribute Name="Simulation" AttributeDataType="xs:double">
                     <Description>Simulated move duration</Description>
-                    <Value>3</Value>
+                    <Value>1</Value>
                   </Attribute>
                   <Attribute Name="SimulationUncertainty" AttributeDataType="xs:double">
                     <Description>Random range of simulation time in percent</Description>
@@ -659,8 +663,12 @@
               <Attribute Name="Simulated" AttributeDataType="xs:string">
                 <Value>Indeterminate</Value>
               </Attribute>
+              <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
+                <Description>Shall the Unit Logger be added to the I/O.</Description>
+                <DefaultValue>true</DefaultValue>
+              </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
-                <Description>PLC Type of the Actuator</Description>
+                <Description>PLC Type of the Axis</Description>
                 <Value>AxisPlcOpenMc</Value>
               </Attribute>
               <Attribute Name="AxisTest" AttributeDataType="xs:boolean">
@@ -669,6 +677,19 @@
                 <Value>True</Value>
               </Attribute>
               <Attribute Name="AxisPlcOpenMc" AttributeDataType="xs:string" />
+              <Attribute Name="AxisStepperEL7031" AttributeDataType="xs:string">
+                <Attribute Name="EthercatSlave" AttributeDataType="" RefAttributeType="">
+                  <Description>Type description of the coresponding mirror object 'AxisStepperEL7031.EthercatSlave'</Description>
+                  <Value></Value>
+                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
+                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentFieldbusDevice</Value>
+                  </Attribute>
+                  <Attribute Name="Type" AttributeDataType="xs:string">
+                    <Value>EthercatSlave</Value>
+                  </Attribute>
+                </Attribute>
+              </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
@@ -748,60 +769,10 @@
     </InterfaceClass>
     <InterfaceClass Name="ModuleAssignment" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint" />
   </InterfaceClassLib>
-  <RoleClassLib Name="AutomationMLBaseRoleClassLib">
-    <Description>Automation Markup Language base role class library</Description>
-    <Version>2.2.5</Version>
-    <RoleClass Name="AutomationMLBaseRole">
-      <RoleClass Name="Group" RefBaseClassPath="AutomationMLBaseRole">
-        <Attribute Name="AssociatedFacet" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/AssociatedFacet" />
-      </RoleClass>
-      <RoleClass Name="Facet" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Resource" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Product" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Process" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Structure" RefBaseClassPath="AutomationMLBaseRole">
-        <RoleClass Name="ProductStructure" RefBaseClassPath="Structure" />
-        <RoleClass Name="ProcessStructure" RefBaseClassPath="Structure" />
-        <RoleClass Name="ResourceStructure" RefBaseClassPath="Structure" />
-      </RoleClass>
-      <RoleClass Name="ExternalData" RefBaseClassPath="AutomationMLBaseRole" />
-    </RoleClass>
-  </RoleClassLib>
-  <RoleClassLib Name="AutomationMLCSRoleClassLib">
-    <Description>Automation Markup Language Control Industry Role Class Library</Description>
-    <Version>2.3.0</Version>
-    <RoleClass Name="ControlEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
-      <RoleClass Name="Communication" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="ControlHardware" RefBaseClassPath="ControlEquipment">
-        <RoleClass Name="PC" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="IPC" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="EmbeddedDevice" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="Handheld" RefBaseClassPath="ControlHardware" />
-      </RoleClass>
-      <RoleClass Name="Sensor" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="Actuator" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="Controller" RefBaseClassPath="ControlEquipment">
-        <RoleClass Name="PLC" RefBaseClassPath="Controller" />
-        <RoleClass Name="NC" RefBaseClassPath="Controller" />
-        <RoleClass Name="RC" RefBaseClassPath="Controller" />
-        <RoleClass Name="PAC" RefBaseClassPath="Controller" />
-      </RoleClass>
-    </RoleClass>
-  </RoleClassLib>
-  <RoleClassLib Name="AutomationMLDMIRoleClassLib">
-    <Description>Automation Markup Language  Discrete Manufacturing Industry Role Class Library</Description>
-    <Version>2.4.0</Version>
-    <RoleClass Name="DiscManufacturingEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
-      <RoleClass Name="Transport" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Storage" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Fixture" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Gate" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Robot" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Tool" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Carrier" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Machine" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="StaticObject" RefBaseClassPath="DiscManufacturingEquipment" />
-    </RoleClass>
+  <RoleClassLib Name="ZRoleClassLib">
+    <Version>1.0.0</Version>
+    <RoleClass Name="ZObject" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
+    <RoleClass Name="ZEquipment" RefBaseClassPath="AutomationMLCSRoleClassLib/ControlEquipment" />
   </RoleClassLib>
   <RoleClassLib Name="AutomationMLExtendedRoleClassLib">
     <Version>2.7.0</Version>
@@ -848,10 +819,60 @@
     <RoleClass Name="Loader" RefBaseClassPath="AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Storage" />
     <RoleClass Name="Unloader" RefBaseClassPath="AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Storage" />
   </RoleClassLib>
-  <RoleClassLib Name="ZRoleClassLib">
-    <Version>1.0.0</Version>
-    <RoleClass Name="ZObject" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
-    <RoleClass Name="ZEquipment" RefBaseClassPath="AutomationMLCSRoleClassLib/ControlEquipment" />
+  <RoleClassLib Name="AutomationMLDMIRoleClassLib">
+    <Description>Automation Markup Language  Discrete Manufacturing Industry Role Class Library</Description>
+    <Version>2.4.0</Version>
+    <RoleClass Name="DiscManufacturingEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
+      <RoleClass Name="Transport" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Storage" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Fixture" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Gate" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Robot" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Tool" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Carrier" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Machine" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="StaticObject" RefBaseClassPath="DiscManufacturingEquipment" />
+    </RoleClass>
+  </RoleClassLib>
+  <RoleClassLib Name="AutomationMLCSRoleClassLib">
+    <Description>Automation Markup Language Control Industry Role Class Library</Description>
+    <Version>2.3.0</Version>
+    <RoleClass Name="ControlEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
+      <RoleClass Name="Communication" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="ControlHardware" RefBaseClassPath="ControlEquipment">
+        <RoleClass Name="PC" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="IPC" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="EmbeddedDevice" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="Handheld" RefBaseClassPath="ControlHardware" />
+      </RoleClass>
+      <RoleClass Name="Sensor" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="Actuator" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="Controller" RefBaseClassPath="ControlEquipment">
+        <RoleClass Name="PLC" RefBaseClassPath="Controller" />
+        <RoleClass Name="NC" RefBaseClassPath="Controller" />
+        <RoleClass Name="RC" RefBaseClassPath="Controller" />
+        <RoleClass Name="PAC" RefBaseClassPath="Controller" />
+      </RoleClass>
+    </RoleClass>
+  </RoleClassLib>
+  <RoleClassLib Name="AutomationMLBaseRoleClassLib">
+    <Description>Automation Markup Language base role class library</Description>
+    <Version>2.2.5</Version>
+    <RoleClass Name="AutomationMLBaseRole">
+      <RoleClass Name="Group" RefBaseClassPath="AutomationMLBaseRole">
+        <Attribute Name="AssociatedFacet" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/AssociatedFacet" />
+      </RoleClass>
+      <RoleClass Name="Facet" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Resource" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Product" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Process" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Structure" RefBaseClassPath="AutomationMLBaseRole">
+        <RoleClass Name="ProductStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ProcessStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ResourceStructure" RefBaseClassPath="Structure" />
+      </RoleClass>
+      <RoleClass Name="ExternalData" RefBaseClassPath="AutomationMLBaseRole" />
+    </RoleClass>
   </RoleClassLib>
   <RoleClassLib Name="CommunicationRoleClassLib">
     <Description>AutomationML Communication Role Class Library</Description>
@@ -982,6 +1003,12 @@
     <RoleClass Name="NodeBusExtension" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
     <RoleClass Name="CommunicationInterfaceBusExtension" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
   </RoleClassLib>
+  <AttributeTypeLib Name="ZAttributeTypeLib">
+    <Version>1.0.0</Version>
+    <AttributeType Name="ZObjectRelation" AttributeDataType="xs:string">
+      <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
+    </AttributeType>
+  </AttributeTypeLib>
   <AttributeTypeLib Name="AutomationMLBaseAttributeTypeLib">
     <Description>Standard Automation Markup Language Attribute Type Library</Description>
     <Version>1.0</Version>
@@ -1007,11 +1034,5 @@
     <AttributeType Name="AssociatedValue" />
     <AttributeType Name="MIMEType" AttributeDataType="xs:string" />
     <AttributeType Name="DocLang" AttributeDataType="xs:string" />
-  </AttributeTypeLib>
-  <AttributeTypeLib Name="ZAttributeTypeLib">
-    <Version>1.0.0</Version>
-    <AttributeType Name="ZObjectRelation" AttributeDataType="xs:string">
-      <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-    </AttributeType>
   </AttributeTypeLib>
 </CAEXFile>

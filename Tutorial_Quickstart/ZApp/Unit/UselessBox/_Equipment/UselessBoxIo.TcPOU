@@ -47,9 +47,11 @@ END_IF
   MagnetOn.SetSimulation(_parent._data.Config.Simulated);
   MagnetOn.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalOutput(MagnetOn, publish := _parent._com.Publish.Equipment.MagnetOn, subscribe := _parent._com.Subscribe.Equipment.MagnetOn);
+
   {region "UserInitCode"}
   // put your individual init code for this I/O here
   {endregion}
+
   {attribute 'ZId' := '3a8586d6-c4ac-4a61-8fad-d838c9189257'}
 {endregion}
 
@@ -59,9 +61,11 @@ END_IF
   LimitSwitchLeft.SetSimulation(_parent._data.Config.Simulated);
   LimitSwitchLeft.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalInput(LimitSwitchLeft, publish := _parent._com.Publish.Equipment.LimitSwitchLeft, subscribe := _parent._com.Subscribe.Equipment.LimitSwitchLeft);
+
   {region "UserInitCode"}
   // put your individual init code for this I/O here
   {endregion}
+
   {attribute 'ZId' := '20d7c48f-46f1-458e-87d0-d4cb18641d60'}
 {endregion}
 
@@ -71,9 +75,11 @@ END_IF
   LimitSwitchRight.SetSimulation(_parent._data.Config.Simulated);
   LimitSwitchRight.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalInput(LimitSwitchRight, publish := _parent._com.Publish.Equipment.LimitSwitchRight, subscribe := _parent._com.Subscribe.Equipment.LimitSwitchRight);
+
   {region "UserInitCode"}
   // put your individual init code for this I/O here
   {endregion}
+
   {attribute 'ZId' := '8352223f-9cc2-430e-8e62-6fd0baa995d0'}
 {endregion}
 
@@ -83,9 +89,11 @@ END_IF
   ConveyorOn.SetSimulation(_parent._data.Config.Simulated);
   ConveyorOn.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalOutput(ConveyorOn, publish := _parent._com.Publish.Equipment.ConveyorOn, subscribe := _parent._com.Subscribe.Equipment.ConveyorOn);
+
   {region "UserInitCode"}
   // put your individual init code for this I/O here
   {endregion}
+
   {attribute 'ZId' := '4759e894-8402-4043-9f7f-8a4df750482b'}
 {endregion}
 

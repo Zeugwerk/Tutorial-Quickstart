@@ -30,20 +30,27 @@ END_IF
 {region "CylinderY : ActuatorDigitalBiLsPlusMinus"}
   CylinderY.SetLogger(_parent._logger);
   CylinderY.SetName(name:='CylinderY', movePlusName:='Up', moveMinusName:='Down', plusName:='IsUp', minusName:='IsDown');
-  CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Manual, uncertainty:=10);
+  IF _parent._data.Config.Simulated THEN
+    CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Automatic, uncertainty:=10);
+  ELSE
+    CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Disabled, uncertainty:=10);
+  END_IF
   CylinderY.SetDelay(plusStartDuration:=0, plusEndDuration:=0, minusStartDuration:=0, minusEndDuration:=0, stop:=0);
   CylinderY.SetSwitchDuration(plusDuration:=0.2, minusDuration:=0.2);
   CylinderY.SetMovementDuration(plusDuration:=1, minusDuration:=1);
   CylinderY.SetTimeout(plusDuration:=5, minusDuration:=5);
   _actuatorbridge.AddActuatorDigital(CylinderY, publish := _parent._com.Publish.Equipment.CylinderY, subscribe := _parent._com.Subscribe.Equipment.CylinderY);
+
+  {region "UserInitCode"}
+  // put your individual init code for this Actuator here
+  CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Manual, uncertainty:=10);
+
   _iobridge.AddDigitalInput(CylinderY.MinusInputInterface(), publish := _parent._com.Publish.Equipment.CylinderYIsDown, subscribe := _parent._com.Subscribe.Equipment.CylinderYIsDown);
   _iobridge.AddDigitalInput(CylinderY.PlusInputInterface(), publish := _parent._com.Publish.Equipment.CylinderYIsUp, subscribe := _parent._com.Subscribe.Equipment.CylinderYIsUp);
   _iobridge.AddDigitalOutput(CylinderY.MinusOutputInterface(), publish := _parent._com.Publish.Equipment.CylinderYMoveDown, subscribe := _parent._com.Subscribe.Equipment.CylinderYMoveDown);
   _iobridge.AddDigitalOutput(CylinderY.PlusOutputInterface(), publish := _parent._com.Publish.Equipment.CylinderYMoveUp, subscribe := _parent._com.Subscribe.Equipment.CylinderYMoveUp);
-	   
-  {region "UserInitCode"}
-  // put your individual init code for this Actuator here
   {endregion}
+
   {attribute 'ZId' := '7080a48e-fcd5-4d16-aa6f-ba8b7d442901'}
 {endregion}
 
