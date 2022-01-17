@@ -4,8 +4,8 @@
     <Declaration><![CDATA[/// container for all data that are used by the unit
 TYPE UselessBoxData :
 STRUCT
-  Config : REFERENCE TO UselessBoxDataConfig; // data required for booting the unit (axes configuration, simulation, parameters that have to be written in PREOP, ...)
-  Machine : REFERENCE TO UselessBoxDataMachine; // speeds, positions, ...
+  Config : REFERENCE TO UselessBoxDataConfig; /// data required for booting the unit (axes configuration, simulation, parameters that have to be written in PREOP, ...)
+  Machine : REFERENCE TO UselessBoxDataMachine; /// speeds, positions, ...
 END_STRUCT
 END_TYPE
 ]]></Declaration>

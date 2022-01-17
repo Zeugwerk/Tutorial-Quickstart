@@ -25,7 +25,7 @@ REPEAT
         _io.MagnetOn.Enable(FALSE);		
         _io.ConveyorOn.Enable(TRUE);
         _actuator.CylinderY.UpAsync(THIS^);
-        _axis.TransportX.MoveAbsoluteAsync(THIS^, 0, 10);
+        _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=0, speed:=_data.Machine.Slowspeed);
       END_IF
       
       Await3(_actuator.CylinderY, _axis.TransportX, _timer, nextStep:=UselessBoxStep.GoHomeEnd);

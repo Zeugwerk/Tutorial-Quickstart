@@ -23,7 +23,7 @@ ZModuleProgram.Logger.Info('initialized application');]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsCommissioning" Id="{a3ea03ec-ee5f-4d37-b289-be135ee49366}">
-      <Declaration><![CDATA[/// Specified whether the application should run in commissioning mode or not
+      <Declaration><![CDATA[/// Specifieds whether the application should run in commissioning mode or not
 /// By default this affects only persistent data that is reset to default mode if
 /// commissioning is enabled.
 /// (see [loadDefaultData](xref:ZApplication.Application#loadDefaultData)). 
@@ -52,6 +52,8 @@ METHOD FINAL LoadDefaultData]]></Declaration>
   ZGlobal.Data.Config.UselessBox.Simulated := TRUE;
   {region "UserInitCode"}
   // put your individual init code for this unit here
+  ZGlobal.Data.Machine.UselessBox.Slowspeed := 5;
+  ZGlobal.Data.Machine.UselessBox.Highspeed := 10;
   {endregion}
   {END_IF}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}

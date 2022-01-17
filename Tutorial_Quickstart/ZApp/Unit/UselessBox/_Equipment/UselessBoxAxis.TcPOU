@@ -6,7 +6,7 @@
 /// that have to be managed (e.g. [DebouncedInput](xref:ZEquipment.DebouncedInput), [Light](xref:ZEquipment.Light), ...).
 FUNCTION_BLOCK UselessBoxAxis EXTENDS UselessBoxContainer
 VAR
-  _axisbridge : ZApplication.AxisBridge(_parent);
+  _axisbridge : ZApplication.AxisBridge(_parent); /// bridge object which implements manual operation
 END_VAR
 VAR_INPUT
 

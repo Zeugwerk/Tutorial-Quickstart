@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <DUT Name="UselessBoxDataConfig" Id="{7b91c312-55e3-41e1-aa70-65d30f18f7a2}">
-    <Declaration><![CDATA[/// configuration data that is used during boot to configure the Units equipment
+    <Declaration><![CDATA[/// configuration data that is used during boot to configure the unit
 TYPE UselessBoxDataConfig :
 STRUCT
-  Simulated : BOOL;
+  Simulated : BOOL; /// should the unit instance and its equipment be simulated by the framework
 END_STRUCT
 END_TYPE
 ]]></Declaration>
