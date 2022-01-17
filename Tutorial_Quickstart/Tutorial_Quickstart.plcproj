@@ -157,41 +157,41 @@
   </ItemGroup>
   <ItemGroup>
     <PlaceholderReference Include="ZApplication">
-      <DefaultResolution>ZApplication, 0.8.1.80 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZApplication, 0.8.2.8 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZApplication</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZAux">
-      <DefaultResolution>ZAux, 0.8.1.80 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZAux, 0.8.2.8 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZAux</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZCore">
-      <DefaultResolution>ZCore, 0.8.1.80 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZCore, 0.8.2.8 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZCore</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZEquipment">
-      <DefaultResolution>ZEquipment, 0.8.1.80 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZEquipment, 0.8.2.8 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZEquipment</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZPlatform">
-      <DefaultResolution>ZPlatform, 0.8.1.80 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZPlatform, 0.8.2.8 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZPlatform</Namespace>
     </PlaceholderReference>
   </ItemGroup>
   <ItemGroup>
     <PlaceholderResolution Include="ZApplication">
-      <Resolution>ZApplication, 0.8.1.80 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZApplication, 0.8.2.8 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZAux">
-      <Resolution>ZAux, 0.8.1.80 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZAux, 0.8.2.8 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZCore">
-      <Resolution>ZCore, 0.8.1.80 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZCore, 0.8.2.8 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZEquipment">
-      <Resolution>ZEquipment, 0.8.1.80 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZEquipment, 0.8.2.8 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZPlatform">
-      <Resolution>ZPlatform, 0.8.1.80 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZPlatform, 0.8.2.8 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
   <ItemGroup>
@@ -202,8 +202,8 @@
   <ProjectExtensions>
     <PlcProjectOptions>
       <XmlArchive>
-  <Data>
-    <o xml:space="preserve" t="OptionKey">
+        <Data>
+          <o xml:space="preserve" t="OptionKey">
       <v n="Name">"&lt;ProjectRoot&gt;"</v>
       <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
         <v>{40450F57-0AA3-4216-96F3-5444ECB29763}</v>
@@ -224,13 +224,13 @@
       </d>
       <d n="Values" t="Hashtable" />
     </o>
-  </Data>
-  <TypeList>
-    <Type n="Hashtable">System.Collections.Hashtable</Type>
-    <Type n="OptionKey">{54dd0eac-a6d8-46f2-8c27-2f43c7e49861}</Type>
-    <Type n="String">System.String</Type>
-  </TypeList>
-</XmlArchive>
+        </Data>
+        <TypeList>
+          <Type n="Hashtable">System.Collections.Hashtable</Type>
+          <Type n="OptionKey">{54dd0eac-a6d8-46f2-8c27-2f43c7e49861}</Type>
+          <Type n="String">System.String</Type>
+        </TypeList>
+      </XmlArchive>
     </PlcProjectOptions>
   </ProjectExtensions>
 </Project>

@@ -6,7 +6,7 @@
       "version": "1.0.0.0",
       "type": "App",
       "zframework": {
-        "version": "0.8.2.2",
+        "version": "0.8.2.8",
         "references": [
           "ZApplication",
           "ZAux",
@@ -18,11 +18,11 @@
       },
       "system_references": {},
       "bindings": {
-		  "cs": [
-			"UselessBoxCom", 
-			"ZApplication.AlarmingCom"
-		  ]
-	  }
+        "cs": [
+          "UselessBoxCom",
+          "ZApplication.AlarmingCom"
+        ]
+      }
     }
   ],
   "repository": ""

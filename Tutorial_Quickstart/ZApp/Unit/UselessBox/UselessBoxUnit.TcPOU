@@ -29,7 +29,6 @@ VAR_INPUT
   bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
   bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
   parent : ZCore.IManagedObject; // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
-  identity : INT;  // identity of this unit, this is used for locking using a [Mutex](xref:ZPlatform.Mutex)
   name : ZCore.ZString;  // name of this unit as it should show up in the logger
   configdata : REFERENCE TO UselessBoxDataConfig;  // reference to the configuration data that is used during boot to configure the Units equipment
   machinedata : REFERENCE TO UselessBoxDataMachine; // reference to the machine data that is used through most sequences of the unit (motor speed, axes positions, ...)

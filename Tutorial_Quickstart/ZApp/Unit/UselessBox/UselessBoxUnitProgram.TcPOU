@@ -17,7 +17,6 @@ VAR
 {IF NOT (defined (UselessBox_disabled)) AND (defined (RunInSeparateProgram))}
   UselessBox : UselessBoxUnit(name := 'UselessBox', // name of the unit (for logging)
 					  parent := 0, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
-						identity := 0, // ZUnitIdentity.UselessBox,
 						configdata := ZGlobal.Data.Config.UselessBox,
 						machinedata := ZGlobal.Data.Machine.UselessBox,
 						calibrationdata := ZGlobal.Data.Calibration.UselessBox,
