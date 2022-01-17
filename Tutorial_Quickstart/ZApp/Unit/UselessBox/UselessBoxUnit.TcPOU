@@ -54,7 +54,7 @@ _com REF= com;
 {attribute '__ZwPlcUnitInitSequenceImplementation__'} // Do not remove this attribute! It is used for code generation.
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Boot, _boot);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.FaultReaction, _faultReaction);
-_statemachine.SetSequence(ZApplication.UnitStateMachineState.Gohome, _gohome);
+_statemachine.SetSequence(ZApplication.UnitStateMachineState.GoHome, _gohome);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Stop, _stop);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Automatic, _automatic);
 
@@ -75,12 +75,12 @@ METHOD PROTECTED ObserveCom]]></Declaration>
         <ST><![CDATA[// monitor _com for requested actions (e.g. start homing, start automatic mode, ...)
 ObserveRequest(_com.Subscribe.Request.Start, ZApplication.UnitStateMachineState.Automatic);
 ObserveRequest(_com.Subscribe.Request.Stop, ZApplication.UnitStateMachineState.Stop);
-ObserveRequest(_com.Subscribe.Request.Gohome, ZApplication.UnitStateMachineState.Gohome);
+ObserveRequest(_com.Subscribe.Request.GoHome, ZApplication.UnitStateMachineState.GoHome);
 
 // provide relevant information via ADS
 _com.Publish.Request.Stop := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Stop);
 _com.Publish.Request.Start := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Automatic);
-_com.Publish.Request.Gohome := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Gohome);
+_com.Publish.Request.GoHome := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.GoHome);
 
 _com.Publish.State := _stateMachine.State();
 ]]></ST>
