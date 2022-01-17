@@ -34,12 +34,6 @@
     <Compile Include="ZApp\Data\_DataTypes\ZDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Data\_DataTypes\ZDataCalibration.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\Data\_DataTypes\ZDataRecipe.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="ZApp\Unit\UselessBox\IUselessBox.TcIO">
       <SubType>Code</SubType>
     </Compile>
@@ -73,9 +67,6 @@
     <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxData.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxDataCalibration.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
@@ -95,9 +86,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\UselessBox\_Equipment\UselessBoxIo.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Equipment\UselessBoxFieldbus.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\UselessBox\_States\UselessBoxSequenceAutomatic.TcPOU">

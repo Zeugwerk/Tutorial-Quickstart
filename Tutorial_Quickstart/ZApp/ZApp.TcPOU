@@ -28,6 +28,7 @@ SetBootSequence(_boot);
 SetBootFaultSequence(_bootFault);
 SetRunningSequence(_running);
 ]]></ST>
+
       </Implementation>
     </Method>
   </POU>
