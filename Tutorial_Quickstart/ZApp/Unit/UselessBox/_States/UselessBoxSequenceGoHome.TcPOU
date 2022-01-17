@@ -3,7 +3,7 @@
   <POU Name="UselessBoxSequenceGoHome" Id="{a9deddff-903f-4f12-a2ca-96fe0c6a345e}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK UselessBoxSequenceGoHome EXTENDS UselessBoxSequence IMPLEMENTS ZCore.ISequence
 VAR
-  _step : ZCore.Step(UselessBoxStep.GohomeBegin, UselessBoxStep.GohomeEnd);
+  _step : ZCore.Step(UselessBoxStep.GoHomeBegin, UselessBoxStep.GoHomeEnd);
   _timer : ZPlatform.Timer;
 END_VAR]]></Declaration>
     <Implementation>
