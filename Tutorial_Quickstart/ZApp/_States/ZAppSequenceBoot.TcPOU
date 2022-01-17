@@ -21,28 +21,21 @@ REPEAT
       
       IF ZModuleProgram.Datetime.State() <> ZCore.ObjectState.Booting
       THEN
-        {warning 'The application currently resets all data to default values on startup, edit to behavior'}
-        _step.SetNext(ZAppStep.BootLoadDefaultData);
-        
-        // Uncomment this line and comment the line above if data should not be overwritten on startup
-        // _step.SetNext(ZAppStep.BootEnd);        
+        _step.SetNext(ZAppStep.BootLoadDefaultData);        
 			END_IF
       
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     ZAppStep.BootLoadDefaultData:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
-      {region "UselessBox"}
-        {IF NOT (defined (UselessBox_disabled))}
-        ZGlobal.Data.Config.UselessBox.Simulated := TRUE;
-        {region "UserInitCode"}
-        // put your individual init code for this unit here
-        {endregion}
-        {END_IF}
-        {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
-      {endregion}
-      
-      {attribute '__ZwPlcUnitDataConfigInitialization__'} // Do not remove this attribute! It is used for code generation.
 
+      {warning 'The application is loading the default config data on every restart!'}
+      LoadDefaultConfigData();
+      
+      IF IsCommissioning()
+      THEN
+        LoadDefaultData();
+			END_IF
+      
       _step.SetNext(ZAppStep.BootEnd);
       
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
@@ -55,6 +48,47 @@ REPEAT
   END_CASE
 UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
     </Implementation>
+    <Method Name="IsCommissioning" Id="{a3ea03ec-ee5f-4d37-b289-be135ee49366}">
+      <Declaration><![CDATA[METHOD  IsCommissioning : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsCommissioning := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LoadDefaultConfigData" Id="{033f4bff-60a4-468c-8813-fef0ea28cd35}">
+      <Declaration><![CDATA[METHOD FINAL LoadDefaultConfigData]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[{region "UselessBox"}
+  {IF NOT (defined (UselessBox_disabled))}
+  ZGlobal.Data.Config.UselessBox.Simulated := TRUE;
+  {region "UserInitCode"}
+  // put your individual init code for this unit here
+  {endregion}
+  {END_IF}
+  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
+{endregion}
+   
+{attribute '__ZwPlcUnitLoadDefaultConfigDataInitialization__'} // Do not remove this attribute! It is used for code generation.
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LoadDefaultData" Id="{fa9633c4-76dc-4ebb-990b-7115ef78f212}">
+      <Declaration><![CDATA[METHOD FINAL LoadDefaultData]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[{region "UselessBox"}
+  {IF NOT (defined (UselessBox_disabled))}
+  {region "UserInitCode"}
+  // put your individual init code for this unit here
+  ZGlobal.Data.Machine.UselessBox.Lowspeed := 5;
+  ZGlobal.Data.Machine.UselessBox.Highspeed := 10;
+  {endregion}
+  {END_IF}
+  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
+{endregion}
+
+{attribute '__ZwPlcUnitLoadDefaultDataInitialization__'} // Do not remove this attribute! It is used for code generation.]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="StepDecoded" Id="{6d50cfa6-8cad-44ab-b152-118af9329fd8}">
       <Declaration><![CDATA[METHOD StepDecoded : ZCore.ZString
 VAR_INPUT

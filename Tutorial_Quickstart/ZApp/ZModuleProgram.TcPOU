@@ -25,9 +25,9 @@ VAR
 {IF NOT (defined (UselessBox_disabled)) AND NOT (defined (RunInSeparateProgram))}
   UselessBox : UselessBoxUnit(name := 'UselessBox', // name of the unit (for logging)
                               parent := App, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
-                              configdata := ZGlobal.Data.Config.UselessBox,configdata := ZGlobal.Data.Config.UselessBox,
-                              machinedata := ZGlobal.Data.Machine.UselessBox,machinedata := ZGlobal.Data.Machine.UselessBox,
-                              com := ZGlobal.Com.Unit.UselessBox);com := ZGlobal.Com.Unit.UselessBox);
+                              configdata := ZGlobal.Data.Config.UselessBox,
+                              machinedata := ZGlobal.Data.Machine.UselessBox,
+                              com := ZGlobal.Com.Unit.UselessBox);
   {attribute 'section' := '__ZwPlcUnitProgramDeclaration__'}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {END_IF}
