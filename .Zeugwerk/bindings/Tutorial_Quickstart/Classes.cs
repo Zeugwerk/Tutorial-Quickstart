@@ -6,26 +6,26 @@ namespace PLC
 {
     namespace Mirror
     { 
-        public class UselessBoxComRequest
+        public class QuickstartComRequest
         {
-            public UselessBoxComRequest()
+            public QuickstartComRequest()
             {
-                PLC.Types.UselessBoxComRequest d = new PLC.Types.UselessBoxComRequest();
+                PLC.Types.QuickstartComRequest d = new PLC.Types.QuickstartComRequest();
                 this.Start = d.Start;
                 this.Stop = d.Stop;
-                this.Gohome = d.Gohome;
+                this.GoHome = d.GoHome;
             }        
         
         
-            public UselessBoxComRequest(PLC.Types.UselessBoxComRequest d)
+            public QuickstartComRequest(PLC.Types.QuickstartComRequest d)
             {
                 this.Start = d.Start;
                 this.Stop = d.Stop;
-                this.Gohome = d.Gohome;
+                this.GoHome = d.GoHome;
             }
             public byte Start {get; set;}
             public byte Stop {get; set;}
-            public byte Gohome {get; set;}
+            public byte GoHome {get; set;}
         }
          
         public class ZEquipment_AxisManualCom
@@ -276,11 +276,11 @@ namespace PLC
             
         }
          
-        public class UselessBoxComPublishEquipment
+        public class QuickstartComPublishEquipment
         {
-            public UselessBoxComPublishEquipment()
+            public QuickstartComPublishEquipment()
             {
-                PLC.Types.UselessBoxComPublishEquipment d = new PLC.Types.UselessBoxComPublishEquipment();
+                PLC.Types.QuickstartComPublishEquipment d = new PLC.Types.QuickstartComPublishEquipment();
                 this.TransportX = new PLC.Mirror.ZApplication_AxisComPublish(d.TransportX);
                 this.CylinderY = new PLC.Mirror.ZApplication_ActuatorDigitalComPublish(d.CylinderY);
                 this.MagnetOn = new PLC.Mirror.ZApplication_DigitalComPublish(d.MagnetOn);
@@ -294,7 +294,7 @@ namespace PLC
             }        
         
         
-            public UselessBoxComPublishEquipment(PLC.Types.UselessBoxComPublishEquipment d)
+            public QuickstartComPublishEquipment(PLC.Types.QuickstartComPublishEquipment d)
             {
                 this.TransportX = new PLC.Mirror.ZApplication_AxisComPublish(d.TransportX);
                 this.CylinderY = new PLC.Mirror.ZApplication_ActuatorDigitalComPublish(d.CylinderY);
@@ -319,30 +319,30 @@ namespace PLC
             public PLC.Mirror.ZApplication_DigitalComPublish CylinderYMoveUp {get; set; }
         }
          
-        public class UselessBoxComPublish
+        public class QuickstartComPublish
         {
-            public UselessBoxComPublish()
+            public QuickstartComPublish()
             {
-                PLC.Types.UselessBoxComPublish d = new PLC.Types.UselessBoxComPublish();
+                PLC.Types.QuickstartComPublish d = new PLC.Types.QuickstartComPublish();
                 this.State = d.State;
-                this.Request = new PLC.Mirror.UselessBoxComRequest(d.Request);
+                this.Request = new PLC.Mirror.QuickstartComRequest(d.Request);
                 
-                this.Equipment = new PLC.Mirror.UselessBoxComPublishEquipment(d.Equipment);
+                this.Equipment = new PLC.Mirror.QuickstartComPublishEquipment(d.Equipment);
             }        
         
         
-            public UselessBoxComPublish(PLC.Types.UselessBoxComPublish d)
+            public QuickstartComPublish(PLC.Types.QuickstartComPublish d)
             {
                 this.State = d.State;
-                this.Request = new PLC.Mirror.UselessBoxComRequest(d.Request);
+                this.Request = new PLC.Mirror.QuickstartComRequest(d.Request);
                 
-                this.Equipment = new PLC.Mirror.UselessBoxComPublishEquipment(d.Equipment);
+                this.Equipment = new PLC.Mirror.QuickstartComPublishEquipment(d.Equipment);
             }
             [JsonConverter(typeof(JsonStringEnumConverter))]
             public PLC.Enums.ZApplication_UnitStateMachineState State {get; set;}
-            public PLC.Mirror.UselessBoxComRequest Request {get; set; }
+            public PLC.Mirror.QuickstartComRequest Request {get; set; }
             
-            public PLC.Mirror.UselessBoxComPublishEquipment Equipment {get; set; }
+            public PLC.Mirror.QuickstartComPublishEquipment Equipment {get; set; }
         }
          
         public class ZEquipment_AxisManualBaseFunctionComSubscribe
@@ -523,11 +523,11 @@ namespace PLC
             public byte Enable {get; set;}
         }
          
-        public class UselessBoxComSubscribeEquipment
+        public class QuickstartComSubscribeEquipment
         {
-            public UselessBoxComSubscribeEquipment()
+            public QuickstartComSubscribeEquipment()
             {
-                PLC.Types.UselessBoxComSubscribeEquipment d = new PLC.Types.UselessBoxComSubscribeEquipment();
+                PLC.Types.QuickstartComSubscribeEquipment d = new PLC.Types.QuickstartComSubscribeEquipment();
                 this.TransportX = new PLC.Mirror.ZApplication_AxisComSubscribe(d.TransportX);
                 this.CylinderY = new PLC.Mirror.ZApplication_ActuatorDigitalComSubscribe(d.CylinderY);
                 this.MagnetOn = new PLC.Mirror.ZApplication_DigitalComSubscribe(d.MagnetOn);
@@ -542,7 +542,7 @@ namespace PLC
             }        
         
         
-            public UselessBoxComSubscribeEquipment(PLC.Types.UselessBoxComSubscribeEquipment d)
+            public QuickstartComSubscribeEquipment(PLC.Types.QuickstartComSubscribeEquipment d)
             {
                 this.TransportX = new PLC.Mirror.ZApplication_AxisComSubscribe(d.TransportX);
                 this.CylinderY = new PLC.Mirror.ZApplication_ActuatorDigitalComSubscribe(d.CylinderY);
@@ -569,45 +569,45 @@ namespace PLC
             
         }
          
-        public class UselessBoxComSubscribe
+        public class QuickstartComSubscribe
         {
-            public UselessBoxComSubscribe()
+            public QuickstartComSubscribe()
             {
-                PLC.Types.UselessBoxComSubscribe d = new PLC.Types.UselessBoxComSubscribe();
-                this.Request = new PLC.Mirror.UselessBoxComRequest(d.Request);
+                PLC.Types.QuickstartComSubscribe d = new PLC.Types.QuickstartComSubscribe();
+                this.Request = new PLC.Mirror.QuickstartComRequest(d.Request);
                 
-                this.Equipment = new PLC.Mirror.UselessBoxComSubscribeEquipment(d.Equipment);
+                this.Equipment = new PLC.Mirror.QuickstartComSubscribeEquipment(d.Equipment);
             }        
         
         
-            public UselessBoxComSubscribe(PLC.Types.UselessBoxComSubscribe d)
+            public QuickstartComSubscribe(PLC.Types.QuickstartComSubscribe d)
             {
-                this.Request = new PLC.Mirror.UselessBoxComRequest(d.Request);
+                this.Request = new PLC.Mirror.QuickstartComRequest(d.Request);
                 
-                this.Equipment = new PLC.Mirror.UselessBoxComSubscribeEquipment(d.Equipment);
+                this.Equipment = new PLC.Mirror.QuickstartComSubscribeEquipment(d.Equipment);
             }
-            public PLC.Mirror.UselessBoxComRequest Request {get; set; }
+            public PLC.Mirror.QuickstartComRequest Request {get; set; }
             
-            public PLC.Mirror.UselessBoxComSubscribeEquipment Equipment {get; set; }
+            public PLC.Mirror.QuickstartComSubscribeEquipment Equipment {get; set; }
         }
          
-        public class UselessBoxCom
+        public class QuickstartCom
         {
-            public UselessBoxCom()
+            public QuickstartCom()
             {
-                PLC.Types.UselessBoxCom d = new PLC.Types.UselessBoxCom();
-                this.Publish = new PLC.Mirror.UselessBoxComPublish(d.Publish);
-                this.Subscribe = new PLC.Mirror.UselessBoxComSubscribe(d.Subscribe);
+                PLC.Types.QuickstartCom d = new PLC.Types.QuickstartCom();
+                this.Publish = new PLC.Mirror.QuickstartComPublish(d.Publish);
+                this.Subscribe = new PLC.Mirror.QuickstartComSubscribe(d.Subscribe);
             }        
         
         
-            public UselessBoxCom(PLC.Types.UselessBoxCom d)
+            public QuickstartCom(PLC.Types.QuickstartCom d)
             {
-                this.Publish = new PLC.Mirror.UselessBoxComPublish(d.Publish);
-                this.Subscribe = new PLC.Mirror.UselessBoxComSubscribe(d.Subscribe);
+                this.Publish = new PLC.Mirror.QuickstartComPublish(d.Publish);
+                this.Subscribe = new PLC.Mirror.QuickstartComSubscribe(d.Subscribe);
             }
-            public PLC.Mirror.UselessBoxComPublish Publish {get; set; }
-            public PLC.Mirror.UselessBoxComSubscribe Subscribe {get; set; }
+            public PLC.Mirror.QuickstartComPublish Publish {get; set; }
+            public PLC.Mirror.QuickstartComSubscribe Subscribe {get; set; }
         }
          
         public class ZAux_LogEntry

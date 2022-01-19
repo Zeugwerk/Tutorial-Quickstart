@@ -5,7 +5,7 @@ namespace PLC
     class Version
     {
         public const string creator = @"tc3bindings\cs_version_generator.py";
-        public const string timestamp = @"2021/12/13  16:35";
+        public const string timestamp = @"2022/01/19  16:06";
         public const string version =  @"1.0.0.0";
         public const string user =  @"";
     }    
