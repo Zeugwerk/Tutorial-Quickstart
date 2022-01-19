@@ -52,7 +52,7 @@ METHOD FINAL LoadDefaultData]]></Declaration>
   ZGlobal.Data.Config.Quickstart.Simulated := TRUE;
   {region "UserInitCode"}
   // put your individual init code for this unit here
-  ZGlobal.Data.Machine.Quickstart.Slowspeed := 5;
+  ZGlobal.Data.Machine.Quickstart.Lowspeed := 5;
   ZGlobal.Data.Machine.Quickstart.Highspeed := 10;
   {endregion}
   {END_IF}
