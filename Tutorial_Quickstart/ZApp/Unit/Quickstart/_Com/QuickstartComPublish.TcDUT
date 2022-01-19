@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="QuickstartComPublish" Id="{b975f77d-f238-48f6-b2cc-2c284257ae58}">
+    <Declaration><![CDATA[/// This is the container of informations that the unit wants to share with the world outside of the PLC
+/// This struct should only be read from by external applications.
+TYPE QuickstartComPublish :
+STRUCT
+  State : ZApplication.UnitStateMachineState; /// state the unit is in
+  Request : QuickstartComRequest; /// booleans that indictate which action is currently possible to perform with this unit
+  Equipment : QuickstartComPublishEquipment;  /// structs for equipment objects which are used by the bridges
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="IQuickstart" Id="{ad21dfb6-b57f-494e-b4fd-498218cf8f0f}">
+    <Declaration><![CDATA[INTERFACE IQuickstart EXTENDS ZApplication.IUnit
+]]></Declaration>
+  </Itf>
+</TcPlcObject>

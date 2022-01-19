@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="QuickstartSequenceAutomatic" Id="{6507795a-03f1-4ae0-9dac-3efe4d29dc0d}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceAutomatic EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
+VAR
+  _step : ZCore.Step(QuickstartStep.AutomaticBegin, QuickstartStep.AutomaticEnd);
+  _timer : ZPlatform.Timer;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF(OnStart(_step)) THEN
+  // init custom sequence variables here ...
+END_IF
+
+REPEAT
+  LogStep();
+
+  CASE _step.Index OF
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticBegin:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN
+        _io.ConveyorOn.Enable(TRUE);
+      END_IF
+	  
+      IF _io.LimitSwitchRight.IsEnabled()
+      THEN
+        _step.SetNext(QuickstartStep.AutomaticConveyorStop);
+      END_IF
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticConveyorStop:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN        
+      	_io.ConveyorOn.Enable(FALSE);
+      END_IF
+	  
+      _step.SetNext(QuickstartStep.AutomaticTransportXMoveRight);
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticTransportXMoveRight:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN        
+        _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=3.1, speed:=_data.Machine.Highspeed);
+      END_IF
+	  
+      Await(obj1:=_axis.TransportX, nextStep:=QuickstartStep.AutomaticCylinderYMoveDown);
+	  
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticCylinderYMoveDown:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN      
+        _actuator.CylinderY.DownAsync(THIS^);
+      END_IF	  
+      
+      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticMagnetOn);
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticMagnetOn:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN        
+      	_io.MagnetOn.Enable(TRUE);
+      END_IF
+      
+      _step.SetNext(QuickstartStep.AutomaticCylinderYMoveUp);
+	  
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticCylinderYMoveUp:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN        
+        _actuator.CylinderY.UpAsync(THIS^);
+      END_IF	  
+      
+      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticTransportXMoveLeft);	  
+	  
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticTransportXMoveLeft:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN        
+        _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=-3.1, speed:=_data.Machine.Highspeed);
+      END_IF
+	  
+      Await(obj1:=_axis.TransportX, nextStep:=QuickstartStep.AutomaticCylinderYMoveDown2);	
+	  
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticCylinderYMoveDown2:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN        
+        _actuator.CylinderY.DownAsync(THIS^);
+      END_IF	  
+      
+      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticMagnetOff);	
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticMagnetOff:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN   
+        _timer.WaitAsync(1);
+      	_io.MagnetOn.Enable(FALSE);
+      END_IF
+      
+      Await2(obj1:=_actuator.CylinderY, obj2:=_timer, nextStep:=QuickstartStep.AutomaticCylinderUp2);
+    
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticCylinderUp2:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN   
+        _actuator.CylinderY.UpAsync(THIS^);     
+      	_io.MagnetOn.Enable(FALSE);
+      END_IF
+      
+      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
+    
+	  
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticEnd:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      SetBusy(FALSE);
+  
+  ELSE
+    Abort('sequence contains unhandled step');
+  END_CASE
+UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

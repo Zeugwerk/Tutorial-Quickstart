@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="QuickstartSequenceBoot" Id="{4cccf4c1-347a-445a-bae8-4be319083bed}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceBoot EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
+VAR
+  _step : ZCore.Step(QuickstartStep.BootBegin, QuickstartStep.BootEnd);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF(OnStart(_step)) THEN
+  // init custom sequence variables here ...
+END_IF
+
+REPEAT
+  LogStep();
+
+  CASE _step.Index OF
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.BootBegin:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN
+        // initialize equipment
+        _io();
+        _actuator();
+        _axis();
+      END_IF
+      
+      _parent._objectManager.Cyclic();      
+      Assert(_parent._objectManager);
+      IF _parent._objectManager.IsDone()
+      THEN
+        _step.SetNext(QuickstartStep.BootEnd);
+      END_IF
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.BootEnd:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      SetBusy(FALSE);
+      
+  ELSE
+    Abort('sequence contains unhandled step');
+  END_CASE
+UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

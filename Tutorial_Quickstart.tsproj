@@ -983,46 +983,46 @@ External Setpoint Generation:
 					<Vars VarGrpType="1">
 						<Name>ZModuleTask Inputs</Name>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Io.LimitSwitchLeft._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Io.LimitSwitchLeft._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Io.LimitSwitchRight._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Io.LimitSwitchRight._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Actuator.CylinderY._minusInput._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Actuator.CylinderY._minusInput._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Actuator.CylinderY._plusInput._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Actuator.CylinderY._plusInput._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Axis.TransportX._implPhysical._drive.Axis.NcToPlc</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Axis.TransportX._implPhysical._drive.Axis.NcToPlc</Name>
 							<Type GUID="{10036166-C9D3-404B-BDD3-323034AAA7F4}" Namespace="MC">NCTOPLC_AXIS_REF</Type>
 						</Var>
 					</Vars>
 					<Vars VarGrpType="2" AreaNo="1">
 						<Name>ZModuleTask Outputs</Name>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Io.MagnetOn._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Io.MagnetOn._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Io.ConveyorOn._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Io.ConveyorOn._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Actuator.CylinderY._minusOutput._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Actuator.CylinderY._minusOutput._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Actuator.CylinderY._plusOutput._physicalLink</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Actuator.CylinderY._plusOutput._physicalLink</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>ZModuleProgram.UselessBox._equipment.Axis.TransportX._implPhysical._drive.Axis.PlcToNc</Name>
+							<Name>ZModuleProgram.Quickstart._equipment.Axis.TransportX._implPhysical._drive.Axis.PlcToNc</Name>
 							<Type GUID="{63A84524-72E3-41C8-BEAB-4CCE44690A13}" Namespace="MC">PLCTONC_AXIS_REF</Type>
 						</Var>
 					</Vars>

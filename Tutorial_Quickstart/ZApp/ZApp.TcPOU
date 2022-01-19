@@ -47,13 +47,13 @@ METHOD  IsCommissioning : BOOL
 METHOD FINAL LoadDefaultData]]></Declaration>
       <Implementation>
         <ST><![CDATA[
-{region "UselessBox"}
-  {IF NOT (defined (UselessBox_disabled))}
-  ZGlobal.Data.Config.UselessBox.Simulated := TRUE;
+{region "Quickstart"}
+  {IF NOT (defined (Quickstart_disabled))}
+  ZGlobal.Data.Config.Quickstart.Simulated := TRUE;
   {region "UserInitCode"}
   // put your individual init code for this unit here
-  ZGlobal.Data.Machine.UselessBox.Slowspeed := 5;
-  ZGlobal.Data.Machine.UselessBox.Highspeed := 10;
+  ZGlobal.Data.Machine.Quickstart.Slowspeed := 5;
+  ZGlobal.Data.Machine.Quickstart.Highspeed := 10;
   {endregion}
   {END_IF}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
