@@ -3,9 +3,9 @@
   <DUT Name="ZDataMachine" Id="{6581aad6-6792-4600-b2a1-f446e231a148}">
     <Declaration><![CDATA[TYPE ZDataMachine :
 STRUCT
-{region "UselessBox"}
-{IF NOT (defined (UselessBox_disabled))}
-  UselessBox : UselessBoxDataMachine;
+{region "Quickstart"}
+{IF NOT (defined (Quickstart_disabled))}
+  Quickstart : QuickstartDataMachine;
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {END_IF}
 {endregion}

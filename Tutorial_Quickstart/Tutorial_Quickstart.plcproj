@@ -34,79 +34,79 @@
     <Compile Include="ZApp\Data\_DataTypes\ZDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\IUselessBox.TcIO">
+    <Compile Include="ZApp\Unit\Quickstart\IQuickstart.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\UselessBoxUnit.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\QuickstartUnit.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Com\UselessBoxCom.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartCom.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Com\UselessBoxComPublish.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComPublish.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Com\UselessBoxComPublishEquipment.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComPublishEquipment.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Com\UselessBoxComRequest.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComRequest.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Com\UselessBoxComSubscribe.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComSubscribe.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Com\UselessBoxComSubscribeEquipment.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComSubscribeEquipment.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_DataTypes\UselessBoxState.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_DataTypes\UselessBoxStep.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartStep.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxData.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartData.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxDataConfig.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Data\UselessBoxDataMachine.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataMachine.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Equipment\UselessBoxActuator.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartActuator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Equipment\UselessBoxActuatorCylinderY.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartActuatorCylinderY.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Equipment\UselessBoxAxis.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartAxis.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Equipment\UselessBoxEquipment.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartEquipment.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_Equipment\UselessBoxIo.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartIo.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_States\UselessBoxSequenceAutomatic.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceAutomatic.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_States\UselessBoxSequenceBoot.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceBoot.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_States\UselessBoxSequenceFaultReaction.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceFaultReaction.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_States\UselessBoxSequenceGoHome.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceGoHome.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_States\UselessBoxSequenceStop.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceStop.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_SubObjects\UselessBoxContainer.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_SubObjects\QuickstartContainer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\UselessBox\_SubObjects\UselessBoxSequence.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_SubObjects\QuickstartSequence.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\ZApp.TcPOU">
@@ -148,13 +148,13 @@
     <Folder Include="ZApp\_States" />
     <Folder Include="ZApp\_DataTypes" />
     <Folder Include="ZApp\Unit" />
-    <Folder Include="ZApp\Unit\UselessBox" />
-    <Folder Include="ZApp\Unit\UselessBox\_Com" />
-    <Folder Include="ZApp\Unit\UselessBox\_Data" />
-    <Folder Include="ZApp\Unit\UselessBox\_DataTypes" />
-    <Folder Include="ZApp\Unit\UselessBox\_Equipment" />
-    <Folder Include="ZApp\Unit\UselessBox\_States" />
-    <Folder Include="ZApp\Unit\UselessBox\_SubObjects" />
+    <Folder Include="ZApp\Unit\Quickstart" />
+    <Folder Include="ZApp\Unit\Quickstart\_Com" />
+    <Folder Include="ZApp\Unit\Quickstart\_Data" />
+    <Folder Include="ZApp\Unit\Quickstart\_DataTypes" />
+    <Folder Include="ZApp\Unit\Quickstart\_Equipment" />
+    <Folder Include="ZApp\Unit\Quickstart\_States" />
+    <Folder Include="ZApp\Unit\Quickstart\_SubObjects" />
   </ItemGroup>
   <ItemGroup>
     <LibraryReference Include="Tc3_Module,3.3.21.0,Beckhoff Automation GmbH">

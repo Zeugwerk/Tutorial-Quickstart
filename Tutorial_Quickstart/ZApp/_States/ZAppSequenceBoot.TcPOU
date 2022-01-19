@@ -65,9 +65,9 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
     <Method Name="LoadDefaultConfigData" Id="{033f4bff-60a4-468c-8813-fef0ea28cd35}">
       <Declaration><![CDATA[METHOD FINAL LoadDefaultConfigData]]></Declaration>
       <Implementation>
-        <ST><![CDATA[{region "UselessBox"}
-  {IF NOT (defined (UselessBox_disabled))}
-  ZGlobal.Data.Config.UselessBox.Simulated := TRUE;
+        <ST><![CDATA[{region "Quickstart"}
+  {IF NOT (defined (Quickstart_disabled))}
+  ZGlobal.Data.Config.Quickstart.Simulated := TRUE;
   {region "UserInitCode"}
   // put your individual init code for this unit here
   {endregion}
@@ -82,12 +82,12 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
     <Method Name="LoadDefaultData" Id="{fa9633c4-76dc-4ebb-990b-7115ef78f212}">
       <Declaration><![CDATA[METHOD FINAL LoadDefaultData]]></Declaration>
       <Implementation>
-        <ST><![CDATA[{region "UselessBox"}
-  {IF NOT (defined (UselessBox_disabled))}
+        <ST><![CDATA[{region "Quickstart"}
+  {IF NOT (defined (Quickstart_disabled))}
   {region "UserInitCode"}
   // put your individual init code for this unit here
-  ZGlobal.Data.Machine.UselessBox.Lowspeed := 5;
-  ZGlobal.Data.Machine.UselessBox.Highspeed := 10;
+  ZGlobal.Data.Machine.Quickstart.Lowspeed := 5;
+  ZGlobal.Data.Machine.Quickstart.Highspeed := 10;
   {endregion}
   {END_IF}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}

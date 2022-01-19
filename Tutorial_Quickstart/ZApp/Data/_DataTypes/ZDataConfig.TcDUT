@@ -3,9 +3,9 @@
   <DUT Name="ZDataConfig" Id="{8951b93e-3739-413e-85a7-a896a941e118}">
     <Declaration><![CDATA[TYPE ZDataConfig :
 STRUCT
-{region "UselessBox"}
-{IF NOT (defined (UselessBox_disabled))}
-  UselessBox : UselessBoxDataConfig;
+{region "Quickstart"}
+{IF NOT (defined (Quickstart_disabled))}
+  Quickstart : QuickstartDataConfig;
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {END_IF}
 {endregion}

@@ -20,14 +20,14 @@ VAR
 
 {attribute '__ZwPlcAppZComModuleContext__'} // Do not remove this attribute! It is used for code generation.
 
-{region "UselessBox"}
+{region "Quickstart"}
 {undefine RunInSeparateProgram}
-{IF NOT (defined (UselessBox_disabled)) AND NOT (defined (RunInSeparateProgram))}
-  UselessBox : UselessBoxUnit(name := 'UselessBox', // name of the unit (for logging)
+{IF NOT (defined (Quickstart_disabled)) AND NOT (defined (RunInSeparateProgram))}
+  Quickstart : QuickstartUnit(name := 'Quickstart Unit', // name of the unit (for logging)
                               parent := App, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
-                              configdata := ZGlobal.Data.Config.UselessBox,
-                              machinedata := ZGlobal.Data.Machine.UselessBox,
-                              com := ZGlobal.Com.Unit.UselessBox);
+                              configdata := ZGlobal.Data.Config.Quickstart,
+                              machinedata := ZGlobal.Data.Machine.Quickstart,
+                              com := ZGlobal.Com.Unit.Quickstart);
   {attribute 'section' := '__ZwPlcUnitProgramDeclaration__'}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {END_IF}

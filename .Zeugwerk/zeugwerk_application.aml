@@ -13,11 +13,11 @@
       <Attribute Name="ProjectRevision" AttributeDataType="xs:string"></Attribute>
       <Attribute Name="ProjectInformation" AttributeDataType="xs:string"></Attribute>
       <InternalElement Name="Tutorial_Quickstart" ID="73907d77-3387-4a17-94f8-290e39f1a0cb" RefBaseSystemUnitPath="ZObjectLib/Common/ZPLC">
-        <InternalElement Name="UselessBox" ID="b296fd1e-19a7-48a9-af5b-a51b8d353780" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnit">
+        <InternalElement Name="Quickstart" ID="b296fd1e-19a7-48a9-af5b-a51b8d353780" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnit">
           <InternalElement Name="Instance" ID="133534de-06d3-47c9-a632-a04cb4a4d200">
-            <InternalElement Name="UselessBox" ID="5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnitInstance">
+            <InternalElement Name="Quickstart" ID="5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnitInstance">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>UselessBox</Value>
+                <Value>Quickstart Unit</Value>
               </Attribute>
               <Attribute Name="RunInSeparateProgram" AttributeDataType="xs:boolean">
                 <Description>Shall the unit run in its own program (task)</Description>
