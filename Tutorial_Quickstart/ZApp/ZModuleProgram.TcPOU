@@ -8,17 +8,14 @@
 /// * are autarkily monitoring (several) units for errors, warnings or similiar triggers that should have 1 interface to a none-PLC context
 PROGRAM ZModuleProgram
 VAR
-  // create a new application with the title 'Application', this is the main
-  // entrypoint for all objects in this task. By providing this unit as `parent` it takes care of calling the cyclic methods of all its children
-  // TODO: for now we only use the ZApplication.Application objects. A specialization for distinct PLCs may be required 
-  App : ZApp(name:='ZeugwerkTemplate', com:=ZGlobal.Com.App);
+  App : ZApp(name:='ZeugwerkTemplate', com:=ZGlobal.Com.App); 
 
-  Datetime : ZAux.DateTime(app);
+  Datetime : ZAux.DateTimeUM; 
 
   // object that is used for handling alarms (messages for operators) in the framework
-  Alarming : ZApplication.Alarming(app, datetime := datetime, com := ZGlobal.Com.Alarming);
+  Alarming : ZApplication.Alarming(App, datetime := Datetime, com := ZGlobal.Com.Alarming);
      
-  LoggerFile : ZAux.LoggerFile7FF(app, datetime := datetime, filePath:='C:\zgwk\logs\messages.log', target:='');
+  LoggerFile : ZAux.LoggerFile7FF(App, datetime := Datetime, filePath:='C:\zgwk\logs\messages.log', target:='');
   Logger : ZAux.Logging;
 
 {attribute '__ZwPlcAppZComModuleContext__'} // Do not remove this attribute! It is used for code generation.
@@ -27,10 +24,10 @@ VAR
 {undefine RunInSeparateProgram}
 {IF NOT (defined (Quickstart_disabled)) AND NOT (defined (RunInSeparateProgram))}
   Quickstart : QuickstartUnit(name := 'Quickstart Unit', // name of the unit (for logging)
-					  parent := app, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
-						configdata := ZGlobal.Data.Config.Quickstart,
-						machinedata := ZGlobal.Data.Machine.Quickstart,
-						com := ZGlobal.Com.Unit.Quickstart);
+                              parent := App, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
+                              configdata := ZGlobal.Data.Config.Quickstart,
+                              machinedata := ZGlobal.Data.Machine.Quickstart,
+                              com := ZGlobal.Com.Unit.Quickstart);
   {attribute 'section' := '__ZwPlcUnitProgramDeclaration__'}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {END_IF}
@@ -39,8 +36,7 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[// run the application . the applications cyclic takes care of all functions block that are
-// instantiated within the module
+      <ST><![CDATA[Datetime.Cyclic();
 App.Cyclic();
 ]]></ST>
     </Implementation>

@@ -122,6 +122,21 @@
     <Compile Include="ZApp\ZModuleTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\_DataTypes\ZAppStep.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\_States\ZAppSequenceBoot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\_States\ZAppSequenceRunning.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\_States\ZAppSequenceBootFault.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\_SubObjects\ZAppSequence.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ZApp\Com" />
@@ -129,6 +144,9 @@
     <Folder Include="ZApp\Data" />
     <Folder Include="ZApp\Data\_DataTypes" />
     <Folder Include="ZApp" />
+    <Folder Include="ZApp\_SubObjects" />
+    <Folder Include="ZApp\_States" />
+    <Folder Include="ZApp\_DataTypes" />
     <Folder Include="ZApp\Unit" />
     <Folder Include="ZApp\Unit\Quickstart" />
     <Folder Include="ZApp\Unit\Quickstart\_Com" />
