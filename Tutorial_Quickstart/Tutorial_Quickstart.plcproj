@@ -19,6 +19,24 @@
     <Released>false</Released>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="ZApp\App\ZApp.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\App\_DataTypes\ZAppStep.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\App\_States\ZAppSequenceBoot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\App\_States\ZAppSequenceBootFault.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\App\_States\ZAppSequenceRunning.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\App\_SubObjects\ZAppSequence.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Com\_DataTypes\ZCom.TcDUT">
       <SubType>Code</SubType>
     </Compile>
@@ -109,44 +127,27 @@
     <Compile Include="ZApp\Unit\Quickstart\_SubObjects\QuickstartSequence.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\ZApp.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\ZGlobal.TcGVL">
-      <SubType>Code</SubType>
-      <LinkAlways>true</LinkAlways>
-    </Compile>
     <Compile Include="ZApp\ZModuleProgram.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\ZModuleTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\_DataTypes\ZAppStep.TcDUT">
+    <Compile Include="ZApp\ZGlobal.TcGVL">
       <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\_States\ZAppSequenceBoot.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\_States\ZAppSequenceRunning.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\_States\ZAppSequenceBootFault.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ZApp\_SubObjects\ZAppSequence.TcPOU">
-      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="ZApp\App\_DataTypes" />
+    <Folder Include="ZApp\App\_States" />
+    <Folder Include="ZApp\App\_SubObjects" />
     <Folder Include="ZApp\Com" />
     <Folder Include="ZApp\Com\_DataTypes" />
     <Folder Include="ZApp\Data" />
     <Folder Include="ZApp\Data\_DataTypes" />
     <Folder Include="ZApp" />
-    <Folder Include="ZApp\_SubObjects" />
-    <Folder Include="ZApp\_States" />
-    <Folder Include="ZApp\_DataTypes" />
+    <Folder Include="ZApp\App" />
     <Folder Include="ZApp\Unit" />
     <Folder Include="ZApp\Unit\Quickstart" />
     <Folder Include="ZApp\Unit\Quickstart\_Com" />
