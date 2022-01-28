@@ -13,7 +13,6 @@ STRUCT
   CylinderY : ZApplication.ActuatorDigitalComSubscribe;
   {attribute 'ZId' := '7080a48e-fcd5-4d16-aa6f-ba8b7d442901'}
 {endregion}
-
 	 
 {region "MagnetOn : Digital"}
   MagnetOn : ZApplication.DigitalComSubscribe;

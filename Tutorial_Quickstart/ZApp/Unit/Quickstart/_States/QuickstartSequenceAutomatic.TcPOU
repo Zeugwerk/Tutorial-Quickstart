@@ -119,7 +119,6 @@ REPEAT
       END_IF
       
       Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
-    
 	  
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     QuickstartStep.AutomaticEnd:
