@@ -28,48 +28,68 @@ namespace PLC
             public byte GoHome {get; set;}
         }
          
-        public class ZEquipment_AxisManualCom
+        public class ZApplication_AxisComBase
         {
-            public ZEquipment_AxisManualCom()
+            public ZApplication_AxisComBase()
             {
-                PLC.Types.ZEquipment_AxisManualCom d = new PLC.Types.ZEquipment_AxisManualCom();
+                PLC.Types.ZApplication_AxisComBase d = new PLC.Types.ZApplication_AxisComBase();
                 this.Supported = d.Supported;
             }        
         
         
-            public ZEquipment_AxisManualCom(PLC.Types.ZEquipment_AxisManualCom d)
+            public ZApplication_AxisComBase(PLC.Types.ZApplication_AxisComBase d)
             {
                 this.Supported = d.Supported;
             }
             public byte Supported {get; set;}
         }
          
-        public class ZEquipment_AxisManualBaseFunctionComPublish
+        public class ZApplication_AxisComBaseFunctionPublish
         {
-            public ZEquipment_AxisManualBaseFunctionComPublish()
+            public ZApplication_AxisComBaseFunctionPublish()
             {
-                PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish d = new PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish();
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
+                PLC.Types.ZApplication_AxisComBaseFunctionPublish d = new PLC.Types.ZApplication_AxisComBaseFunctionPublish();
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
                 this.Name = d.Name.str;
                 this.Manufacturer = d.Manufacturer.str;
                 this.IsSimulated = d.IsSimulated;
                 this.State = d.State;
                 this.IsDrivePowered = d.IsDrivePowered;
                 this.IsDriveEnabled = d.IsDriveEnabled;
+                this.IsParked = d.IsParked;
+                
+                this.ActPosition = d.ActPosition;
+                this.ActFollowingError = d.ActFollowingError;
+                this.ActVelocity = d.ActVelocity;
+                this.ActCurrent = d.ActCurrent;
+                this.DecimalPlacesPosition = d.DecimalPlacesPosition;
+                this.DecimalPlacesVelocity = d.DecimalPlacesVelocity;
+                this.DecimalPlacesCurrent = d.DecimalPlacesCurrent;
+                
             }        
         
         
-            public ZEquipment_AxisManualBaseFunctionComPublish(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish d)
+            public ZApplication_AxisComBaseFunctionPublish(PLC.Types.ZApplication_AxisComBaseFunctionPublish d)
             {
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
                 this.Name = d.Name.str;
                 this.Manufacturer = d.Manufacturer.str;
                 this.IsSimulated = d.IsSimulated;
                 this.State = d.State;
                 this.IsDrivePowered = d.IsDrivePowered;
                 this.IsDriveEnabled = d.IsDriveEnabled;
+                this.IsParked = d.IsParked;
+                
+                this.ActPosition = d.ActPosition;
+                this.ActFollowingError = d.ActFollowingError;
+                this.ActVelocity = d.ActVelocity;
+                this.ActCurrent = d.ActCurrent;
+                this.DecimalPlacesPosition = d.DecimalPlacesPosition;
+                this.DecimalPlacesVelocity = d.DecimalPlacesVelocity;
+                this.DecimalPlacesCurrent = d.DecimalPlacesCurrent;
+                
             }
-            public PLC.Mirror.ZEquipment_AxisManualCom Extend {get; set; }
+            public PLC.Mirror.ZApplication_AxisComBase Extend {get; set; }
             public string Name {get; set; }
             public string Manufacturer {get; set; }
             public byte IsSimulated {get; set;}
@@ -77,97 +97,83 @@ namespace PLC
             public PLC.Enums.ZCore_ObjectState State {get; set;}
             public byte IsDrivePowered {get; set;}
             public byte IsDriveEnabled {get; set;}
-        }
-         
-        public class ZEquipment_AxisManualHomingComPublish
-        {
-            public ZEquipment_AxisManualHomingComPublish()
-            {
-                PLC.Types.ZEquipment_AxisManualHomingComPublish d = new PLC.Types.ZEquipment_AxisManualHomingComPublish();
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-            }        
-        
-        
-            public ZEquipment_AxisManualHomingComPublish(PLC.Types.ZEquipment_AxisManualHomingComPublish d)
-            {
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-            }
-            public PLC.Mirror.ZEquipment_AxisManualCom Extend {get; set; }
-        }
-         
-        public class ZEquipment_AxisManualCurrentComPublish
-        {
-            public ZEquipment_AxisManualCurrentComPublish()
-            {
-                PLC.Types.ZEquipment_AxisManualCurrentComPublish d = new PLC.Types.ZEquipment_AxisManualCurrentComPublish();
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-                
-                this.ActCurrent = d.ActCurrent;
-            }        
-        
-        
-            public ZEquipment_AxisManualCurrentComPublish(PLC.Types.ZEquipment_AxisManualCurrentComPublish d)
-            {
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-                
-                this.ActCurrent = d.ActCurrent;
-            }
-            public PLC.Mirror.ZEquipment_AxisManualCom Extend {get; set; }
-            
-            public double ActCurrent {get; set;}
-        }
-         
-        public class ZEquipment_AxisManualVelocityComPublish
-        {
-            public ZEquipment_AxisManualVelocityComPublish()
-            {
-                PLC.Types.ZEquipment_AxisManualVelocityComPublish d = new PLC.Types.ZEquipment_AxisManualVelocityComPublish();
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-                
-                this.ActVelocity = d.ActVelocity;
-            }        
-        
-        
-            public ZEquipment_AxisManualVelocityComPublish(PLC.Types.ZEquipment_AxisManualVelocityComPublish d)
-            {
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-                
-                this.ActVelocity = d.ActVelocity;
-            }
-            public PLC.Mirror.ZEquipment_AxisManualCom Extend {get; set; }
-            
-            public double ActVelocity {get; set;}
-        }
-         
-        public class ZEquipment_AxisManualPositionComPublish
-        {
-            public ZEquipment_AxisManualPositionComPublish()
-            {
-                PLC.Types.ZEquipment_AxisManualPositionComPublish d = new PLC.Types.ZEquipment_AxisManualPositionComPublish();
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-                this.IsReferenced = d.IsReferenced;
-                this.DecimalPlaces = d.DecimalPlaces;
-                
-                this.ActPosition = d.ActPosition;
-                this.ActFollowingError = d.ActFollowingError;
-            }        
-        
-        
-            public ZEquipment_AxisManualPositionComPublish(PLC.Types.ZEquipment_AxisManualPositionComPublish d)
-            {
-                this.Extend = new PLC.Mirror.ZEquipment_AxisManualCom(d.Extend);
-                this.IsReferenced = d.IsReferenced;
-                this.DecimalPlaces = d.DecimalPlaces;
-                
-                this.ActPosition = d.ActPosition;
-                this.ActFollowingError = d.ActFollowingError;
-            }
-            public PLC.Mirror.ZEquipment_AxisManualCom Extend {get; set; }
-            public byte IsReferenced {get; set;}
-            public short DecimalPlaces {get; set;}
+            public byte IsParked {get; set;}
             
             public double ActPosition {get; set;}
             public double ActFollowingError {get; set;}
+            public double ActVelocity {get; set;}
+            public double ActCurrent {get; set;}
+            public short DecimalPlacesPosition {get; set;}
+            public short DecimalPlacesVelocity {get; set;}
+            public short DecimalPlacesCurrent {get; set;}
+            
+        }
+         
+        public class ZApplication_AxisComHomingPublish
+        {
+            public ZApplication_AxisComHomingPublish()
+            {
+                PLC.Types.ZApplication_AxisComHomingPublish d = new PLC.Types.ZApplication_AxisComHomingPublish();
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+            }        
+        
+        
+            public ZApplication_AxisComHomingPublish(PLC.Types.ZApplication_AxisComHomingPublish d)
+            {
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+            }
+            public PLC.Mirror.ZApplication_AxisComBase Extend {get; set; }
+        }
+         
+        public class ZApplication_AxisComCurrentPublish
+        {
+            public ZApplication_AxisComCurrentPublish()
+            {
+                PLC.Types.ZApplication_AxisComCurrentPublish d = new PLC.Types.ZApplication_AxisComCurrentPublish();
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+            }        
+        
+        
+            public ZApplication_AxisComCurrentPublish(PLC.Types.ZApplication_AxisComCurrentPublish d)
+            {
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+            }
+            public PLC.Mirror.ZApplication_AxisComBase Extend {get; set; }
+        }
+         
+        public class ZApplication_AxisComVelocityPublish
+        {
+            public ZApplication_AxisComVelocityPublish()
+            {
+                PLC.Types.ZApplication_AxisComVelocityPublish d = new PLC.Types.ZApplication_AxisComVelocityPublish();
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+            }        
+        
+        
+            public ZApplication_AxisComVelocityPublish(PLC.Types.ZApplication_AxisComVelocityPublish d)
+            {
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+            }
+            public PLC.Mirror.ZApplication_AxisComBase Extend {get; set; }
+        }
+         
+        public class ZApplication_AxisComPositionPublish
+        {
+            public ZApplication_AxisComPositionPublish()
+            {
+                PLC.Types.ZApplication_AxisComPositionPublish d = new PLC.Types.ZApplication_AxisComPositionPublish();
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+                this.IsReferenced = d.IsReferenced;
+            }        
+        
+        
+            public ZApplication_AxisComPositionPublish(PLC.Types.ZApplication_AxisComPositionPublish d)
+            {
+                this.Extend = new PLC.Mirror.ZApplication_AxisComBase(d.Extend);
+                this.IsReferenced = d.IsReferenced;
+            }
+            public PLC.Mirror.ZApplication_AxisComBase Extend {get; set; }
+            public byte IsReferenced {get; set;}
         }
          
         public class ZApplication_AxisComPublish
@@ -175,30 +181,30 @@ namespace PLC
             public ZApplication_AxisComPublish()
             {
                 PLC.Types.ZApplication_AxisComPublish d = new PLC.Types.ZApplication_AxisComPublish();
-                this.Base = new PLC.Mirror.ZEquipment_AxisManualBaseFunctionComPublish(d.Base);
-                this.Homing = new PLC.Mirror.ZEquipment_AxisManualHomingComPublish(d.Homing);
+                this.Base = new PLC.Mirror.ZApplication_AxisComBaseFunctionPublish(d.Base);
+                this.Homing = new PLC.Mirror.ZApplication_AxisComHomingPublish(d.Homing);
+                this.Current = new PLC.Mirror.ZApplication_AxisComCurrentPublish(d.Current);
+                this.Velocity = new PLC.Mirror.ZApplication_AxisComVelocityPublish(d.Velocity);
+                this.Position = new PLC.Mirror.ZApplication_AxisComPositionPublish(d.Position);
                 
-                this.Current = new PLC.Mirror.ZEquipment_AxisManualCurrentComPublish(d.Current);
-                this.Velocity = new PLC.Mirror.ZEquipment_AxisManualVelocityComPublish(d.Velocity);
-                this.Position = new PLC.Mirror.ZEquipment_AxisManualPositionComPublish(d.Position);
             }        
         
         
             public ZApplication_AxisComPublish(PLC.Types.ZApplication_AxisComPublish d)
             {
-                this.Base = new PLC.Mirror.ZEquipment_AxisManualBaseFunctionComPublish(d.Base);
-                this.Homing = new PLC.Mirror.ZEquipment_AxisManualHomingComPublish(d.Homing);
+                this.Base = new PLC.Mirror.ZApplication_AxisComBaseFunctionPublish(d.Base);
+                this.Homing = new PLC.Mirror.ZApplication_AxisComHomingPublish(d.Homing);
+                this.Current = new PLC.Mirror.ZApplication_AxisComCurrentPublish(d.Current);
+                this.Velocity = new PLC.Mirror.ZApplication_AxisComVelocityPublish(d.Velocity);
+                this.Position = new PLC.Mirror.ZApplication_AxisComPositionPublish(d.Position);
                 
-                this.Current = new PLC.Mirror.ZEquipment_AxisManualCurrentComPublish(d.Current);
-                this.Velocity = new PLC.Mirror.ZEquipment_AxisManualVelocityComPublish(d.Velocity);
-                this.Position = new PLC.Mirror.ZEquipment_AxisManualPositionComPublish(d.Position);
             }
-            public PLC.Mirror.ZEquipment_AxisManualBaseFunctionComPublish Base {get; set; }
-            public PLC.Mirror.ZEquipment_AxisManualHomingComPublish Homing {get; set; }
+            public PLC.Mirror.ZApplication_AxisComBaseFunctionPublish Base {get; set; }
+            public PLC.Mirror.ZApplication_AxisComHomingPublish Homing {get; set; }
+            public PLC.Mirror.ZApplication_AxisComCurrentPublish Current {get; set; }
+            public PLC.Mirror.ZApplication_AxisComVelocityPublish Velocity {get; set; }
+            public PLC.Mirror.ZApplication_AxisComPositionPublish Position {get; set; }
             
-            public PLC.Mirror.ZEquipment_AxisManualCurrentComPublish Current {get; set; }
-            public PLC.Mirror.ZEquipment_AxisManualVelocityComPublish Velocity {get; set; }
-            public PLC.Mirror.ZEquipment_AxisManualPositionComPublish Position {get; set; }
         }
          
         public class ZApplication_ActuatorDigitalComPublish
@@ -345,56 +351,59 @@ namespace PLC
             public PLC.Mirror.QuickstartComPublishEquipment Equipment {get; set; }
         }
          
-        public class ZEquipment_AxisManualBaseFunctionComSubscribe
+        public class ZApplication_AxisComBaseFunctionSubscribe
         {
-            public ZEquipment_AxisManualBaseFunctionComSubscribe()
+            public ZApplication_AxisComBaseFunctionSubscribe()
             {
-                PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe d = new PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe();
+                PLC.Types.ZApplication_AxisComBaseFunctionSubscribe d = new PLC.Types.ZApplication_AxisComBaseFunctionSubscribe();
                 this.EnableDrive = d.EnableDrive;
                 this.DisableDrive = d.DisableDrive;
                 this.Stop = d.Stop;
+                this.Halt = d.Halt;
             }        
         
         
-            public ZEquipment_AxisManualBaseFunctionComSubscribe(PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe d)
+            public ZApplication_AxisComBaseFunctionSubscribe(PLC.Types.ZApplication_AxisComBaseFunctionSubscribe d)
             {
                 this.EnableDrive = d.EnableDrive;
                 this.DisableDrive = d.DisableDrive;
                 this.Stop = d.Stop;
+                this.Halt = d.Halt;
             }
             public byte EnableDrive {get; set;}
             public byte DisableDrive {get; set;}
             public byte Stop {get; set;}
+            public byte Halt {get; set;}
         }
          
-        public class ZEquipment_AxisManualHomingComSubscribe
+        public class ZApplication_AxisComHomingSubscribe
         {
-            public ZEquipment_AxisManualHomingComSubscribe()
+            public ZApplication_AxisComHomingSubscribe()
             {
-                PLC.Types.ZEquipment_AxisManualHomingComSubscribe d = new PLC.Types.ZEquipment_AxisManualHomingComSubscribe();
+                PLC.Types.ZApplication_AxisComHomingSubscribe d = new PLC.Types.ZApplication_AxisComHomingSubscribe();
                 this.Homing = d.Homing;
             }        
         
         
-            public ZEquipment_AxisManualHomingComSubscribe(PLC.Types.ZEquipment_AxisManualHomingComSubscribe d)
+            public ZApplication_AxisComHomingSubscribe(PLC.Types.ZApplication_AxisComHomingSubscribe d)
             {
                 this.Homing = d.Homing;
             }
             public byte Homing {get; set;}
         }
          
-        public class ZEquipment_AxisManualVelocityComSubscribe
+        public class ZApplication_AxisComVelocitySubscribe
         {
-            public ZEquipment_AxisManualVelocityComSubscribe()
+            public ZApplication_AxisComVelocitySubscribe()
             {
-                PLC.Types.ZEquipment_AxisManualVelocityComSubscribe d = new PLC.Types.ZEquipment_AxisManualVelocityComSubscribe();
+                PLC.Types.ZApplication_AxisComVelocitySubscribe d = new PLC.Types.ZApplication_AxisComVelocitySubscribe();
                 this.Velocity = d.Velocity;
                 this.MoveVelocity = d.MoveVelocity;
                 
             }        
         
         
-            public ZEquipment_AxisManualVelocityComSubscribe(PLC.Types.ZEquipment_AxisManualVelocityComSubscribe d)
+            public ZApplication_AxisComVelocitySubscribe(PLC.Types.ZApplication_AxisComVelocitySubscribe d)
             {
                 this.Velocity = d.Velocity;
                 this.MoveVelocity = d.MoveVelocity;
@@ -405,11 +414,11 @@ namespace PLC
             
         }
          
-        public class ZEquipment_AxisManualPositionComSubscribe
+        public class ZApplication_AxisComPositionSubscribe
         {
-            public ZEquipment_AxisManualPositionComSubscribe()
+            public ZApplication_AxisComPositionSubscribe()
             {
-                PLC.Types.ZEquipment_AxisManualPositionComSubscribe d = new PLC.Types.ZEquipment_AxisManualPositionComSubscribe();
+                PLC.Types.ZApplication_AxisComPositionSubscribe d = new PLC.Types.ZApplication_AxisComPositionSubscribe();
                 this.Speed = d.Speed;
                 this.Position1 = d.Position1;
                 this.MoveAbsolute1 = d.MoveAbsolute1;
@@ -426,7 +435,7 @@ namespace PLC
             }        
         
         
-            public ZEquipment_AxisManualPositionComSubscribe(PLC.Types.ZEquipment_AxisManualPositionComSubscribe d)
+            public ZApplication_AxisComPositionSubscribe(PLC.Types.ZApplication_AxisComPositionSubscribe d)
             {
                 this.Speed = d.Speed;
                 this.Position1 = d.Position1;
@@ -462,27 +471,27 @@ namespace PLC
             public ZApplication_AxisComSubscribe()
             {
                 PLC.Types.ZApplication_AxisComSubscribe d = new PLC.Types.ZApplication_AxisComSubscribe();
-                this.Base = new PLC.Mirror.ZEquipment_AxisManualBaseFunctionComSubscribe(d.Base);
-                this.Homing = new PLC.Mirror.ZEquipment_AxisManualHomingComSubscribe(d.Homing);
+                this.Base = new PLC.Mirror.ZApplication_AxisComBaseFunctionSubscribe(d.Base);
+                this.Homing = new PLC.Mirror.ZApplication_AxisComHomingSubscribe(d.Homing);
                 
-                this.Velocity = new PLC.Mirror.ZEquipment_AxisManualVelocityComSubscribe(d.Velocity);
-                this.Position = new PLC.Mirror.ZEquipment_AxisManualPositionComSubscribe(d.Position);
+                this.Velocity = new PLC.Mirror.ZApplication_AxisComVelocitySubscribe(d.Velocity);
+                this.Position = new PLC.Mirror.ZApplication_AxisComPositionSubscribe(d.Position);
             }        
         
         
             public ZApplication_AxisComSubscribe(PLC.Types.ZApplication_AxisComSubscribe d)
             {
-                this.Base = new PLC.Mirror.ZEquipment_AxisManualBaseFunctionComSubscribe(d.Base);
-                this.Homing = new PLC.Mirror.ZEquipment_AxisManualHomingComSubscribe(d.Homing);
+                this.Base = new PLC.Mirror.ZApplication_AxisComBaseFunctionSubscribe(d.Base);
+                this.Homing = new PLC.Mirror.ZApplication_AxisComHomingSubscribe(d.Homing);
                 
-                this.Velocity = new PLC.Mirror.ZEquipment_AxisManualVelocityComSubscribe(d.Velocity);
-                this.Position = new PLC.Mirror.ZEquipment_AxisManualPositionComSubscribe(d.Position);
+                this.Velocity = new PLC.Mirror.ZApplication_AxisComVelocitySubscribe(d.Velocity);
+                this.Position = new PLC.Mirror.ZApplication_AxisComPositionSubscribe(d.Position);
             }
-            public PLC.Mirror.ZEquipment_AxisManualBaseFunctionComSubscribe Base {get; set; }
-            public PLC.Mirror.ZEquipment_AxisManualHomingComSubscribe Homing {get; set; }
+            public PLC.Mirror.ZApplication_AxisComBaseFunctionSubscribe Base {get; set; }
+            public PLC.Mirror.ZApplication_AxisComHomingSubscribe Homing {get; set; }
             
-            public PLC.Mirror.ZEquipment_AxisManualVelocityComSubscribe Velocity {get; set; }
-            public PLC.Mirror.ZEquipment_AxisManualPositionComSubscribe Position {get; set; }
+            public PLC.Mirror.ZApplication_AxisComVelocitySubscribe Velocity {get; set; }
+            public PLC.Mirror.ZApplication_AxisComPositionSubscribe Position {get; set; }
         }
          
         public class ZApplication_ActuatorDigitalComSubscribe

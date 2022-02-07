@@ -37,11 +37,11 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualCom()
+            public void check_ZApplication_AxisComBase()
             {
                 IntPtr buffer = Marshal.AllocHGlobal(1);
-                PLC.Types.ZEquipment_AxisManualCom instance = (PLC.Types.ZEquipment_AxisManualCom)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualCom));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualCom), "Supported").ToInt32());
+                PLC.Types.ZApplication_AxisComBase instance = (PLC.Types.ZApplication_AxisComBase)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComBase));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBase), "Supported").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Supported));
                 
@@ -55,35 +55,59 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualBaseFunctionComPublish()
+            public void check_ZApplication_AxisComBaseFunctionPublish()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(168);
-                PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish instance = (PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish), "Extend").ToInt32());
+                IntPtr buffer = Marshal.AllocHGlobal(216);
+                PLC.Types.ZApplication_AxisComBaseFunctionPublish instance = (PLC.Types.ZApplication_AxisComBaseFunctionPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "Extend").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Extend));
-                Assert.AreEqual(1, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish), "Name").ToInt32());
+                Assert.AreEqual(1, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "Name").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(81, Marshal.SizeOf(instance.Name));
-                Assert.AreEqual(82, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish), "Manufacturer").ToInt32());
+                Assert.AreEqual(82, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "Manufacturer").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(81, Marshal.SizeOf(instance.Manufacturer));
-                Assert.AreEqual(163, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish), "IsSimulated").ToInt32());
+                Assert.AreEqual(163, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "IsSimulated").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.IsSimulated));
-                Assert.AreEqual(164, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish), "State").ToInt32());
+                Assert.AreEqual(164, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "State").ToInt32());
                 Assert.AreEqual(2, Marshal.SizeOf(Enum.GetUnderlyingType(typeof(PLC.Enums.ZCore_ObjectState))));
                 
-                Assert.AreEqual(166, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish), "IsDrivePowered").ToInt32());
+                Assert.AreEqual(166, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "IsDrivePowered").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.IsDrivePowered));
-                Assert.AreEqual(167, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComPublish), "IsDriveEnabled").ToInt32());
+                Assert.AreEqual(167, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "IsDriveEnabled").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.IsDriveEnabled));
+                Assert.AreEqual(168, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "IsParked").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(1, Marshal.SizeOf(instance.IsParked));
+                Assert.AreEqual(176, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "ActPosition").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActPosition));
+                Assert.AreEqual(184, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "ActFollowingError").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActFollowingError));
+                Assert.AreEqual(192, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "ActVelocity").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActVelocity));
+                Assert.AreEqual(200, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "ActCurrent").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActCurrent));
+                Assert.AreEqual(208, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "DecimalPlacesPosition").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(2, Marshal.SizeOf(instance.DecimalPlacesPosition));
+                Assert.AreEqual(210, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "DecimalPlacesVelocity").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(2, Marshal.SizeOf(instance.DecimalPlacesVelocity));
+                Assert.AreEqual(212, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionPublish), "DecimalPlacesCurrent").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(2, Marshal.SizeOf(instance.DecimalPlacesCurrent));
                 
                 try
                 {
-                    Assert.AreEqual(168, Marshal.SizeOf(instance));
+                    Assert.AreEqual(216, Marshal.SizeOf(instance));
                 } catch(System.InvalidProgramException ex)
                 {
                     // Marshal.Sizeof has a bug with large structures
@@ -91,11 +115,11 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualHomingComPublish()
+            public void check_ZApplication_AxisComHomingPublish()
             {
                 IntPtr buffer = Marshal.AllocHGlobal(1);
-                PLC.Types.ZEquipment_AxisManualHomingComPublish instance = (PLC.Types.ZEquipment_AxisManualHomingComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualHomingComPublish));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualHomingComPublish), "Extend").ToInt32());
+                PLC.Types.ZApplication_AxisComHomingPublish instance = (PLC.Types.ZApplication_AxisComHomingPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComHomingPublish));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComHomingPublish), "Extend").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Extend));
                 
@@ -109,20 +133,17 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualCurrentComPublish()
+            public void check_ZApplication_AxisComCurrentPublish()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(16);
-                PLC.Types.ZEquipment_AxisManualCurrentComPublish instance = (PLC.Types.ZEquipment_AxisManualCurrentComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualCurrentComPublish));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualCurrentComPublish), "Extend").ToInt32());
+                IntPtr buffer = Marshal.AllocHGlobal(1);
+                PLC.Types.ZApplication_AxisComCurrentPublish instance = (PLC.Types.ZApplication_AxisComCurrentPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComCurrentPublish));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComCurrentPublish), "Extend").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Extend));
-                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualCurrentComPublish), "ActCurrent").ToInt32());
-                // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActCurrent));
                 
                 try
                 {
-                    Assert.AreEqual(16, Marshal.SizeOf(instance));
+                    Assert.AreEqual(1, Marshal.SizeOf(instance));
                 } catch(System.InvalidProgramException ex)
                 {
                     // Marshal.Sizeof has a bug with large structures
@@ -130,20 +151,17 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualVelocityComPublish()
+            public void check_ZApplication_AxisComVelocityPublish()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(16);
-                PLC.Types.ZEquipment_AxisManualVelocityComPublish instance = (PLC.Types.ZEquipment_AxisManualVelocityComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualVelocityComPublish));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualVelocityComPublish), "Extend").ToInt32());
+                IntPtr buffer = Marshal.AllocHGlobal(1);
+                PLC.Types.ZApplication_AxisComVelocityPublish instance = (PLC.Types.ZApplication_AxisComVelocityPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComVelocityPublish));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComVelocityPublish), "Extend").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Extend));
-                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualVelocityComPublish), "ActVelocity").ToInt32());
-                // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActVelocity));
                 
                 try
                 {
-                    Assert.AreEqual(16, Marshal.SizeOf(instance));
+                    Assert.AreEqual(1, Marshal.SizeOf(instance));
                 } catch(System.InvalidProgramException ex)
                 {
                     // Marshal.Sizeof has a bug with large structures
@@ -151,29 +169,20 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualPositionComPublish()
+            public void check_ZApplication_AxisComPositionPublish()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(24);
-                PLC.Types.ZEquipment_AxisManualPositionComPublish instance = (PLC.Types.ZEquipment_AxisManualPositionComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualPositionComPublish));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComPublish), "Extend").ToInt32());
+                IntPtr buffer = Marshal.AllocHGlobal(2);
+                PLC.Types.ZApplication_AxisComPositionPublish instance = (PLC.Types.ZApplication_AxisComPositionPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComPositionPublish));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionPublish), "Extend").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Extend));
-                Assert.AreEqual(1, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComPublish), "IsReferenced").ToInt32());
+                Assert.AreEqual(1, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionPublish), "IsReferenced").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.IsReferenced));
-                Assert.AreEqual(2, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComPublish), "DecimalPlaces").ToInt32());
-                // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(2, Marshal.SizeOf(instance.DecimalPlaces));
-                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComPublish), "ActPosition").ToInt32());
-                // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActPosition));
-                Assert.AreEqual(16, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComPublish), "ActFollowingError").ToInt32());
-                // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(8, Marshal.SizeOf(instance.ActFollowingError));
                 
                 try
                 {
-                    Assert.AreEqual(24, Marshal.SizeOf(instance));
+                    Assert.AreEqual(2, Marshal.SizeOf(instance));
                 } catch(System.InvalidProgramException ex)
                 {
                     // Marshal.Sizeof has a bug with large structures
@@ -183,27 +192,27 @@ namespace PLC
             [TestMethod]
             public void check_ZApplication_AxisComPublish()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(232);
+                IntPtr buffer = Marshal.AllocHGlobal(224);
                 PLC.Types.ZApplication_AxisComPublish instance = (PLC.Types.ZApplication_AxisComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComPublish));
                 Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Base").ToInt32());
                 // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(168, Marshal.SizeOf(instance.Base));
-                Assert.AreEqual(168, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Homing").ToInt32());
+                //Assert.AreEqual(216, Marshal.SizeOf(instance.Base));
+                Assert.AreEqual(216, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Homing").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Homing));
-                Assert.AreEqual(176, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Current").ToInt32());
+                Assert.AreEqual(217, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Current").ToInt32());
                 // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(16, Marshal.SizeOf(instance.Current));
-                Assert.AreEqual(192, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Velocity").ToInt32());
+                //Assert.AreEqual(1, Marshal.SizeOf(instance.Current));
+                Assert.AreEqual(218, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Velocity").ToInt32());
                 // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(16, Marshal.SizeOf(instance.Velocity));
-                Assert.AreEqual(208, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Position").ToInt32());
+                //Assert.AreEqual(1, Marshal.SizeOf(instance.Velocity));
+                Assert.AreEqual(219, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPublish), "Position").ToInt32());
                 // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(24, Marshal.SizeOf(instance.Position));
+                //Assert.AreEqual(2, Marshal.SizeOf(instance.Position));
                 
                 try
                 {
-                    Assert.AreEqual(232, Marshal.SizeOf(instance));
+                    Assert.AreEqual(224, Marshal.SizeOf(instance));
                 } catch(System.InvalidProgramException ex)
                 {
                     // Marshal.Sizeof has a bug with large structures
@@ -282,38 +291,62 @@ namespace PLC
             [TestMethod]
             public void check_QuickstartComPublishEquipment()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(2928);
+                IntPtr buffer = Marshal.AllocHGlobal(2920);
                 PLC.Types.QuickstartComPublishEquipment instance = (PLC.Types.QuickstartComPublishEquipment)Marshal.PtrToStructure(buffer, typeof(PLC.Types.QuickstartComPublishEquipment));
                 Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "TransportX").ToInt32());
                 // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(232, Marshal.SizeOf(instance.TransportX));
-                Assert.AreEqual(232, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderY").ToInt32());
+                //Assert.AreEqual(224, Marshal.SizeOf(instance.TransportX));
+                Assert.AreEqual(224, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderY").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(600, Marshal.SizeOf(instance.CylinderY));
-                Assert.AreEqual(832, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "MagnetOn").ToInt32());
+                Assert.AreEqual(824, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "MagnetOn").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.MagnetOn));
-                Assert.AreEqual(1094, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "LimitSwitchLeft").ToInt32());
+                Assert.AreEqual(1086, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "LimitSwitchLeft").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.LimitSwitchLeft));
-                Assert.AreEqual(1356, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "LimitSwitchRight").ToInt32());
+                Assert.AreEqual(1348, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "LimitSwitchRight").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.LimitSwitchRight));
-                Assert.AreEqual(1618, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "ConveyorOn").ToInt32());
+                Assert.AreEqual(1610, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "ConveyorOn").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.ConveyorOn));
-                Assert.AreEqual(1880, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYIsDown").ToInt32());
+                Assert.AreEqual(1872, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYIsDown").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.CylinderYIsDown));
-                Assert.AreEqual(2142, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYIsUp").ToInt32());
+                Assert.AreEqual(2134, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYIsUp").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.CylinderYIsUp));
-                Assert.AreEqual(2404, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYMoveDown").ToInt32());
+                Assert.AreEqual(2396, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYMoveDown").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.CylinderYMoveDown));
-                Assert.AreEqual(2666, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYMoveUp").ToInt32());
+                Assert.AreEqual(2658, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublishEquipment), "CylinderYMoveUp").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(262, Marshal.SizeOf(instance.CylinderYMoveUp));
+                
+                try
+                {
+                    Assert.AreEqual(2920, Marshal.SizeOf(instance));
+                } catch(System.InvalidProgramException ex)
+                {
+                    // Marshal.Sizeof has a bug with large structures
+                }  
+            }
+            
+            [TestMethod]
+            public void check_QuickstartComPublish()
+            {
+                IntPtr buffer = Marshal.AllocHGlobal(2928);
+                PLC.Types.QuickstartComPublish instance = (PLC.Types.QuickstartComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.QuickstartComPublish));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublish), "State").ToInt32());
+                Assert.AreEqual(2, Marshal.SizeOf(Enum.GetUnderlyingType(typeof(PLC.Enums.ZApplication_UnitStateMachineState))));
+                
+                Assert.AreEqual(2, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublish), "Request").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(3, Marshal.SizeOf(instance.Request));
+                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublish), "Equipment").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(2920, Marshal.SizeOf(instance.Equipment));
                 
                 try
                 {
@@ -325,47 +358,26 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_QuickstartComPublish()
+            public void check_ZApplication_AxisComBaseFunctionSubscribe()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(2936);
-                PLC.Types.QuickstartComPublish instance = (PLC.Types.QuickstartComPublish)Marshal.PtrToStructure(buffer, typeof(PLC.Types.QuickstartComPublish));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublish), "State").ToInt32());
-                Assert.AreEqual(2, Marshal.SizeOf(Enum.GetUnderlyingType(typeof(PLC.Enums.ZApplication_UnitStateMachineState))));
-                
-                Assert.AreEqual(2, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublish), "Request").ToInt32());
-                // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(3, Marshal.SizeOf(instance.Request));
-                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.QuickstartComPublish), "Equipment").ToInt32());
-                // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(2928, Marshal.SizeOf(instance.Equipment));
-                
-                try
-                {
-                    Assert.AreEqual(2936, Marshal.SizeOf(instance));
-                } catch(System.InvalidProgramException ex)
-                {
-                    // Marshal.Sizeof has a bug with large structures
-                }  
-            }
-            
-            [TestMethod]
-            public void check_ZEquipment_AxisManualBaseFunctionComSubscribe()
-            {
-                IntPtr buffer = Marshal.AllocHGlobal(3);
-                PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe instance = (PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe), "EnableDrive").ToInt32());
+                IntPtr buffer = Marshal.AllocHGlobal(4);
+                PLC.Types.ZApplication_AxisComBaseFunctionSubscribe instance = (PLC.Types.ZApplication_AxisComBaseFunctionSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComBaseFunctionSubscribe));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionSubscribe), "EnableDrive").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.EnableDrive));
-                Assert.AreEqual(1, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe), "DisableDrive").ToInt32());
+                Assert.AreEqual(1, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionSubscribe), "DisableDrive").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.DisableDrive));
-                Assert.AreEqual(2, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualBaseFunctionComSubscribe), "Stop").ToInt32());
+                Assert.AreEqual(2, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionSubscribe), "Stop").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Stop));
+                Assert.AreEqual(3, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComBaseFunctionSubscribe), "Halt").ToInt32());
+                // C# this fails, but because of an error in Marshal
+                //Assert.AreEqual(1, Marshal.SizeOf(instance.Halt));
                 
                 try
                 {
-                    Assert.AreEqual(3, Marshal.SizeOf(instance));
+                    Assert.AreEqual(4, Marshal.SizeOf(instance));
                 } catch(System.InvalidProgramException ex)
                 {
                     // Marshal.Sizeof has a bug with large structures
@@ -373,11 +385,11 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualHomingComSubscribe()
+            public void check_ZApplication_AxisComHomingSubscribe()
             {
                 IntPtr buffer = Marshal.AllocHGlobal(1);
-                PLC.Types.ZEquipment_AxisManualHomingComSubscribe instance = (PLC.Types.ZEquipment_AxisManualHomingComSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualHomingComSubscribe));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualHomingComSubscribe), "Homing").ToInt32());
+                PLC.Types.ZApplication_AxisComHomingSubscribe instance = (PLC.Types.ZApplication_AxisComHomingSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComHomingSubscribe));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComHomingSubscribe), "Homing").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Homing));
                 
@@ -391,14 +403,14 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualVelocityComSubscribe()
+            public void check_ZApplication_AxisComVelocitySubscribe()
             {
                 IntPtr buffer = Marshal.AllocHGlobal(16);
-                PLC.Types.ZEquipment_AxisManualVelocityComSubscribe instance = (PLC.Types.ZEquipment_AxisManualVelocityComSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualVelocityComSubscribe));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualVelocityComSubscribe), "Velocity").ToInt32());
+                PLC.Types.ZApplication_AxisComVelocitySubscribe instance = (PLC.Types.ZApplication_AxisComVelocitySubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComVelocitySubscribe));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComVelocitySubscribe), "Velocity").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(8, Marshal.SizeOf(instance.Velocity));
-                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualVelocityComSubscribe), "MoveVelocity").ToInt32());
+                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComVelocitySubscribe), "MoveVelocity").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.MoveVelocity));
                 
@@ -412,35 +424,35 @@ namespace PLC
             }
             
             [TestMethod]
-            public void check_ZEquipment_AxisManualPositionComSubscribe()
+            public void check_ZApplication_AxisComPositionSubscribe()
             {
                 IntPtr buffer = Marshal.AllocHGlobal(72);
-                PLC.Types.ZEquipment_AxisManualPositionComSubscribe instance = (PLC.Types.ZEquipment_AxisManualPositionComSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe));
-                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "Speed").ToInt32());
+                PLC.Types.ZApplication_AxisComPositionSubscribe instance = (PLC.Types.ZApplication_AxisComPositionSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComPositionSubscribe));
+                Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "Speed").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(8, Marshal.SizeOf(instance.Speed));
-                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "Position1").ToInt32());
+                Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "Position1").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(8, Marshal.SizeOf(instance.Position1));
-                Assert.AreEqual(16, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "MoveAbsolute1").ToInt32());
+                Assert.AreEqual(16, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "MoveAbsolute1").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.MoveAbsolute1));
-                Assert.AreEqual(24, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "Position2").ToInt32());
+                Assert.AreEqual(24, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "Position2").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(8, Marshal.SizeOf(instance.Position2));
-                Assert.AreEqual(32, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "MoveAbsolute2").ToInt32());
+                Assert.AreEqual(32, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "MoveAbsolute2").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.MoveAbsolute2));
-                Assert.AreEqual(40, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "Delay").ToInt32());
+                Assert.AreEqual(40, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "Delay").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(8, Marshal.SizeOf(instance.Delay));
-                Assert.AreEqual(48, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "MoveContinuous").ToInt32());
+                Assert.AreEqual(48, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "MoveContinuous").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.MoveContinuous));
-                Assert.AreEqual(56, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "Distance").ToInt32());
+                Assert.AreEqual(56, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "Distance").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(8, Marshal.SizeOf(instance.Distance));
-                Assert.AreEqual(64, Marshal.OffsetOf(typeof(PLC.Types.ZEquipment_AxisManualPositionComSubscribe), "MoveRelative").ToInt32());
+                Assert.AreEqual(64, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComPositionSubscribe), "MoveRelative").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.MoveRelative));
                 
@@ -460,8 +472,8 @@ namespace PLC
                 PLC.Types.ZApplication_AxisComSubscribe instance = (PLC.Types.ZApplication_AxisComSubscribe)Marshal.PtrToStructure(buffer, typeof(PLC.Types.ZApplication_AxisComSubscribe));
                 Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComSubscribe), "Base").ToInt32());
                 // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(3, Marshal.SizeOf(instance.Base));
-                Assert.AreEqual(3, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComSubscribe), "Homing").ToInt32());
+                //Assert.AreEqual(4, Marshal.SizeOf(instance.Base));
+                Assert.AreEqual(4, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComSubscribe), "Homing").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(1, Marshal.SizeOf(instance.Homing));
                 Assert.AreEqual(8, Marshal.OffsetOf(typeof(PLC.Types.ZApplication_AxisComSubscribe), "Velocity").ToInt32());
@@ -591,18 +603,18 @@ namespace PLC
             [TestMethod]
             public void check_QuickstartCom()
             {
-                IntPtr buffer = Marshal.AllocHGlobal(3064);
+                IntPtr buffer = Marshal.AllocHGlobal(3056);
                 PLC.Types.QuickstartCom instance = (PLC.Types.QuickstartCom)Marshal.PtrToStructure(buffer, typeof(PLC.Types.QuickstartCom));
                 Assert.AreEqual(0, Marshal.OffsetOf(typeof(PLC.Types.QuickstartCom), "Publish").ToInt32());
                 // C# this fails, but because of an error in Marshal
-                //Assert.AreEqual(2936, Marshal.SizeOf(instance.Publish));
-                Assert.AreEqual(2936, Marshal.OffsetOf(typeof(PLC.Types.QuickstartCom), "Subscribe").ToInt32());
+                //Assert.AreEqual(2928, Marshal.SizeOf(instance.Publish));
+                Assert.AreEqual(2928, Marshal.OffsetOf(typeof(PLC.Types.QuickstartCom), "Subscribe").ToInt32());
                 // C# this fails, but because of an error in Marshal
                 //Assert.AreEqual(128, Marshal.SizeOf(instance.Subscribe));
                 
                 try
                 {
-                    Assert.AreEqual(3064, Marshal.SizeOf(instance));
+                    Assert.AreEqual(3056, Marshal.SizeOf(instance));
                 } catch(System.InvalidProgramException ex)
                 {
                     // Marshal.Sizeof has a bug with large structures

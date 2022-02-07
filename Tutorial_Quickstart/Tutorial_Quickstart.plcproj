@@ -186,19 +186,19 @@
   </ItemGroup>
   <ItemGroup>
     <PlaceholderResolution Include="ZApplication">
-      <Resolution>ZApplication, 0.8.2.16 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZApplication, 0.8.2.15 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZAux">
-      <Resolution>ZAux, 0.8.2.16 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZAux, 0.8.2.15 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZCore">
-      <Resolution>ZCore, 0.8.2.16 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZCore, 0.8.2.15 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZEquipment">
-      <Resolution>ZEquipment, 0.8.2.16 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZEquipment, 0.8.2.15 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZPlatform">
-      <Resolution>ZPlatform, 0.8.2.16 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZPlatform, 0.8.2.15 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
   <ItemGroup>
