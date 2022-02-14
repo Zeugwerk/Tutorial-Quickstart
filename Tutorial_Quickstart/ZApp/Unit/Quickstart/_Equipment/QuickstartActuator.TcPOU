@@ -31,7 +31,7 @@ END_IF
   CylinderY.SetLogger(_parent._logger);
   CylinderY.SetName(name:='CylinderY', movePlusName:='Up', moveMinusName:='Down', plusName:='IsUp', minusName:='IsDown');
   IF _parent._data.Config.Simulated THEN
-    CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Automatic, uncertainty:=10);
+    CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Manual, uncertainty:=10);
   ELSE
     CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Disabled, uncertainty:=10);
   END_IF
