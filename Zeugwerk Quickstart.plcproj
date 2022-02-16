@@ -19,143 +19,144 @@
     <Released>false</Released>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="ZApp\App\ZApp.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\App\ZApp.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\App\_DataTypes\ZAppStep.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\App\_DataTypes\ZAppStep.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\App\_States\ZAppSequenceBoot.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\App\_States\ZAppSequenceBoot.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\App\_States\ZAppSequenceBootFault.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\App\_States\ZAppSequenceBootFault.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\App\_States\ZAppSequenceRunning.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\App\_States\ZAppSequenceRunning.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\App\_SubObjects\ZAppSequence.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\App\_SubObjects\ZAppSequence.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Com\_DataTypes\ZCom.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Com\_DataTypes\ZCom.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Com\_DataTypes\ZComUnit.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Com\_DataTypes\ZComUnit.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Data\_DataTypes\ZData.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Data\_DataTypes\ZData.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Data\_DataTypes\ZDataMachine.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Data\_DataTypes\ZDataMachine.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Data\_DataTypes\ZDataConfig.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Data\_DataTypes\ZDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\IQuickstart.TcIO">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\IQuickstart.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\QuickstartUnit.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\QuickstartUnit.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartCom.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Com\QuickstartCom.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComPublish.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Com\QuickstartComPublish.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComPublishEquipment.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Com\QuickstartComPublishEquipment.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComRequest.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Com\QuickstartComRequest.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComSubscribe.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Com\QuickstartComSubscribe.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComSubscribeEquipment.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Com\QuickstartComSubscribeEquipment.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartState.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_DataTypes\QuickstartState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartStep.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_DataTypes\QuickstartStep.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartData.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Data\QuickstartData.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataConfig.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Data\QuickstartDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataMachine.TcDUT">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Data\QuickstartDataMachine.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartActuator.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Equipment\QuickstartActuator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartActuatorCylinderY.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Equipment\QuickstartActuatorCylinderY.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartAxis.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Equipment\QuickstartAxis.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartEquipment.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Equipment\QuickstartEquipment.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartIo.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Equipment\QuickstartIo.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceAutomatic.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_States\QuickstartSequenceAutomatic.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceBoot.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_States\QuickstartSequenceBoot.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceFaultReaction.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_States\QuickstartSequenceFaultReaction.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceGoHome.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_States\QuickstartSequenceGoHome.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceStop.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_States\QuickstartSequenceStop.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_SubObjects\QuickstartContainer.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_SubObjects\QuickstartContainer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_SubObjects\QuickstartSequence.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_SubObjects\QuickstartSequence.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\ZModuleProgram.TcPOU">
+    <Compile Include="Zeugwerk Quickstart\ZApp\ZModuleProgram.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\ZModuleTask.TcTTO">
+    <Compile Include="Zeugwerk Quickstart\ZApp\ZModuleTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\ZGlobal.TcGVL">
+    <Compile Include="Zeugwerk Quickstart\ZApp\ZGlobal.TcGVL">
       <SubType>Code</SubType>
       <LinkAlways>true</LinkAlways>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="ZApp\App\_DataTypes" />
-    <Folder Include="ZApp\App\_States" />
-    <Folder Include="ZApp\App\_SubObjects" />
-    <Folder Include="ZApp\Com" />
-    <Folder Include="ZApp\Com\_DataTypes" />
-    <Folder Include="ZApp\Data" />
-    <Folder Include="ZApp\Data\_DataTypes" />
-    <Folder Include="ZApp" />
-    <Folder Include="ZApp\App" />
-    <Folder Include="ZApp\Unit" />
-    <Folder Include="ZApp\Unit\Quickstart" />
-    <Folder Include="ZApp\Unit\Quickstart\_Com" />
-    <Folder Include="ZApp\Unit\Quickstart\_Data" />
-    <Folder Include="ZApp\Unit\Quickstart\_DataTypes" />
-    <Folder Include="ZApp\Unit\Quickstart\_Equipment" />
-    <Folder Include="ZApp\Unit\Quickstart\_States" />
-    <Folder Include="ZApp\Unit\Quickstart\_SubObjects" />
+    <Folder Include="Zeugwerk Quickstart" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\App\_DataTypes" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\App\_States" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\App\_SubObjects" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Com" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Com\_DataTypes" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Data" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Data\_DataTypes" />
+    <Folder Include="Zeugwerk Quickstart\ZApp" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\App" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Com" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Data" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_DataTypes" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_Equipment" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_States" />
+    <Folder Include="Zeugwerk Quickstart\ZApp\Unit\Quickstart\_SubObjects" />
   </ItemGroup>
   <ItemGroup>
     <LibraryReference Include="Tc3_Module,3.3.21.0,Beckhoff Automation GmbH">
@@ -200,11 +201,6 @@
     <PlaceholderResolution Include="ZPlatform">
       <Resolution>ZPlatform, 0.8.2.15 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Tutorial_Quickstart.tmc">
-      <SubType>Content</SubType>
-    </None>
   </ItemGroup>
   <ProjectExtensions>
     <PlcProjectOptions>
