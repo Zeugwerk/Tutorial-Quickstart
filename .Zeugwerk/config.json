@@ -2,7 +2,7 @@
   "name": "Tutorial_Quickstart.sln",
   "plcprojects": [
     {
-      "name": "Tutorial_Quickstart",
+      "name": "Zeugwerk Quickstart",
       "version": "1.0.0.0",
       "type": "App",
       "zframework": {
