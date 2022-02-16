@@ -9,7 +9,7 @@
       "version": "0.0.0.16",
       "type": "App",
       "zframework": {
-        "version": "0.8.2.5",
+        "version": "0.8.2.25",
         "references": [
           "ZApplication",
           "ZAux",
