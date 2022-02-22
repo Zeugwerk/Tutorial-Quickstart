@@ -5,9 +5,9 @@
 /// This struct should only be read from by external applications.
 TYPE QuickstartComPublish :
 STRUCT
-  State : ZApplication.UnitStateMachineState; /// state the unit is in
-  Request : QuickstartComRequest; /// booleans that indictate which action is currently possible to perform with this unit
-  Equipment : QuickstartComPublishEquipment;  /// structs for equipment objects which are used by the bridges
+  State : ZApplication.UnitStateMachineState; //< state the unit is in
+  Request : QuickstartComRequest; //< booleans that indictate which action is currently possible to perform with this unit
+  Equipment : QuickstartComPublishEquipment; //< structs for equipment objects which are used by the bridges
 END_STRUCT
 END_TYPE
 ]]></Declaration>

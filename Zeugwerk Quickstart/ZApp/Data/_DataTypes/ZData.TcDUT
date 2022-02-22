@@ -4,8 +4,8 @@
     <Declaration><![CDATA[/// Persistent data of the application divided into different categories
 TYPE ZData :
 STRUCT
-  Config : ZDataConfig;   /// configuration data that is used during boot to configure the application and its units
-  Machine : ZDataMachine; /// machine related data that is used from most sequences of the units (motor speed, axes positions, ...)
+  Config : ZDataConfig;   //< configuration data that is used during boot to configure the application and its units
+  Machine : ZDataMachine; //< machine related data that is used from most sequences of the units (motor speed, axes positions, ...)
 
 {attribute '__ZwPlcAppDataModuleContext__'} // Do not remove this attribute! It is used for code generation.  
   

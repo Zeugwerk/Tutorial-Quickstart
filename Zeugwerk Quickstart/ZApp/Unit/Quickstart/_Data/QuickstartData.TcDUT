@@ -4,8 +4,8 @@
     <Declaration><![CDATA[/// container for all data that are used by the unit
 TYPE QuickstartData :
 STRUCT
-  Config : REFERENCE TO QuickstartDataConfig; /// data required for booting the unit (axes configuration, simulation, parameters that have to be written in PREOP, ...)
-  Machine : REFERENCE TO QuickstartDataMachine; /// speeds, positions, ...
+  Config : REFERENCE TO QuickstartDataConfig; //< data required for booting the unit (axes configuration, simulation, parameters that have to be written in PREOP, ...)
+  Machine : REFERENCE TO QuickstartDataMachine; //< speeds, positions, ...
 END_STRUCT
 END_TYPE
 ]]></Declaration>

@@ -4,7 +4,7 @@
     <Declaration><![CDATA[/// configuration data that is used during boot to configure the unit
 TYPE QuickstartDataConfig :
 STRUCT
-  Simulated : BOOL; /// should the unit instance and its equipment be simulated by the framework
+  Simulated : BOOL; //< should the unit instance and its equipment be simulated by the framework
 END_STRUCT
 END_TYPE
 ]]></Declaration>
