@@ -17,14 +17,14 @@
             "ZPlatform"
           ],
           "repositories": [
-            "https://zeugwerk.at/Zeugwerk_Framework/Unstable"
+            "https://zeugwerk.at/Zeugwerk_Framework/Released"
           ],
           "hide": false
         }
       },
       "references": {},
       "repositories": [
-        "https://zeugwerk.at/Zeugwerk_Framework/Unstable"
+        "https://zeugwerk.at/Zeugwerk_Framework/Released"
       ],
       "bindings": {}
     }
