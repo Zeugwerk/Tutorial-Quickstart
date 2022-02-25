@@ -75,7 +75,7 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {endregion}
    
-{attribute '__ZwPlcUnitLoadDefaultConfigDataInitialization__'} // Do not remove this attribute! It is used for code generation.
+{attribute '__ZwPlcUnitLoadDefaultConfigData__'} // Do not remove this attribute! It is used for code generation.
 ]]></ST>
       </Implementation>
     </Method>
@@ -91,7 +91,7 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {endregion}
 
-{attribute '__ZwPlcUnitLoadDefaultDataInitialization__'} // Do not remove this attribute! It is used for code generation.]]></ST>
+{attribute '__ZwPlcUnitLoadDefaultData__'} // Do not remove this attribute! It is used for code generation.]]></ST>
       </Implementation>
     </Method>
   </POU>
