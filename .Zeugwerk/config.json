@@ -1,9 +1,9 @@
 {
-  "fileversion": 1,	
+  "fileversion": 1,
   "solution": "Zeugwerk Quickstart.sln",
   "plcs": [
     {
-      "version": "0.0.0.16",		
+      "version": "0.0.0.16",
       "name": "Zeugwerk Quickstart",
       "type": "Application",
       "frameworks": {
@@ -22,7 +22,9 @@
           "hide": false
         }
       },
-      "references": {},
+      "references": {
+        "*": []
+      },
       "repositories": [
         "https://zeugwerk.at/Zeugwerk_Framework/Released"
       ],
@@ -30,7 +32,7 @@
         "cs": [
           "QuickstartCom",
           "ZApplication.AlarmingCom"
-        ]        
+        ]
       }
     }
   ]
