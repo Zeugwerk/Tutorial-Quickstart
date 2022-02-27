@@ -559,7 +559,7 @@
                 <Value>ZObjectLib/Common/Logger</Value>
               </Attribute>
               <Attribute Name="Simulated" AttributeDataType="xs:string">
-                <Value>Indeterminate</Value>
+                <Value>Manual</Value>
               </Attribute>
               <Attribute Name="SetLogger" AttributeDataType="xs:boolean">
                 <Description>Shall the Unit Logger be added to the I/O.</Description>
@@ -571,6 +571,11 @@
               </Attribute>
               <Attribute Name="ActuatorTest" AttributeDataType="xs:boolean">
                 <Description>Should the Actuator be added to the acutatorbridge for Actuator Test purposes on an HMI</Description>
+                <DefaultValue>false</DefaultValue>
+                <Value>True</Value>
+              </Attribute>
+              <Attribute Name="IoTest" AttributeDataType="xs:boolean">
+                <Description>Should the IO of the actuator be added to the iobridge for I/O Test purposes on an HMI</Description>
                 <DefaultValue>false</DefaultValue>
                 <Value>True</Value>
               </Attribute>

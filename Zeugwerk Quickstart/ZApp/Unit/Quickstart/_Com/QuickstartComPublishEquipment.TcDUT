@@ -11,6 +11,10 @@ STRUCT
 
 {region "CylinderY : ActuatorDigital"}
   CylinderY : ZApplication.ActuatorDigitalComPublish;
+  CylinderYDown : ZApplication.DigitalComPublish;
+  CylinderYUp : ZApplication.DigitalComPublish;
+  CylinderYIsDown : ZApplication.DigitalComPublish;
+  CylinderYIsUp : ZApplication.DigitalComPublish;
   {attribute 'ZId' := '7080a48e-fcd5-4d16-aa6f-ba8b7d442901'}
 {endregion}
 
@@ -33,12 +37,6 @@ STRUCT
   ConveyorOn : ZApplication.DigitalComPublish;
   {attribute 'ZId' := '4759e894-8402-4043-9f7f-8a4df750482b'}
 {endregion}
-
-	 
-  CylinderYIsDown : ZApplication.DigitalComPublish;
-  CylinderYIsUp : ZApplication.DigitalComPublish;
-  CylinderYMoveDown : ZApplication.DigitalComPublish;
-  CylinderYMoveUp : ZApplication.DigitalComPublish;		 
 
 {attribute '__ZwPlcUnitComDeclaration__'} // Do not remove this attribute! It is used for code generation.
 

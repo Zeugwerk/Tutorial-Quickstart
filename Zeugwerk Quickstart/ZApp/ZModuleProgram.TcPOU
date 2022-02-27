@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="ZModuleProgram" Id="{a86c64be-439d-43f5-a421-6b85f6324ec2}" SpecialFunc="None">
-    <Declaration><![CDATA[/// The module program is containing objects that
-/// * are shared by units (Busmasters, (global) Logger, Safety)
+    <Declaration><![CDATA[/// The module program is containing
+/// * objects that are shared by units (Busmasters, (global) Logger, Safety)
 ///   All shared objects that are instantiated in the module context must be thread-safe if a Multitask Application that uses 1 task per unit is used.
 /// * Mutexes that are used by units to lock (sub)units.
-/// * are autarkily monitoring (several) units for errors, warnings or similiar triggers that should have 1 interface to a none-PLC context
+/// * objects that are autarkily monitoring (several) units for errors, warnings or similiar triggers that should have 1 interface to a none-PLC context
 PROGRAM ZModuleProgram
 VAR
   App : ZApp(name:='ZeugwerkTemplate', com:=ZGlobal.Com.App); 
