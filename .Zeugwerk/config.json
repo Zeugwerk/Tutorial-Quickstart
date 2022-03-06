@@ -17,7 +17,7 @@
             "ZPlatform"
           ],
           "repositories": [
-            "https://framework.zeugwerk.at/Released"
+            "https://framework.zeugwerk.dev/Released"
           ],
           "hide": false
         }
@@ -26,7 +26,7 @@
         "*": []
       },
       "repositories": [
-        "https://framework.zeugwerk.at/Released"
+        "https://framework.zeugwerk.dev/Released"
       ],
       "bindings": {
         "cs": [
