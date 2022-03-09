@@ -85,8 +85,8 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
         <ST><![CDATA[{region "Quickstart"}
   {region "UserInitCode"}
   // put your individual init code for this unit here
-  ZGlobal.Data.Machine.Quickstart.Lowspeed := 0.5;
-  ZGlobal.Data.Machine.Quickstart.Highspeed := 0.10;
+  ZGlobal.Data.Machine.Quickstart.Lowspeed := 0.7;
+  ZGlobal.Data.Machine.Quickstart.Highspeed := 1.50;
   {endregion}
   {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
 {endregion}
