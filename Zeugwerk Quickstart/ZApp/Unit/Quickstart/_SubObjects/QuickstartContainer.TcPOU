@@ -3,6 +3,7 @@
   <POU Name="QuickstartContainer" Id="{00d1fe46-b71a-4183-94a4-3e2a2c8b2071}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartContainer EXTENDS ZCore.ObjectContainer
 VAR
+  {attribute 'hide'}  
   _parent : REFERENCE TO QuickstartUnit;
 END_VAR
 ]]></Declaration>

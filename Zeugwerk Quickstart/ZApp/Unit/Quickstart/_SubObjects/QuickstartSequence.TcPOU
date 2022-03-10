@@ -3,6 +3,7 @@
   <POU Name="QuickstartSequence" Id="{699561be-52c3-41c6-9355-1134b788d177}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequence EXTENDS ZApplication.Sequence
 VAR
+  {attribute 'hide'}
   _parent : REFERENCE TO QuickstartUnit;
   _io : REFERENCE TO QuickstartIo;
   _actuator : REFERENCE TO QuickstartActuator;
