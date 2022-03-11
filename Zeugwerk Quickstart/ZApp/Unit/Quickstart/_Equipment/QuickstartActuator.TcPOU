@@ -38,10 +38,10 @@ END_IF
   CylinderY.SetMovementDuration(plusDuration:=1, minusDuration:=1);
   CylinderY.SetTimeout(plusDuration:=5, minusDuration:=5);
   _actuatorbridge.AddActuatorDigital(CylinderY, publish := _parent._com.Publish.Equipment.CylinderY, subscribe := _parent._com.Subscribe.Equipment.CylinderY);
-  _iobridge.AddDigitalOutput(CylinderY.MinusOutputInterface(), publish := _parent._com.Publish.Equipment.CylinderYDown, subscribe := _parent._com.Subscribe.Equipment.CylinderYDown);
-  _iobridge.AddDigitalOutput(CylinderY.PlusOutputInterface(), publish := _parent._com.Publish.Equipment.CylinderYUp, subscribe := _parent._com.Subscribe.Equipment.CylinderYUp);
-  _iobridge.AddDigitalInput(CylinderY.MinusInputInterface(), publish := _parent._com.Publish.Equipment.CylinderYIsDown, subscribe := _parent._com.Subscribe.Equipment.CylinderYIsDown);
-  _iobridge.AddDigitalInput(CylinderY.PlusInputInterface(), publish := _parent._com.Publish.Equipment.CylinderYIsUp, subscribe := _parent._com.Subscribe.Equipment.CylinderYIsUp);
+  _iobridge.AddDigitalOutput(CylinderY.MinusOutput, publish := _parent._com.Publish.Equipment.CylinderYDown, subscribe := _parent._com.Subscribe.Equipment.CylinderYDown);
+  _iobridge.AddDigitalOutput(CylinderY.PlusOutput, publish := _parent._com.Publish.Equipment.CylinderYUp, subscribe := _parent._com.Subscribe.Equipment.CylinderYUp);
+  _iobridge.AddDigitalInput(CylinderY.MinusInput, publish := _parent._com.Publish.Equipment.CylinderYIsDown, subscribe := _parent._com.Subscribe.Equipment.CylinderYIsDown);
+  _iobridge.AddDigitalInput(CylinderY.PlusInput, publish := _parent._com.Publish.Equipment.CylinderYIsUp, subscribe := _parent._com.Subscribe.Equipment.CylinderYIsUp);
   {region "UserInitCode"}
   // put your individual init code for this Actuator here
   {endregion}

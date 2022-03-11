@@ -26,7 +26,7 @@ REPEAT
         {attribute '__ZwPlcAppZComModuleContext__'} // Do not remove this attribute! It is used for code generation.      
 			END_IF
       
-      IF ZModuleProgram.Datetime.State() <> ZCore.ObjectState.Booting
+      IF ZModuleProgram.Datetime.State <> ZCore.ObjectState.Booting
       THEN
         _step.SetNext(ZAppStep.BootLoadDefaultData);        
 			END_IF

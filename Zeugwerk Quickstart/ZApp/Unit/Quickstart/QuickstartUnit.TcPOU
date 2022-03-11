@@ -60,7 +60,7 @@ _statemachine.SetSequence(ZApplication.UnitStateMachineState.Automatic, _automat
 
 _statemachine.SetName(_name);
 _statemachine.SetListener(THIS^);
-_statemachine.SetLogger(_loggerDecorator);
+_statemachine.SetLogger(_logger);
 
 // set initial state
 _statemachine.SetState(ZApplication.UnitStateMachineState.Boot);
