@@ -29,7 +29,7 @@ _io REF= Unit._equipment.Io;
 _actuator REF= Unit._equipment.Actuator;
 _axis REF= Unit._equipment.Axis;
 _data REF= Unit._data;
-_logger := Unit._logger;]]></ST>
+_loggerDiagnostics.SetLogger(Unit._logger);]]></ST>
       </Implementation>
     </Method>
     <Method Name="StepDecoded" Id="{e1f4631e-ca93-4a3b-9526-87c9e4f488fa}">
