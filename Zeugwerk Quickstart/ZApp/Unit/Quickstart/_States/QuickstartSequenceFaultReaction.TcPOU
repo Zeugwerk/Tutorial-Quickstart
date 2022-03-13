@@ -4,7 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceFaultReaction EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(QuickstartStep.FaultReactionBegin, QuickstartStep.FaultReactionEnd);
-  _timerSim : ZPlatform.Timer;
+  _timerSim : ZAux.Timer;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF(OnStart(_step)) THEN
