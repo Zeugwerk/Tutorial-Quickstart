@@ -98,7 +98,9 @@ END_IF
   {attribute 'ZId' := '4759e894-8402-4043-9f7f-8a4df750482b'}
 {endregion}
 
-{attribute '__ZwPlcUnitEquipmentImplementation__'} // Do not remove this attribute! It is used for code generation.]]></ST>
+{attribute '__ZwPlcUnitEquipmentImplementation__'} // Do not remove this attribute! It is used for code generation.
+
+_isInitialized := TRUE;]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>
