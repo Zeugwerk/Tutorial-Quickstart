@@ -3,12 +3,12 @@
   "solution": "Zeugwerk Quickstart.sln",
   "plcs": [
     {
-      "version": "0.0.0.16",
+      "version": "0.0.0.28",
       "name": "Zeugwerk Quickstart",
       "type": "Application",
       "frameworks": {
         "zeugwerk": {
-          "version": "0.8.2.25",
+          "version": "0.8.2.43",
           "references": [
             "ZApplication",
             "ZAux",
@@ -20,7 +20,7 @@
             "https://framework.zeugwerk.dev/Released"
           ],
           "hide": false,
-          "edition": "CE"
+          "patch": "CE"
         }
       },
       "references": {
@@ -34,6 +34,10 @@
           "QuickstartCom",
           "ZApplication.AlarmingCom"
         ]
+      },
+      "patches": {
+        "platform": {},
+        "argument": {}
       }
     }
   ]
