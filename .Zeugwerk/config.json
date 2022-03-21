@@ -19,7 +19,8 @@
           "repositories": [
             "https://framework.zeugwerk.dev/Released"
           ],
-          "hide": false
+          "hide": false,
+          "edition": "CE"
         }
       },
       "references": {
