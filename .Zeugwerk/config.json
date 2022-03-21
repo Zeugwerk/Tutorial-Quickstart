@@ -17,10 +17,9 @@
             "ZPlatform"
           ],
           "repositories": [
-            "https://framework.zeugwerk.dev/Released"
+            "https://framework.zeugwerk.dev/CE"
           ],
-          "hide": false,
-          "patch": "CE"
+          "hide": false
         }
       },
       "references": {
