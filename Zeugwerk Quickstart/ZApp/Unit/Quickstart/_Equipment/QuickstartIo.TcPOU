@@ -45,7 +45,7 @@ END_IF
 {region "MagnetOn : DigitalOutput"}
   MagnetOn.SetLogger(_parent._logger);
   MagnetOn.SetName('MagnetOn');
-  MagnetOn.SetSimulation(_parent._data.Config.Simulated);
+  MagnetOn.Simulation:=_parent._data.Config.Simulated;
   MagnetOn.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalOutput(MagnetOn, publish := _parent._com.Publish.Equipment.MagnetOn, subscribe := _parent._com.Subscribe.Equipment.MagnetOn);
 
@@ -59,7 +59,7 @@ END_IF
 {region "LimitSwitchLeft : DigitalInput"}
   LimitSwitchLeft.SetLogger(_parent._logger);
   LimitSwitchLeft.SetName('LimitSwitchLeft');
-  LimitSwitchLeft.SetSimulation(_parent._data.Config.Simulated);
+  LimitSwitchLeft.Simulation:=_parent._data.Config.Simulated;
   LimitSwitchLeft.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalInput(LimitSwitchLeft, publish := _parent._com.Publish.Equipment.LimitSwitchLeft, subscribe := _parent._com.Subscribe.Equipment.LimitSwitchLeft);
 
@@ -73,7 +73,7 @@ END_IF
 {region "LimitSwitchRight : DigitalInput"}
   LimitSwitchRight.SetLogger(_parent._logger);
   LimitSwitchRight.SetName('LimitSwitchRight');
-  LimitSwitchRight.SetSimulation(_parent._data.Config.Simulated);
+  LimitSwitchRight.Simulation:=_parent._data.Config.Simulated;
   LimitSwitchRight.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalInput(LimitSwitchRight, publish := _parent._com.Publish.Equipment.LimitSwitchRight, subscribe := _parent._com.Subscribe.Equipment.LimitSwitchRight);
 
@@ -87,7 +87,7 @@ END_IF
 {region "ConveyorOn : DigitalOutput"}
   ConveyorOn.SetLogger(_parent._logger);
   ConveyorOn.SetName('ConveyorOn');
-  ConveyorOn.SetSimulation(_parent._data.Config.Simulated);
+  ConveyorOn.Simulation:=_parent._data.Config.Simulated;
   ConveyorOn.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalOutput(ConveyorOn, publish := _parent._com.Publish.Equipment.ConveyorOn, subscribe := _parent._com.Subscribe.Equipment.ConveyorOn);
 

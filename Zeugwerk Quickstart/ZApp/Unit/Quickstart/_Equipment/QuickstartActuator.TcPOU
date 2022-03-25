@@ -32,7 +32,8 @@ END_IF
 {region "CylinderY : ActuatorDigitalBiLsPlusMinus"}
   CylinderY.SetLogger(_parent._logger);
   CylinderY.SetName(name:='CylinderY', movePlusName:='Up', moveMinusName:='Down', plusName:='IsUp', minusName:='IsDown');
-  CylinderY.SetSimulation(mode:=ZEquipment.ActuatorDigitalSimulation.Manual, uncertainty:=10);
+  CylinderY.Simulation:=ZEquipment.ActuatorDigitalSimulation.Manual;
+  CylinderY.SetSimulationUncertainty(uncertainty:=10);
   CylinderY.SetDelay(plusStartDuration:=0, plusEndDuration:=0, minusStartDuration:=0, minusEndDuration:=0, stop:=0);
   CylinderY.SetSwitchDuration(plusDuration:=0.2, minusDuration:=0.2);
   CylinderY.SetMovementDuration(plusDuration:=1, minusDuration:=1);
