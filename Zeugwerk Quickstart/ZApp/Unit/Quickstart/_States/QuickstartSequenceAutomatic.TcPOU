@@ -23,7 +23,7 @@ REPEAT
         _io.ConveyorOn.Enable(TRUE);
       END_IF
 	  
-      IF _io.LimitSwitchRight.IsEnabled
+      IF _io.LimitSwitchRight.Enabled
       THEN
         _step.SetNext(QuickstartStep.AutomaticConveyorStop);
       END_IF
