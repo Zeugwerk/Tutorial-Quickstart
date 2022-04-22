@@ -1,43 +1,48 @@
 {
   "fileversion": 1,
   "solution": "Zeugwerk Quickstart.sln",
-  "plcs": [
+  "projects": [
     {
-      "version": "0.0.0.28",
       "name": "Zeugwerk Quickstart",
-      "type": "Application",
-      "frameworks": {
-        "zeugwerk": {
-          "version": "0.8.2.56",
-          "references": [
-            "ZApplication",
-            "ZAux",
-            "ZCore",
-            "ZEquipment",
-            "ZPlatform"
-          ],
+      "plcs": [
+        {
+          "version": "0.0.0.28",
+          "name": "Zeugwerk Quickstart",
+          "type": "Application",
+          "frameworks": {
+            "zeugwerk": {
+              "version": "0.8.2.56",
+              "references": [
+                "ZApplication",
+                "ZAux",
+                "ZCore",
+                "ZEquipment",
+                "ZPlatform"
+              ],
+              "repositories": [
+                "https://framework.zeugwerk.dev/CE"
+              ],
+              "hide": false
+            }
+          },
+          "references": {
+            "*": []
+          },
           "repositories": [
-            "https://framework.zeugwerk.dev/CE"
+            "https://framework.zeugwerk.dev/Release"
           ],
-          "hide": false
+          "bindings": {
+            "cs": [
+              "QuickstartCom",
+              "ZApplication.AlarmingCom"
+            ]
+          },
+          "patches": {
+            "platform": {},
+            "argument": {}
+          }
         }
-      },
-      "references": {
-        "*": []
-      },
-      "repositories": [
-        "https://framework.zeugwerk.dev/Release"
-      ],
-      "bindings": {
-        "cs": [
-          "QuickstartCom",
-          "ZApplication.AlarmingCom"
-        ]
-      },
-      "patches": {
-        "platform": {},
-        "argument": {}
-      }
+      ]
     }
   ]
 }
