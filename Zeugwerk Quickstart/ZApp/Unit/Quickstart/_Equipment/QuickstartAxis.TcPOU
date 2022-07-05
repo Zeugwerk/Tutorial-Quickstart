@@ -30,7 +30,7 @@ END_IF
 {region "TransportX : AxisPlcOpenMc"}
   TransportX.SetLogger(_parent._logger);
   TransportX.SetName(name:='TransportX');
-  TransportX.Simulation:=_parent._data.Config.Simulated;
+  TransportX.SetSimulation(on:=_parent._data.Config.Simulated);
   _axisbridge.AddAxisPlcOpenMc(TransportX, publish := _parent._com.Publish.Equipment.TransportX, subscribe := _parent._com.Subscribe.Equipment.TransportX);
 
   {region "UserInitCode"}
