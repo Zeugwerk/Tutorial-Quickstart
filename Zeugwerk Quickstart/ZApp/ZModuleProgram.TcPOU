@@ -1,25 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="ZModuleProgram" Id="{a86c64be-439d-43f5-a421-6b85f6324ec2}" SpecialFunc="None">
-    <Declaration><![CDATA[/// The module program is containing
-/// * objects that are shared by units (Busmasters, (global) Logger, Safety)
-///   All shared objects that are instantiated in the module context must be thread-safe if a Multitask Application that uses 1 task per unit is used.
-/// * Mutexes that are used by units to lock (sub)units.
-/// * objects that are autarkily monitoring (several) units for errors, warnings or similiar triggers that should have 1 interface to a none-PLC context
+    <Declaration><![CDATA[/// Zeugwerk Application
 PROGRAM ZModuleProgram
 VAR
-  App : ZApp(name:='ZeugwerkTemplate', com:=ZGlobal.Com.App); 
-
-  Datetime : ZAux.DateTimeUM; 
-
-  // object that is used for handling alarms (messages for operators) in the framework
+{region "ZModuleProgram : ZApp"}
+  App : ZApp(name:='Zeugwerk Quickstart', com:=ZGlobal.Com.App);
+  Datetime : ZAux.DateTimeUM;  
+{endregion}
+{region "ZModuleProgram : Logging"}
   Alarming : ZApplication.Alarming(App, datetime := Datetime, com := ZGlobal.Com.Alarming);
-     
-  LoggerFile : ZAux.LoggerFile7FF(App, datetime := Datetime, filePath:='C:\zgwk\logs\messages.log', target:='');
+  LoggerFile : ZAux.LoggerFile7FF(App, datetime := Datetime, filePath:='C:\Zeugwerk\logs\messages.log', target:='');
   Logger : ZAux.Logging;
-
-{attribute '__ZwPlcAppZComModuleContext__'} // Do not remove this attribute! It is used for code generation.
-
+{endregion}  
+{attribute '__ZwPlcApplicationModuleProgramDeclaration__'} // Do not remove this attribute! It is used for code generation.
 {region "Quickstart"}
 {undefine RunInSeparateProgram}
 {IF NOT (defined (Quickstart_disabled)) AND NOT (defined (RunInSeparateProgram))}
@@ -36,8 +30,11 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[Datetime.Cyclic();
+      <ST><![CDATA[{region "ZModuleProgram : ZApp"}
+Datetime.Cyclic();
 App.Cyclic();
+{endregion}
+{attribute '__ZwPlcApplicationModuleProgramImplementation__'} // Do not remove this attribute! It is used for code generation.
 ]]></ST>
     </Implementation>
   </POU>
