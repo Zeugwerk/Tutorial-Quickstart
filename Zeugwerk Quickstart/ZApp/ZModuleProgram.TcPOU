@@ -4,14 +4,16 @@
     <Declaration><![CDATA[/// Zeugwerk Application
 PROGRAM ZModuleProgram
 VAR
-{region "ZModuleProgram : ZApp"}
+{region "ZModuleProgram : Utility"}
   App : ZApp(name:='Zeugwerk Quickstart', com:=ZGlobal.Com.App);
-  Datetime : ZAux.DateTimeUM;  
+  Datetime : ZAux.DateTimeUM;
+  {attribute 'ZId' := ''}
 {endregion}
 {region "ZModuleProgram : Logging"}
   Alarming : ZApplication.Alarming(App, datetime := Datetime, com := ZGlobal.Com.Alarming);
   LoggerFile : ZAux.LoggerFile7FF(App, datetime := Datetime, filePath:='C:\Zeugwerk\logs\messages.log', target:='');
   Logger : ZAux.Logging;
+  {attribute 'ZId' := ''}
 {endregion}  
 {attribute '__ZwPlcApplicationModuleProgramDeclaration__'} // Do not remove this attribute! It is used for code generation.
 {region "Quickstart"}
@@ -30,9 +32,10 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[{region "ZModuleProgram : ZApp"}
-Datetime.Cyclic();
-App.Cyclic();
+      <ST><![CDATA[{region "ZModuleProgram : Utility"}
+  Datetime.Cyclic();
+  App.Cyclic();
+  {attribute 'ZId' := ''}
 {endregion}
 {attribute '__ZwPlcApplicationModuleProgramImplementation__'} // Do not remove this attribute! It is used for code generation.
 ]]></ST>
