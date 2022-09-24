@@ -53,7 +53,7 @@ REPEAT
   ELSE
     Abort('sequence contains unhandled step');
   END_CASE
-UNTIL _step.IsNotRepeatable() OR_ELSE NOT IsBusy() END_REPEAT]]></ST>
+UNTIL _step.IsNotRepeatable() OR_ELSE NOT Busy END_REPEAT]]></ST>
     </Implementation>
     <Method Name="IsCommissioning" Id="{a3ea03ec-ee5f-4d37-b289-be135ee49366}">
       <Declaration><![CDATA[METHOD  IsCommissioning : BOOL
