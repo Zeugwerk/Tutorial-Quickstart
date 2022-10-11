@@ -5,8 +5,8 @@
 FUNCTION_BLOCK QuickstartUnit EXTENDS ZApplication.Unit IMPLEMENTS IQuickstart, ZAux.IStateMachineListener
 VAR
   _equipment : QuickstartEquipment(THIS^);
-  _data : QuickstartData;
-  _com : REFERENCE TO QuickstartCom;
+  _data : QuickstartDataRef;
+  _com : QuickstartComRef;
 
   _boot : QuickstartSequenceBoot(THIS^);
   _automatic : QuickstartSequenceAutomatic(THIS^);
@@ -57,7 +57,8 @@ _alarmingDecorator.FB_init(bInitRetains, bInCopyCode, name, ZModuleProgram.Alarm
 // setup data
 _data.Config REF= configdata;
 _data.Machine REF= machinedata;
-_com REF= com;
+_com.Publish REF= com.Publish;
+_com.Subscribe REF= com.Subscribe;
 
 {attribute '__ZwPlcUnitConstructData__'} // Do not remove this attribute! It is used for code generation.
 

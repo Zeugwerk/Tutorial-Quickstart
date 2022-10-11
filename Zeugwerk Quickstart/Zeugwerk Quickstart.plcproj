@@ -76,13 +76,16 @@
     <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComSubscribeEquipment.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComRef.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartStep.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartData.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataRef.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataConfig.TcDUT">

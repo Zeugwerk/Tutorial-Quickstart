@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="QuickstartComRef" Id="{c7657402-de75-4b2c-885d-a14f8ac7a9fc}">
+    <Declaration><![CDATA[TYPE QuickstartComRef :
+STRUCT
+  Publish : REFERENCE TO QuickstartComPublish;
+  Subscribe : REFERENCE TO QuickstartComSubscribe;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>
