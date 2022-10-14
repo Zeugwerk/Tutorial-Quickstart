@@ -8,7 +8,7 @@ VAR
   _io : REFERENCE TO QuickstartIo;
   _actuator : REFERENCE TO QuickstartActuator;
   _axis : REFERENCE TO QuickstartAxis;
-  _data : REFERENCE TO QuickstartData;
+  _data : REFERENCE TO QuickstartDataRef;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -24,11 +24,11 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_parent REF= unit;
-_alarming := Unit._alarming;
-_io REF= Unit._equipment.Io;
-_actuator REF= Unit._equipment.Actuator;
-_axis REF= Unit._equipment.Axis;
-_data REF= Unit._data;
+_alarming := unit._alarming;
+_io REF= unit._equipment.Io;
+_actuator REF= unit._equipment.Actuator;
+_axis REF= unit._equipment.Axis;
+_data REF= unit._data;
 _loggerDiagnostics.SetLogger(Unit._logger);]]></ST>
       </Implementation>
     </Method>
