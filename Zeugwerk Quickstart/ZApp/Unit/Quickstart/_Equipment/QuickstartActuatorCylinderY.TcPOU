@@ -8,11 +8,11 @@
     <Method Name="DownAsync" Id="{c31ab7dc-5c2f-40c5-8913-394da617c353}">
       <Declaration><![CDATA[METHOD PUBLIC DownAsync
 VAR_INPUT
-  returnObject : ZCore.IAbortable;
+  startToken : ZCore.IStartToken;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[MoveMinusAsync(returnObject:=returnObject);]]></ST>
+        <ST><![CDATA[MoveMinusAsync(startToken:=startToken);]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsDown" Id="{c35402ec-55a0-4878-bbf1-34cca8d7c4be}">
@@ -36,11 +36,11 @@ END_VAR
     <Method Name="UpAsync" Id="{1297cc3e-78f0-462b-9af4-239adca9aab8}">
       <Declaration><![CDATA[METHOD PUBLIC UpAsync
 VAR_INPUT
-  returnObject : ZCore.IAbortable;
+  startToken : ZCore.IStartToken;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[MovePlusAsync(returnObject:=returnObject);]]></ST>
+        <ST><![CDATA[MovePlusAsync(startToken:=startToken);]]></ST>
       </Implementation>
     </Method>
   </POU>
