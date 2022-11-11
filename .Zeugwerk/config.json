@@ -20,7 +20,7 @@
                 "ZPlatform"
               ],
               "repositories": [
-                "https://framework.zeugwerk.dev/CE"
+                "https://framework.zeugwerk.dev/Distribution"
               ],
               "hide": false
             }
@@ -29,7 +29,7 @@
             "*": []
           },
           "repositories": [
-            "https://framework.zeugwerk.dev/Release"
+            "https://framework.zeugwerk.dev/Distribution"
           ],
           "bindings": {
             "cs": [
