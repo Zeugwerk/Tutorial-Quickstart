@@ -161,11 +161,6 @@
     <Folder Include="ZApp\Unit\Quickstart\_SubObjects" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Zeugwerk Quickstart.tmc">
-      <SubType>Content</SubType>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <PlaceholderReference Include="Tc3_Module">
       <DefaultResolution>Tc3_Module, * (Beckhoff Automation GmbH)</DefaultResolution>
       <Namespace>Tc3_Module</Namespace>
