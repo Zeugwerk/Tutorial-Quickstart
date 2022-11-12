@@ -7,9 +7,6 @@
     <PouCall>
       <Name>ZModuleProgram</Name>
     </PouCall>
-    <PouCall>
-      <Name>ZeugwerkFramework</Name>
-    </PouCall>
     <TaskFBGuid>{a377e5c0-859e-4863-a781-04b8858920f3}</TaskFBGuid>
     <Fb_init>{d391bf74-b8d6-41ae-bc0b-d7771c9928a6}</Fb_init>
     <Fb_exit>{334d01cd-a023-4713-82c5-e4a728b888b4}</Fb_exit>
