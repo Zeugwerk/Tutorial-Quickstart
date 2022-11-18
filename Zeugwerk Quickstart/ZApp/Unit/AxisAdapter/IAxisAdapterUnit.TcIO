@@ -410,10 +410,6 @@ END_VAR]]></Declaration>
 METHOD Unlock : BOOL
 VAR_INPUT
   unit : REFERENCE TO Unit; //< unit that wants to take control of the object
-END_VAR
-VAR
-  transferLock : BOOL; //< do we need to transfer the lock from the former locker to the unit itself
-  selfLocked : BOOL;
 END_VAR]]></Declaration>
     </Method>
   </Itf>
