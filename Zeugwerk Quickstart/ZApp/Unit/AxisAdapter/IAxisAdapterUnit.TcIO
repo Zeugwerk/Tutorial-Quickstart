@@ -166,6 +166,10 @@ VAR_INPUT
   window : LREAL; //< If an axis uses an explicit position window, this value may be discarded.
 END_VAR]]></Declaration>
     </Method>
+    <Method Name="IsLocked" Id="{766d1585-1930-437b-9fa1-a5d57c1e37c2}">
+      <Declaration><![CDATA[METHOD IsLocked : BOOL
+]]></Declaration>
+    </Method>
     <Property Name="Manufacturer" Id="{b49f7943-c331-4cbf-8c4c-0c30e2db31f0}">
       <Declaration><![CDATA[/// Returns the manufactorer of the axis as human-readable text
 PROPERTY Manufacturer : ZCore.ZString]]></Declaration>
