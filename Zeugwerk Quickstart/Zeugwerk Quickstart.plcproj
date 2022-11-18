@@ -52,6 +52,9 @@
     <Compile Include="ZApp\Data\_DataTypes\ZDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\AxisAdapter\IAxisAdapterUnit.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\IQuickstart.TcIO">
       <SubType>Code</SubType>
     </Compile>
@@ -130,6 +133,9 @@
     <Compile Include="ZApp\Unit\Quickstart\_SubObjects\QuickstartSequence.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\AxisAdapter\AxisAdapterUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\ZModuleProgram.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -152,6 +158,7 @@
     <Folder Include="ZApp" />
     <Folder Include="ZApp\App" />
     <Folder Include="ZApp\Unit" />
+    <Folder Include="ZApp\Unit\AxisAdapter" />
     <Folder Include="ZApp\Unit\Quickstart" />
     <Folder Include="ZApp\Unit\Quickstart\_Com" />
     <Folder Include="ZApp\Unit\Quickstart\_Data" />
@@ -191,19 +198,19 @@
       <Resolution>Tc3_Module, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZApplication">
-      <Resolution>ZApplication, 0.10.5.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZApplication, 0.10.16.2 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZAux">
-      <Resolution>ZAux, 0.10.5.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZAux, 0.10.16.2 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZCore">
-      <Resolution>ZCore, 0.10.5.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZCore, 0.10.16.2 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZEquipment">
-      <Resolution>ZEquipment, 0.10.5.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZEquipment, 0.10.16.2 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZPlatform">
-      <Resolution>ZPlatform, 0.10.5.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZPlatform, 0.10.16.2 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
   <ProjectExtensions>

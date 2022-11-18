@@ -1,0 +1,490 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="AxisAdapterUnit" Id="{80eb4913-a977-4cb3-ab12-782125af7eac}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Declaration of a distinct unit of this application
+FUNCTION_BLOCK AxisAdapterUnit EXTENDS ZApplication.Unit IMPLEMENTS IAxisAdapterUnit
+VAR
+  _axis : REFERENCE TO ZEquipment.AxisPlcOpenMc;
+END_VAR
+
+{attribute 'ZId' := 'b296fd1e-19a7-48a9-af5b-a51b8d353780'}]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[State := _axis.State;
+_errorCause := _axis;
+
+IF State = UnitStateMachineState.Idle AND_THEN _mutex.IsLockedBy(THIS)
+THEN
+  Unlock(THIS^);
+END_IF
+]]></ST>
+    </Implementation>
+    <Property Name="ActualCurrent" Id="{2eda2c57-d93a-456c-a23b-3391647d25cf}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisFeedbackCurrent#ActualCurrent
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualCurrent : LREAL]]></Declaration>
+      <Get Name="Get" Id="{a9f619ea-8441-4c36-94bb-85ddbd75c539}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ActualFollowingError" Id="{8a155a0c-1ff7-43bc-b554-48fa5294a3aa}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisFeedbackPosition#ActualFollowingError
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualFollowingError : LREAL]]></Declaration>
+      <Get Name="Get" Id="{6ed294e7-4093-4f70-93bc-35c0cc3232b8}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ActualMotionState" Id="{18dc49ad-18e9-4751-b56d-459fbf5bf67b}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#ActualMotionState
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualMotionState : AxisMotionState]]></Declaration>
+      <Get Name="Get" Id="{ce42e687-cd1d-4f01-b0ad-58e296489466}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ActualMotionState := _axis.ActualMotionState;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ActualPosition" Id="{8338be62-7677-4089-bd20-6c7b8a79bd90}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisFeedbackPosition#ActualPosition
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualPosition : LREAL]]></Declaration>
+      <Get Name="Get" Id="{e6e10b92-3e1c-4e4c-b5c9-f5818a9f1607}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ActualSafetyState" Id="{f12f1e78-193a-4bee-9637-4685ad706363}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.AxisPlcOpenMcImpl#ActualSafetyState
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualSafetyState : AxisSafetyStateFlags]]></Declaration>
+      <Get Name="Get" Id="{5b468a03-389e-4b0f-b48a-b2650e3a1938}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ActualVelocity" Id="{bf277d84-f7c3-4622-8922-5c6df9aa6c79}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisFeedbackVelocity#ActualVelocity
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualVelocity : LREAL]]></Declaration>
+      <Get Name="Get" Id="{14d1bd33-1b20-48f0-a7ac-f6e2a0a757c7}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="DriveEnabled" Id="{e96cef2f-144b-4432-842e-32184cf06c45}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#DriveEnabled
+{attribute 'monitoring' := 'call'}
+PROPERTY DriveEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{85f480c2-390d-4426-bc58-31d94fc563be}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[DriveEnabled := _axis.DriveEnabled;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="DrivePowered" Id="{766bcf7f-952d-45a2-ba18-47da4cf640da}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#DrivePowered
+{attribute 'monitoring' := 'call'}
+PROPERTY DrivePowered : BOOL]]></Declaration>
+      <Get Name="Get" Id="{75c21c97-8436-4e78-b48b-e95f3364ac9d}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[DrivePowered := _axis.DrivePowered;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="EnableDriveAsync" Id="{0af149eb-d030-01a0-1b43-40d0a5e1d028}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#EnableDriveAsync
+METHOD EnableDriveAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  on : BOOL;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.EnableDriveAsync(startToken := cancellationToken, on);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="FB_init" Id="{0bc4af30-c1f8-4d4a-b096-36ece2645338}">
+      <Declaration><![CDATA[METHOD FB_init : BOOL
+VAR_INPUT
+  bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
+  bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
+  parent : ZCore.IManagedObject; // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
+  axis : REFERENCE TO ZEquipment.AxisPlcOpenMc;
+
+{attribute '__ZwPlcUnitConstructData__'} // Do not remove this attribute! It is used for code generation.
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// initialize local logger decorator
+_loggerDecorator.FB_init(bInitRetains, bInCopyCode, _stringBuilder.Append('UnitAdapter').Append(axis.Name()).ToString(), ZModuleProgram.Logger);
+_alarmingDecorator.FB_init(bInitRetains, bInCopyCode, _stringBuilder.Append('UnitAdapter').Append(axis.Name()).ToString(), ZModuleProgram.Alarming);
+_axis REF= axis;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="HaltAsync" Id="{5c0b8c06-e7f3-0aec-05f5-27331962b242}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#HaltAsync
+METHOD HaltAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.HaltAsync(cancellationToken);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="HomingAsync" Id="{1fdf36ea-bfa1-0f90-0031-c2d3568fb305}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisHoming#HomingAsync
+METHOD HomingAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.HomingAsync(startToken := cancellationToken);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsAtPosition" Id="{e4d8ccff-aa65-436e-95a5-56c96c01841c}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisMovePosition#IsAtPosition
+METHOD IsAtPosition : BOOL
+VAR_INPUT
+  pos : LREAL;
+  window : LREAL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsAtPosition := _axis.IsAtPosition(pos, window);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LockAxis" Id="{9a04fcb8-c071-4900-b5c7-d81c89a37a4d}">
+      <Declaration><![CDATA[METHOD PRIVATE LockAxis : BOOL
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object  
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// if there are any critical alarming messages present that require acknowledgement,
+// then do not run any sequence
+IF _alarming <> 0 AND_THEN _alarming.AlarmRaised
+THEN
+  Reject(cancellationToken, _stringBuilder.Append('Start ').Append(' rejected - ').AppendError(_alarming.ErrorSource()).ToString());
+  RETURN;  
+END_IF
+
+IF NOT __ISVALIDREF(unit)
+THEN
+  Reject(cancellationToken, _stringBuilder.Append('Start ').Append(' rejected - AxisAdapter requires unit reference').ToString());
+  RETURN;  
+END_IF
+
+// request exclusive access to this unit
+IF NOT TryLock(unit)
+THEN
+  Reject(cancellationToken, 'request rejected, unit is locked');
+  RETURN;
+END_IF
+
+LockAxis := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Manufacturer" Id="{b4bb1f37-4aaa-4afa-b135-0822caf528d3}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#Manufacturer
+PROPERTY Manufacturer : ZCore.ZString]]></Declaration>
+      <Get Name="Get" Id="{9dd99f5e-17b9-4090-9278-d5a9a60d2daf}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Manufacturer := _axis.Manufacturer;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="MoveAbsoluteAsync" Id="{0466b40b-832a-0a4a-2b26-635f158c580f}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisMovePosition#MoveAbsoluteAsync
+///
+/// If a [MoveAbsoluteAsync](xref:ZEquipment.IAxisMovePosition#MoveAbsoluteAsync) or [MoveRelativeAsync](xref:ZEquipment.IAxisMovePosition#MoveRelativeAsync) 
+/// command is currently being executed, calling this method can be used to overwrite the current move command. **This is an exeception to the rule** that this method
+/// should not be called while the axis is busy.
+METHOD MoveAbsoluteAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  position : LREAL; //< Position in drive position units, usually millimeter or degree
+  speed : LREAL; //< Speed in drive speed units, usually millimeter-per-second, or degree-per-second
+END_VAR
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.MoveAbsoluteAsync(cancellationToken, position, speed);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveRelativeAsync" Id="{d5329a81-058a-0074-20fc-08e77f12659f}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisMovePosition#MoveRelativeAsync
+///
+/// If a [MoveAbsoluteAsync](xref:ZEquipment.IAxisMovePosition#MoveAbsoluteAsync) or [MoveRelativeAsync](xref:ZEquipment.IAxisMovePosition#MoveRelativeAsync) 
+/// command is currently being executed, calling this method can be used to overwrite the current move command. **This is an exeception to the rule** that this method
+/// should not be called while the axis is busy.
+METHOD MoveRelativeAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  distance : LREAL; //< Position in drive position units, usually millimeter or degree
+  speed : LREAL; //< Speed in drive spped units, usually millimeter-per-second, or degree-per-second
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.MoveRelativeAsync(cancellationToken, distance, speed);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveVelocityAsync" Id="{d2a28c60-706b-0564-3735-534c9fb91179}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisMoveVelocity#MoveVelocityAsync
+///
+/// If a [MoveVelocityAsync](xref:ZEquipment.IAxisMovePosition#MoveVelocityAsync)
+/// command is currently being executed, calling this method can be used to overwrite the current move command. **This is an exeception to the rule** that this method
+/// should not be called while the axis is busy.
+METHOD MoveVelocityAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object 
+  velocity : LREAL; //< velocity in drive velocity units, usually millimeter-per-second, or degree-per-second; for variable frequency drives rotations/minute are common
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.MoveVelocityAsync(cancellationToken, velocity);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Parameter" Id="{71a68cec-789f-0ecb-22eb-6f2ded9b77f6}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#Parameter
+PROPERTY Parameter : ZCore.IParameterChannel]]></Declaration>
+      <Get Name="Get" Id="{335bece3-da91-0432-1ea6-848822d217a7}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Parameter := _axis.Parameter;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="ParametrizeAsync" Id="{f1735a89-1598-0b2b-04bc-661ac2629799}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#ParametrizeAsync
+METHOD ParametrizeAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.ParametrizeAsync(cancellationToken);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ParkAsync" Id="{d0b40846-b337-0429-0799-6571258bfdbc}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#ParkAsync
+METHOD ParkAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  on : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.ParkAsync(cancellationToken, on);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Parked" Id="{cc6b4a1f-2b1c-41fc-8b12-2e8d5a019211}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#Parked
+{attribute 'monitoring' := 'call'}
+PROPERTY Parked : BOOL]]></Declaration>
+      <Get Name="Get" Id="{0d3353ba-df5f-43b9-98f4-ffdbbd5fb37a}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Parked := _axis.Parked;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="RebootAsync" Id="{b52e6a55-9ff8-4191-8e35-ba55a9d37670}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.Axis#RebootAsync
+METHOD RebootAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.RebootAsync(cancellationToken);]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Referenced" Id="{270c3fc6-2886-406c-9646-b9f6c19c3490}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisFeedbackPosition#Referenced
+{attribute 'monitoring' := 'call'}
+PROPERTY Referenced : BOOL]]></Declaration>
+      <Get Name="Get" Id="{fefdabf5-1c4a-476a-8fba-ebe0222262f0}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Referenced := _axis.Referenced;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="ResetErrorAsync" Id="{7df186ea-b6e7-059e-3ebc-46fae69e7434}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#ResetErrorAsync
+METHOD ResetErrorAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.ResetErrorAsync(cancellationToken);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetLogger" Id="{41cc6bc0-a952-4626-acda-d4163f11d459}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#SetLogger
+METHOD SetLogger
+VAR_INPUT
+  logger : ZCore.ILogger;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_axis.SetLogger(logger);]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Simulation" Id="{fdc4114f-0b46-4594-882c-f4fd9b03b6fb}">
+      <Declaration><![CDATA[/// This property has to be overwritten by an actual axis implementation (i.e. [AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc)).
+/// It is used to switch the axis from a physical instance (i.e. [AxisPlcOpenMcImpl](xref:ZEquipment.AxisPlcOpenMcImpl)) to
+/// a simulated axis-instance (i.e. [AxisSimulatedImpl](xref:ZEquipment.AxisSimulatedImpl)).
+///
+/// Settings this property with TRUE or FALSE takes care of automatically parking the unused axis instance and starting the booting sequence for the
+/// axis instance that should be used.
+{attribute 'monitoring' := 'call'} 
+PROPERTY Simulation : BOOL]]></Declaration>
+      <Get Name="Get" Id="{ada859ae-9029-4659-abf3-ce931e3fbeac}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Simulation := _axis.Simulation;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{bf3740f4-601b-4760-8670-784190369420}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_axis.Simulation := Simulation;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="StopAsync" Id="{ebb32a06-b7c6-02b4-2629-69e5eba64c93}">
+      <Declaration><![CDATA[/// \copydoc ZEquipment.IAxisBase#StopAsync
+METHOD StopAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT LockAxis(cancellationToken, unit)
+THEN
+  RETURN;
+END_IF
+
+_axis.StopAsync(startToken := cancellationToken);]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

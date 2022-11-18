@@ -1,0 +1,385 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="IAxisAdapterUnit" Id="{566b6f42-0bdd-43af-8e87-c20ea28106b9}">
+    <Declaration><![CDATA[INTERFACE IAxisAdapterUnit
+]]></Declaration>
+    <Property Name="ActualCurrent" Id="{49fb4f9f-5557-04e0-0f21-b6812cccf641}">
+      <Declaration><![CDATA[/// Returns the actual current, which is used by the drive.
+/// The value returned is usually given in % of the nominal current.
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualCurrent : LREAL]]></Declaration>
+      <Get Name="Get" Id="{d850e7aa-5e3a-042d-03a4-9a96d69823cd}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="ActualFollowingError" Id="{907d5d6d-0fda-073e-05bf-7a25da14670b}">
+      <Declaration><![CDATA[/// Returns the deviation between the nominal position of the axis, according to the drive internal profile generator,
+/// to the actual position. The actual position is usually related to a position encoder or resolver 1 or 2 depending on which encoder is used for the actual movement.
+/// The value returned is given in drive positional-unit, which is usually millimeters or
+/// degrees, respectively.
+///
+/// By summing up the values of [ActualFollowingError](xref:ZEquipment.IAxisFeedbackPosition#ActualFollowingError) and 
+/// [ActualPosition](xref:ZEquipment.IAxisFeedbackPosition#ActualPosition) it is possible to calculate the
+/// nominal position of the profile generator.
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualFollowingError : LREAL]]></Declaration>
+      <Get Name="Get" Id="{67f960bd-f32d-0739-125b-577ebfb2df96}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="ActualMotionState" Id="{4a01d086-fe25-4e4e-bd18-d13eb2dc9fde}">
+      <Declaration><![CDATA[/// This method to return the actual motion state of a drive to find out if the axis is currently
+/// accelerating, deceleration, moving with constant velocity or standing still.
+/// 
+/// > [!NOTE] 
+/// > While some drives support a dedicated status to retrieve this information, some
+/// > implementation have to rely on a software implementation. The latter may be
+/// > not as accurate as a hardware status and rely on settings as the speed-monitoring-window
+/// > or position-window parameter.
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualMotionState : AxisMotionState]]></Declaration>
+      <Get Name="Get" Id="{cf27e7dc-39c4-44b1-9233-b53579403540}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="ActualPosition" Id="{4dbbecf8-f838-0b62-2948-13e3841c80f0}">
+      <Declaration><![CDATA[/// Returns the actual position of the axis, which is usually related to a position encoder or resolver.
+/// The value returned is given in drive positional-unit, which is usually millimeters or
+/// degrees, respectively.
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualPosition : LREAL]]></Declaration>
+      <Get Name="Get" Id="{36aab7fa-4dbf-07a0-3bf8-798c5c6c81af}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="ActualSafetyState" Id="{3f723681-78dc-4392-8b89-bff2eed6ceab}">
+      <Declaration><![CDATA[/// This method can be used to test if a given safety feature of a drive is currently
+/// activated or not. Note that the method returns a "Flags" enumeration, which means that
+/// several bits of the returned value can be on at the same time.
+/// 
+/// > [!NOTE] 
+/// > Retrieving the safety state of a drive is manufacturer specific.
+/// > - Some drives may not support some of the features that are depicted
+/// >   in the returned value (some bits may always be 0).
+/// > - Generic axes implementation (i.e. [AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc))
+/// >   of the *Zeugwerk Framework* usually do not return the correct safety state of the 
+/// >   drive. In doubt refer to the documentation of your specific implementation.
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualSafetyState : AxisSafetyStateFlags]]></Declaration>
+      <Get Name="Get" Id="{1633dfd2-1025-4b40-9f3c-14c171d2ffc0}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="ActualVelocity" Id="{63665758-e41b-0c92-3b89-05536301daac}">
+      <Declaration><![CDATA[/// Returns the actual velocity of the axis, which is usually calculated by using a position encoder or resolver.
+/// The value returned is given in drive velocity-units, which is usually millimeters-per-seconds or
+/// degree-per-seconds, respectively.
+/// In contrast to speed, velocity is a signed value such that it can have a positive or negative sign.
+{attribute 'monitoring' := 'call'}
+PROPERTY ActualVelocity : LREAL]]></Declaration>
+      <Get Name="Get" Id="{6516c946-60b7-0206-326b-bd6a4ce77ef1}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="DriveEnabled" Id="{a14390fb-8b8a-403a-98a1-071cdd4cfa9f}">
+      <Declaration><![CDATA[/// This method can be used to check if an axis is powered by its drive. 
+/// On the one hand, after successfully running an
+/// enable drive command with `EnableDriveAsync(on:=TRUE)` it is expected that this method is returning `TRUE`.
+/// On the other hand, after successfully executing `EnableDriveAsync(on:=FALSE)` it is expected that this method is returning `FALSE`.
+///
+/// If the STO of a drive is active or not enabled for any other reason, this method returns `FALSE` as well.
+PROPERTY DriveEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{8b89bdd0-8c27-4b2f-9318-9cfc58693621}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="DrivePowered" Id="{672a1ad5-e11e-44bf-bc55-e86fe12caa89}">
+      <Declaration><![CDATA[/// This method returns `TRUE` if the drive itself is powered and can provide power to an axis by calling
+/// [EnableDriveAsync](xref:ZEquipment.IAxisBase#EnableDriveAsync).
+/// If this method returns `FALSE` usually an emergency-stop is pressed or power is missing for some other reason.
+PROPERTY DrivePowered : BOOL]]></Declaration>
+      <Get Name="Get" Id="{ebaa9b65-618e-4e33-89e4-68cee2120ce2}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Method Name="EnableDriveAsync" Id="{f7eec855-dfc0-0ec6-0356-fa8d45e565c6}">
+      <Declaration><![CDATA[/// By using this method the power output of a drive to an axis can be enabled (`on:=TRUE`) or disabled(`on:=FALSE`), respectively.
+/// Calling this method will beforehand automatically trigger the following sequences
+///
+/// - Unlock the drive if it has been locked before ([AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc) only)
+/// - Reset any drive errors if there are still errors, which have not been acknowledged yet
+/// - Write parameters to the drive that have been requested to read or write by using the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method.
+METHOD EnableDriveAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  on : BOOL; //< enable the power output of a drive and put the motor in controlling state `on:=TRUE`, disable the drive by providing `on:=FALSE`
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="HaltAsync" Id="{4eb14e4c-c58d-0148-21b0-ce343c9faae7}">
+      <Declaration><![CDATA[/// By using this method the drive will stop with the same position profile (regarding jerk, acceleration and deceleration) as it is used 
+/// to move the axis.
+/// Calling this method will beforehand automatically trigger the following sequences
+///
+/// - Unlock the drive if it has been locked before ([AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc) only)
+///
+/// To check if the method could be started successfully, pass such an [StartToken](xref:ZCore.StartToken) as a `startToken`. Then
+/// [Assert](xref:ZCore.Object#Assert) this object or check for `startToken.Error`.
+METHOD HaltAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+]]></Declaration>
+    </Method>
+    <Method Name="HomingAsync" Id="{057bf1aa-31a6-06b0-2875-175764a2ac8e}">
+      <Declaration><![CDATA[/// Use this method to start the homing prodedure of the axis.
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method.
+///
+/// > [!NOTE]
+/// > Although (servo) drives usually offer a comparable method for homing, it is hard to
+/// > abstract all methods, which might be possible to use for specific drive manufactures.
+/// > Therefore, the actual selection of a homing method can usually be found in specific implementations
+/// > with a *SetHomingMethod* method (i.e. [AxisStepperEL70xx](xref:ZEquipmentBeckhoff.AxisStepperEL70xx#SetHomingMethod).
+METHOD HomingAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+
+]]></Declaration>
+    </Method>
+    <Method Name="IsAtPosition" Id="{640adb43-bc86-4c0e-ade0-147f7ee71b29}">
+      <Declaration><![CDATA[/// Use this method to check if an axis is at a specific location in a given window. Note that some implementation
+/// may not use the parameter `window`, but may rely on a drive internal position-window.
+/// In doubt, read the documentation of your axes implementation (i.e. [AxisPlcOpen](xref:ZEquipment.AxisPlcOpen)).
+METHOD IsAtPosition : BOOL
+VAR_INPUT
+  pos : LREAL; //< Position to check for
+  window : LREAL; //< If an axis uses an explicit position window, this value may be discarded.
+END_VAR]]></Declaration>
+    </Method>
+    <Property Name="Manufacturer" Id="{b49f7943-c331-4cbf-8c4c-0c30e2db31f0}">
+      <Declaration><![CDATA[/// Returns the manufactorer of the axis as human-readable text
+PROPERTY Manufacturer : ZCore.ZString]]></Declaration>
+      <Get Name="Get" Id="{d51aebd6-bbb5-4c4c-b5fd-27bd13a7848e}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Method Name="MoveAbsoluteAsync" Id="{88054aed-4338-0c9b-20d3-6873a5418853}">
+      <Declaration><![CDATA[/// Starts to move the axes to a specific position with a given velocity. The method utilizes the drive's profile
+/// generator, which may offer to adjust acceleration, deceleration and jerk as PDOs or SDOs as well. The latter parameters
+/// are usually vendor specific and thus are not part of the interface. Use the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+/// to adjust said values before calling this method. 
+/// Calling this method will beforehand automatically trigger the following sequences
+///
+/// - Unlock the drive if it has been locked before ([AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc) only)
+/// - Reset any drive errors if there are still errors, which have not been acknowledged yet
+/// - Write parameters to the drive that have been requested to read or write by using the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+/// - Enable the drive if it is not enabled yet
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method.
+METHOD MoveAbsoluteAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  position : LREAL; //< Position in drive position units, usually millimeter or degree
+  speed : LREAL; //< Speed in drive speed units, usually millimeter-per-second, or degree-per-second
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveRelativeAsync" Id="{fc97fe05-a924-0961-1c9e-420412e0eb4e}">
+      <Declaration><![CDATA[/// Starts to move the axes to a specific distance from its current position with a given velocity. The method utilizes the drive's profile
+/// generator, which may offer to adjust acceleration, deceleration and jerk as PDOs or SDOs as well. The latter parameters
+/// are usually vendor specific and thus are not part of the interface. Use the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+/// to adjust said values before calling this method. 
+/// Calling this method will beforehand automatically trigger the following sequences
+///
+/// - Unlock the drive if it has been locked before ([AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc) only)
+/// - Reset any drive errors if there are still errors, which have not been acknowledged yet
+/// - Write parameters to the drive that have been requested to read or write by using the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+/// - Enable the drive if it is not enabled yet
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method.
+METHOD MoveRelativeAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  distance : LREAL; //< Position in drive position units, usually millimeter or degree
+  speed : LREAL; //< Speed in drive spped units, usually millimeter-per-second, or degree-per-second
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveVelocityAsync" Id="{d6db35d3-61c0-0b47-0762-41e4aa3d9a3e}">
+      <Declaration><![CDATA[/// Starts to move the axes a specific velocity. The method utilizes the drive's profile
+/// generator, which may offer to adjust acceleration, deceleration and jerk as PDOs or SDOs as well. The latter parameters
+/// are usually vendor specific and thus are not part of the interface. Use the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+/// to adjust said values before calling this method. 
+/// Calling this method will beforehand automatically trigger the following sequences
+///
+/// - Unlock the drive if it has been locked before ([AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc) only)
+/// - Reset any drive errors if there are still errors, which have not been acknowledged yet
+/// - Write parameters to the drive that have been requested to read or write by using the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+/// - Enable the drive if it is not enabled yet
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method.
+METHOD MoveVelocityAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  velocity : LREAL; //< velocity in drive velocity units, usually millimeter-per-second, or degree-per-second; for variable frequency drives rotations/minute are common
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Name" Id="{30cc7580-c377-05db-2020-2746a4091fee}">
+      <Declaration><![CDATA[/// Returns the names of all objects that are used within this axis and were set by calling
+/// [SetName](xref:ZEquipment.IAxisBase#SetName].
+///
+/// This method should be used with care. It copies several strings and should be called rarely and
+/// that means of course *not* every cycle, but only at initialization phases.
+METHOD Name : ZCore.ZString]]></Declaration>
+    </Method>
+    <Property Name="Parameter" Id="{33c6e7c4-c1d6-0a12-3d20-bd73efcdf1ba}">
+      <Declaration><![CDATA[/// This method returns the apporiate parameter-channel interface for this axis. The 
+/// actual utilized channel may implement the Servodrive-Over-Ethercat, CiA402 or any other
+/// protocol.
+PROPERTY Parameter : ZCore.IParameterChannel]]></Declaration>
+      <Get Name="Get" Id="{59b3083a-7766-0e6a-0e6e-ae19de449e7d}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Method Name="ParametrizeAsync" Id="{1ee8b106-a012-087b-3a55-8e08301b2ec9}">
+      <Declaration><![CDATA[/// This method executes parametrization to the drive. Parameters to read and write can be set-up
+/// by using the [Parameter](xref:ZEquipment.IAxisBase.Parameter) property. Usually this method doesn't
+/// have to be called manually, because most other Async method of an axes are calling this method automatically
+/// internally. However, use this method if reading or writing is explicitly required at a specific point in the PLC.
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method.
+METHOD ParametrizeAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object  
+END_VAR
+]]></Declaration>
+    </Method>
+    <Method Name="ParkAsync" Id="{9a1771a8-a15f-0aa4-074c-c5162b227997}">
+      <Declaration><![CDATA[/// This method can be used to skip any internal cyclic method. Parking an axes and then "unparking" it
+/// will automatically execute a booting sequences, where the PLC variables are reinitialized. Parking is 
+/// usually needed for drives that are optional for a machine and can be hotplugged.
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method. 
+METHOD ParkAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+  on : BOOL;
+END_VAR
+]]></Declaration>
+    </Method>
+    <Property Name="Parked" Id="{f30f2898-e639-4bf7-92d2-421869c78513}">
+      <Declaration><![CDATA[/// Axes can be parked by calling [ParkAsync(on:=TRUE)](xref:ZEquipment.IAxisBase#ParkAsync).
+/// Parking means that any cyclic methods are skipped after executing a parking sequence.
+/// If this method returns `TRUE`, an axis can be "unparked" by using [ParkAsync(on:=FALSE)](xref:ZEquipment.IAxisBase#ParkAsync).
+PROPERTY Parked : BOOL]]></Declaration>
+      <Get Name="Get" Id="{329efd95-dd6f-48a2-81fb-62cc7577e0ee}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="Referenced" Id="{a3e5ba63-6c47-4598-856a-1177e68f9e10}">
+      <Declaration><![CDATA[/// This method can be used to test if an axis is referenced correctly. For axes that 
+/// use an incremental encoder, this means that a homing procedure has been already been executed correctly.
+/// For axes that use an absolute encoder, this usually means that the encoder has been initialized correctly.
+///
+/// Read the documentation of your axes implementation (i.e. [AxisPlcOpen](xref:ZEquipment.AxisPlcOpen)) for more specifics.
+{attribute 'monitoring' := 'call'}
+PROPERTY Referenced : BOOL]]></Declaration>
+      <Get Name="Get" Id="{eb86ae7b-d61c-4762-8aad-3882a906b9c0}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Method Name="ResetErrorAsync" Id="{f7a05f5a-411d-0014-2b8d-821c1cc3b449}">
+      <Declaration><![CDATA[/// By using this method any remaining unacknowledged errors on the drive are reset. Usually this method doesn't
+/// have to be called manually, because most other Async method of an axes are calling this method automatically
+/// internally. However, use this method if resetting the error manually is required for some reason.
+///
+/// - Unlock the drive if it has been locked before ([AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc) only)
+/// - Write parameters to the drive that have been requested to read or write by using the [Parameter](xref:ZEquipment.IAxisBase#Parameter) property
+///
+/// Executing this method while the drive is still [Busy](xref:ZCore.ObjectState#Busy) with another Async command will cause this method to fail. This can
+/// be checked by submitting an [StartToken](xref:ZCore.StartToken) as a `startToken`. Simply pass such an object and [Assert](xref:ZCore.Object#Assert) it
+/// or check for `startToken.Error` after calling this method.
+METHOD ResetErrorAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetLogger" Id="{a7b37203-8bac-47a9-ba53-2e08735327cf}">
+      <Declaration><![CDATA[/// Use this method together with [SetName](xref:ZEquipment.IAxisBase#SetName) to enable logging for this axis.
+/// Various methods of this implementation write log messages into the passed logger interface.
+///
+/// > [!NOTE] 
+/// > Sometimes it is beneficial to disable logging by passing `0` to this method (e.g. for inputs or outputs which are switch very often).
+METHOD SetLogger
+VAR_INPUT
+  logger : ZCore.ILogger; //< interface of a logger instance or a logger decorator instance
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetName" Id="{c5dd24f6-143f-05ea-12c6-a60f7e370dd0}">
+      <Declaration><![CDATA[/// Sets the name of this object as it will show up in any log messages that is created by this object.
+/// The name set with this method should be relatable to the name of the input in the electrical plan of your 
+/// automation project to identify the corresponding input properly.
+METHOD SetName
+VAR_INPUT
+  name : ZCore.ZString; //< name of the object, should match the name of the equipment list e.g. in the electrical plan
+END_VAR
+]]></Declaration>
+    </Method>
+    <Property Name="Simulation" Id="{e98b88be-2807-4e66-b26d-97990730fa68}">
+      <Declaration><![CDATA[/// This property has to be overwritten by an actual axis implementation (i.e. [AxisPlcOpenMc](xref:ZEquipment.AxisPlcOpenMc)).
+/// It is used to switch the axis from a physical instance (i.e. [AxisPlcOpenMcImpl](xref:ZEquipment.AxisPlcOpenMcImpl)) to
+/// a simulated axis-instance (i.e. [AxisSimulatedImpl](xref:ZEquipment.AxisSimulatedImpl)).
+///
+/// Settings this property with TRUE or FALSE takes care of automatically parking the unused axis instance and starting the booting sequence for the
+/// axis instance that should be used.
+{attribute 'monitoring' := 'call'} 
+PROPERTY Simulation : BOOL]]></Declaration>
+      <Get Name="Get" Id="{edc3368c-8513-4183-a0f4-810d495922b6}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{7cc226e3-9dfe-41a8-98d0-546c08242da0}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Method Name="StopAsync" Id="{7a195750-c4b3-03cc-21d2-44997260a844}">
+      <Declaration><![CDATA[/// By using this method the drive will stop with the quickstop profile (regarding jerk, acceleration and deceleration), usually
+/// this profile is quicker than the normal position profile, which is used for normal movement profiles and sometimes also for halt.
+/// Calling this method will beforehand automatically trigger the following sequences
+///
+/// To check if the method could be started successfully pass such an [StartToken](xref:ZCore.StartToken) as a `startToken`. Then
+/// [Assert](xref:ZCore.Object#Assert) this object or check for `startToken.Error`. However, usually 
+/// [StopAsync](xref:ZEquipment.IAxisBase#StopAsync) can always be called, only some very specific implementations may behave differently.
+/// In doubt, refer to the documenation of a specific implementation. 
+METHOD StopAsync
+VAR_INPUT
+  cancellationToken : ZCore.ICancellationToken; //< (optional) object to check if the method was executed successfully - may be 0
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+]]></Declaration>
+    </Method>
+  </Itf>
+</TcPlcObject>
