@@ -385,5 +385,36 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
     </Method>
+    <Method Name="TryLock" Id="{8c539519-fe2a-48e1-8eab-2e7c54af83c5}">
+      <Declaration><![CDATA[METHOD TryLock : BOOL
+VAR_INPUT
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Unlock" Id="{25be296d-21de-4ef3-b355-9edf68a92738}">
+      <Declaration><![CDATA[/// This method releases the internal mutex of the Unit such that it may be locked and controlled 
+/// by a different [Unit](xref:ZApplication.Unit) (including itself).
+///
+/// The method will succeed (return TRUE) if the unit has been actually locked by the **unit** that
+/// is passed as parameter. If the object is still [Busy](xref:ZCore.Object#IsBusy) (i.e. it is still executing
+/// an active [Sequence](xref:ZAux.Sequence) like Automatic, Stop, FaultReaction, ...) the lock
+/// is passed the the object itself such that it can not be locked by a different [Unit](xref:ZApplication.Unit).
+///
+/// The method will fail (return FALSE) for the following coditions
+/// * **unit** does not actually own this object.
+/// * the object is locked by itself (`unit = THIS`), but is still [Busy](xref:ZCore.Object#IsBusy).
+///
+/// > [!NOTE]
+/// > The unlock mechanism ensures that a [Unit](xref:ZApplication.Unit) that is [Busy](xref:ZCore.Object#IsBusy)
+/// > is always locked - at least by itself.
+METHOD Unlock : BOOL
+VAR_INPUT
+  unit : REFERENCE TO Unit; //< unit that wants to take control of the object
+END_VAR
+VAR
+  transferLock : BOOL; //< do we need to transfer the lock from the former locker to the unit itself
+  selfLocked : BOOL;
+END_VAR]]></Declaration>
+    </Method>
   </Itf>
 </TcPlcObject>
