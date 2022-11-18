@@ -12,7 +12,7 @@ END_VAR
       <ST><![CDATA[State := _axis.State;
 _errorCause := _axis;
 
-IF State = UnitStateMachineState.Idle AND_THEN _mutex.IsLockedBy(THIS)
+IF State = ZCore.ObjectState.Idle AND_THEN _mutex.IsLockedBy(THIS)
 THEN
   Unlock(THIS^);
 END_IF
