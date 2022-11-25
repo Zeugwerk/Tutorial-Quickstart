@@ -6,12 +6,12 @@
       "name": "Zeugwerk Quickstart",
       "plcs": [
         {
-          "version": "0.0.0.28",
+          "version": "1.0.0.1",
           "name": "Zeugwerk Quickstart",
           "type": "Application",
           "frameworks": {
             "zeugwerk": {
-              "version": "0.10.13.0",
+              "version": "1.0.0.1",
               "references": [
                 "ZApplication",
                 "ZAux",
@@ -22,7 +22,8 @@
               "repositories": [
                 "https://framework.zeugwerk.dev/Distribution"
               ],
-              "hide": false
+              "hide": false,
+              "qualifiedOnly": true
             }
           },
           "references": {
@@ -39,7 +40,8 @@
           },
           "patches": {
             "platform": {},
-            "argument": {}
+            "argument": {},
+            "license": {}
           }
         }
       ]
