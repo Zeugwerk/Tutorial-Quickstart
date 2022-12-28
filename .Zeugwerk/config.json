@@ -11,7 +11,7 @@
           "type": "Application",
           "frameworks": {
             "zeugwerk": {
-              "version": "1.1.0.1",
+              "version": "1.1.4.2",
               "references": [
                 "ZApplication",
                 "ZAux",
@@ -22,12 +22,13 @@
               "repositories": [
                 "https://framework.zeugwerk.dev/Distribution"
               ],
-              "hide": false,
-              "qualifiedOnly": true
+              "hide": false
             }
           },
           "references": {
-            "*": []
+            "*": [
+              "Tc3_Module=*"
+            ]
           },
           "repositories": [
             "https://framework.zeugwerk.dev/Distribution"
@@ -40,8 +41,7 @@
           },
           "patches": {
             "platform": {},
-            "argument": {},
-            "license": {}
+            "argument": {}
           }
         }
       ]
