@@ -39,10 +39,7 @@ REPEAT
         _io.ConveyorOn.Enable(TRUE);
       END_IF
 	  
-      IF Halting
-      THEN
-        _step.SetNext(QuickstartStep.AutomaticHalt);
-      ELSIF _io.LimitSwitchRight.Enabled
+      IF _io.LimitSwitchRight.Enabled
       THEN
         _step.SetNext(QuickstartStep.AutomaticConveyorStop);
       END_IF
@@ -137,7 +134,13 @@ REPEAT
       	_io.MagnetOn.Enable(FALSE);
       END_IF
       
-      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
+      
+      IF Halting
+      THEN
+        _step.SetNext(QuickstartStep.AutomaticHalt);
+      ELSE
+        Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
+      END_IF      
 	
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     QuickstartStep.AutomaticHalt:
