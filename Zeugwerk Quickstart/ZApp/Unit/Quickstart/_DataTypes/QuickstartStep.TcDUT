@@ -25,6 +25,7 @@ TYPE QuickstartStep :
   ,AutomaticCylinderYMoveDown2
   ,AutomaticMagnetOff
   ,AutomaticCylinderUp2
+  ,AutomaticHalt
   ,AutomaticEnd
   
   ,GoHomeBegin

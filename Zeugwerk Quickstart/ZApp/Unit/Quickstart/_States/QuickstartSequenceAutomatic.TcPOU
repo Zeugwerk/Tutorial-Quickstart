@@ -7,8 +7,23 @@ VAR
   _timer : ZAux.Timer;
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF(OnStart(_step)) THEN
-  // init custom sequence variables here ...
+      <ST><![CDATA[IF NOT Busy THEN
+  RETURN;
+END_IF
+
+IF OnStart(_step)
+THEN
+  ;// init custom sequence variables here ...
+END_IF
+
+IF OnStop()
+THEN
+  ;// external stop was called ...
+END_IF
+
+IF OnHalt()
+THEN
+  Halting := TRUE; // Uncomment to acknowledge that the sequence is halting
 END_IF
 
 REPEAT
@@ -18,6 +33,7 @@ REPEAT
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     QuickstartStep.AutomaticBegin:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    
       IF _step.OnEntry()
       THEN
         _io.ConveyorOn.Enable(TRUE);
@@ -118,8 +134,26 @@ REPEAT
       	_io.MagnetOn.Enable(FALSE);
       END_IF
       
-      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
-	  
+      
+      IF Halting
+      THEN
+        _step.SetNext(QuickstartStep.AutomaticHalt);
+      ELSE
+        Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
+      END_IF      
+	
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.AutomaticHalt:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    
+      IF _step.OnEntry()
+      THEN
+        _timer.WaitAsync(0.5);      
+        _io.ConveyorOn.Enable(FALSE);
+      END_IF
+      
+      Await(obj1:=_timer, nextStep:=QuickstartStep.AutomaticEnd);
+      
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     QuickstartStep.AutomaticEnd:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
