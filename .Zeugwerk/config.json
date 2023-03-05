@@ -6,12 +6,12 @@
       "name": "Zeugwerk Quickstart",
       "plcs": [
         {
-          "version": "1.0.0.11",
+          "version": "1.0.0.1",
           "name": "Zeugwerk Quickstart",
           "type": "Application",
           "frameworks": {
             "zeugwerk": {
-              "version": "1.0.0.1",
+              "version": "1.0.0.11",
               "references": [
                 "ZApplication",
                 "ZAux",
