@@ -7,7 +7,7 @@ VAR
   _timerSim : ZAux.Timer;
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF(OnStart(_step)) THEN
+      <ST><![CDATA[IF OnStart(_step) THEN
   // init custom sequence variables here ...
 END_IF
 
