@@ -166,23 +166,23 @@
       <Namespace>Tc3_Module</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZApplication">
-      <DefaultResolution>ZApplication, 1.1.4.2 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZApplication, 1.3.0.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZApplication</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZAux">
-      <DefaultResolution>ZAux, 1.1.4.2 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZAux, 1.3.0.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZAux</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZCore">
-      <DefaultResolution>ZCore, 1.1.4.2 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZCore, 1.3.0.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZCore</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZEquipment">
-      <DefaultResolution>ZEquipment, 1.1.4.2 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZEquipment, 1.3.0.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZEquipment</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZPlatform">
-      <DefaultResolution>ZPlatform, 1.1.4.2 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZPlatform, 1.3.0.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZPlatform</Namespace>
     </PlaceholderReference>
   </ItemGroup>
@@ -191,19 +191,19 @@
       <Resolution>Tc3_Module, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZApplication">
-      <Resolution>ZApplication, 1.1.0.1 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZApplication, 1.3.0.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZAux">
-      <Resolution>ZAux, 1.1.0.1 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZAux, 1.3.0.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZCore">
-      <Resolution>ZCore, 1.1.0.1 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZCore, 1.3.0.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZEquipment">
-      <Resolution>ZEquipment, 1.1.0.1 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZEquipment, 1.3.0.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZPlatform">
-      <Resolution>ZPlatform, 1.1.0.1 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZPlatform, 1.3.0.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
   <ProjectExtensions>
