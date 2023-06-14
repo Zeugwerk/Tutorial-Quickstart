@@ -20,6 +20,10 @@ VAR_INPUT
 
 {attribute '__ZwPlcUnitEquipmentDeclaration__'} // Do not remove this attribute! It is used for code generation.
 END_VAR
+VAR
+  _cylinderYMoveListener1 : DummyActuatorMoveListenerSequence(CylinderY);
+  _cylinderYMoveListener2 : DummyActuatorMoveListenerSequence(CylinderY);  
+END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF _isInitialized

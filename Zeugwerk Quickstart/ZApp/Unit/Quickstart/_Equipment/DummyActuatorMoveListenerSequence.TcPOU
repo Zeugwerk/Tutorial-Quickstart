@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="DummyActuatorMoveListenerSequence" Id="{4a1b7733-1b3d-43ab-bce3-4f60f7363ceb}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK DummyActuatorMoveListenerSequence EXTENDS ActuatorDigitalMoveListenerSequence
+VAR
+  _timer : ZAux.Timer;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF OnStart(0)
+THEN
+  _timer.WaitAsync(5);
+END_IF
+
+CASE THIS^.MoveType
+OF
+  ZEquipment.ActuatorDigitalMoveListenerType.PreMoveMinus,
+  ZEquipment.ActuatorDigitalMoveListenerType.PostMoveMinus,
+  ZEquipment.ActuatorDigitalMoveListenerType.PreMovePlus,
+  ZEquipment.ActuatorDigitalMoveListenerType.PostMovePlus:
+  
+  IF _timer.Done
+  THEN
+    SetBusy(FALSE);
+	END_IF
+END_CASE
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

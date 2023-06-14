@@ -94,6 +94,9 @@
     <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataMachine.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\DummyActuatorMoveListenerSequence.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartActuator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
