@@ -16,11 +16,6 @@ THEN
   ;// init custom sequence variables here ...
 END_IF
 
-IF OnResume()
-THEN
-  ;// init custom sequence variables here ...
-END_IF
-
 IF OnStop()
 THEN
   ;// external stop was called ...
@@ -152,7 +147,8 @@ REPEAT
     QuickstartStep.AutomaticCylinderUp2:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
       IF _step.OnEntry()
-      THEN   
+      THEN
+        Milestone('Box is at starting position');      
         _actuator.CylinderY.UpAsync(THIS^);     
       	_io.MagnetOn.Enable(FALSE);
       END_IF
