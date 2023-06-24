@@ -16,6 +16,11 @@ THEN
   ;// init custom sequence variables here ...
 END_IF
 
+IF OnResume()
+THEN
+  ;// init custom sequence variables here ...
+END_IF
+
 IF OnStop()
 THEN
   ;// external stop was called ...
@@ -36,12 +41,18 @@ REPEAT
     
       IF _step.OnEntry()
       THEN
+        Milestone('Conveyor is moving until box reaches the end');
         _io.ConveyorOn.Enable(TRUE);
       END_IF
 	  
       IF _io.LimitSwitchRight.Enabled
       THEN
         _step.SetNext(QuickstartStep.AutomaticConveyorStop);
+      END_IF
+      
+      IF Halting
+      THEN
+        _step.SetNext(QuickstartStep.AutomaticHalt);        
       END_IF
 
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
@@ -58,11 +69,17 @@ REPEAT
     QuickstartStep.AutomaticTransportXMoveRight:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
       IF _step.OnEntry()
-      THEN        
+      THEN
+        Milestone('TransportX is moving to pickup location');
         _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=3.1, speed:=_data.Machine.Highspeed);
       END_IF
 	  
       Await(obj1:=_axis.TransportX, nextStep:=QuickstartStep.AutomaticCylinderYMoveDown);
+      
+      IF Halting AND_THEN _step.OnExit()
+      THEN
+        _step.SetNext(QuickstartStep.AutomaticHalt);
+      END_IF
 	  
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     QuickstartStep.AutomaticCylinderYMoveDown:
@@ -98,11 +115,17 @@ REPEAT
     QuickstartStep.AutomaticTransportXMoveLeft:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
       IF _step.OnEntry()
-      THEN        
+      THEN
+        Milestone('TransportX is moving to drop location');
         _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=-3.1, speed:=_data.Machine.Highspeed);
       END_IF
 	  
-      Await(obj1:=_axis.TransportX, nextStep:=QuickstartStep.AutomaticCylinderYMoveDown2);	
+      Await(obj1:=_axis.TransportX, nextStep:=QuickstartStep.AutomaticCylinderYMoveDown2);
+
+      IF Halting AND_THEN _step.OnExit()
+      THEN
+        _step.SetNext(QuickstartStep.AutomaticHalt);
+      END_IF	
 	  
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     QuickstartStep.AutomaticCylinderYMoveDown2:
@@ -134,12 +157,11 @@ REPEAT
       	_io.MagnetOn.Enable(FALSE);
       END_IF
       
+      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
       
-      IF Halting
+      IF Halting AND_THEN _step.OnExit()
       THEN
         _step.SetNext(QuickstartStep.AutomaticHalt);
-      ELSE
-        Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.AutomaticBegin);
       END_IF      
 	
     (* -------------------------------------------------------------------------------------------------------------------------------- *)

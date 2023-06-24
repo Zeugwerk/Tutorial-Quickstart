@@ -22,7 +22,7 @@ REPEAT
       THEN
         _alarming.Clear();
         _timer.WaitAsync(5);
-        _io.MagnetOn.Enable(FALSE);		
+        _io.MagnetOn.Enable(FALSE);
         _io.ConveyorOn.Enable(TRUE);
         _actuator.CylinderY.UpAsync(THIS^);
         _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=0, speed:=_data.Machine.Lowspeed);
