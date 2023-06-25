@@ -112,6 +112,9 @@
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceAutomatic.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceMoveTransportXThrice.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceBoot.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -119,6 +122,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceGoHome.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceMoveBrieflyUpAction.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceStop.TcPOU">

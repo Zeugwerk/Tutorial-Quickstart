@@ -7,6 +7,9 @@ STRUCT
   Stop : BOOL;
   GoHome : BOOL;
   Halt : BOOL;
+  
+  MoveTransportXThrice : BOOL; //< Userdefined State to move TransportX three times to the right and then to the left
+  MoveBrieflyUpAction : BOOL;  //< Userdefined Action to move the CylinderY up briefly and the nmove it back to where it was
 END_STRUCT
 END_TYPE
 ]]></Declaration>

@@ -34,6 +34,16 @@ TYPE QuickstartStep :
   
   ,FaultReactionBegin
   ,FaultReactionEnd
+  
+  ,MoveTransportXThriceBegin
+  ,MoveTransportXThriceMoveRight
+  ,MoveTransportXThriceMoveLeft
+  ,MoveTransportXThriceIncrement
+  ,MoveTransportXThriceEnd
+
+  ,MoveBrieflyUpActionBegin
+  ,MoveBrieflyUpActionDown
+  ,MoveBrieflyUpActionEnd
 );
 END_TYPE
 ]]></Declaration>

@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="QuickstartSequenceMoveTransportXThrice" Id="{25d184f7-a73f-4282-9380-87dd058ae3c6}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceMoveTransportXThrice EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
+VAR
+  _step : ZCore.Step(QuickstartStep.MoveTransportXThriceBegin, QuickstartStep.MoveTransportXThriceEnd);
+  _timer : ZAux.Timer;
+  _counter : INT;
+  _str : ZCore.ZString;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF NOT Busy THEN
+  RETURN;
+END_IF
+
+IF OnStart(_step)
+THEN
+  ;
+END_IF
+
+IF OnStop()
+THEN
+  ;// external stop was called ...
+END_IF
+
+IF OnHalt()
+THEN
+  // don't acknowledge the halt in the last iteration
+  IF _counter < 3
+  THEN
+    Halting := TRUE;
+	END_IF
+END_IF
+
+REPEAT
+  LogStep();
+
+  CASE _step.Index OF
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.MoveTransportXThriceBegin:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    
+      IF _step.OnEntry()
+      THEN
+        _actuator.CylinderY.UpAsync(THIS^);
+        _io.MagnetOn.Enable(FALSE);
+        _counter := 1;
+      END_IF
+	  
+      Await(obj1:=_actuator.CylinderY, nextStep:=QuickstartStep.MoveTransportXThriceMoveRight);
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.MoveTransportXThriceMoveRight:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN
+        _str := _stringBuilder.Append('Moving TransportX right ').AppendInt(_counter).Append('/').AppendInt(3).ToString();     
+        Milestone(_str);
+        _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=2.5, speed:=_data.Machine.Highspeed);
+      END_IF
+	  
+      Await(obj1:=_axis.TransportX, nextStep:=QuickstartStep.MoveTransportXThriceMoveLeft);
+
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.MoveTransportXThriceMoveLeft:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      IF _step.OnEntry()
+      THEN        
+        _axis.TransportX.MoveAbsoluteAsync(THIS^, position:=-2.5, speed:=_data.Machine.Highspeed);
+      END_IF
+	  
+      Await(obj1:=_axis.TransportX, nextStep:=QuickstartStep.MoveTransportXThriceIncrement);
+      
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.MoveTransportXThriceIncrement:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+
+      _counter := _counter + 1;
+      IF Halting OR_ELSE _counter > 3
+      THEN
+        _step.SetNext(QuickstartStep.MoveTransportXThriceEnd);
+      ELSE
+        _step.SetNext(QuickstartStep.MoveTransportXThriceMoveRight);        
+			END_IF
+            
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+    QuickstartStep.MoveTransportXThriceEnd:
+    (* -------------------------------------------------------------------------------------------------------------------------------- *)
+      SetBusy(FALSE);
+  
+  ELSE
+    Abort('sequence contains unhandled step');
+  END_CASE
+UNTIL _step.IsNotRepeatable() OR_ELSE NOT Busy END_REPEAT]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

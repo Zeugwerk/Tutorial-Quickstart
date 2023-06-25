@@ -9,7 +9,8 @@
 {attribute 'qualified_only'}
 TYPE QuickstartState :
 (
-	UserdefinedState1
+	MoveTransportXThrice := ZApplication.UnitStateMachineState.Last
+  ,MoveBrieflyUpAction
 );
 END_TYPE
 ]]></Declaration>
