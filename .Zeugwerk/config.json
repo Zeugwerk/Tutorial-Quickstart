@@ -23,7 +23,7 @@
                 "https://framework.zeugwerk.dev/Distribution"
               ],
               "hide": false,
-              "qualifiedOnly": true
+              "qualified-only": true
             }
           },
           "references": {
