@@ -6,7 +6,7 @@ VAR
   _step : ZCore.Step(QuickstartStep.BootBegin, QuickstartStep.BootEnd);
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF(OnStart(_step)) THEN
+      <ST><![CDATA[IF OnStart(_step) THEN
   // init custom sequence variables here ...
 END_IF
 

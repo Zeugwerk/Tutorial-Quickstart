@@ -13,6 +13,9 @@ VAR
   _stop : QuickstartSequenceStop(THIS^);
   _gohome : QuickstartSequenceGoHome(THIS^);
   _faultReaction : QuickstartSequenceFaultReaction(THIS^);
+
+  _moveTransportXThrice : QuickstartSequenceMoveTransportXThrice(THIS^);
+  _MoveBrieflyUpAction : QuickstartSequenceMoveBrieflyUpAction(THIS^);
   
   _statemachine : ZApplication.UnitStateMachine;
 END_VAR
@@ -24,12 +27,18 @@ ObserveRequest(_com.Subscribe.Request.Start, ZApplication.UnitStateMachineState.
 ObserveRequest(_com.Subscribe.Request.Stop, ZApplication.UnitStateMachineState.Stop);
 ObserveRequest(_com.Subscribe.Request.GoHome, ZApplication.UnitStateMachineState.GoHome);
 ObserveRequest(_com.Subscribe.Request.Halt, ZApplication.UnitStateMachineState.Halt);
+ObserveRequest(_com.Subscribe.Request.MoveTransportXThrice, QuickstartState.MoveTransportXThrice);
+ObserveRequest(_com.Subscribe.Request.MoveBrieflyUpAction, QuickstartState.MoveBrieflyUpAction);
+
 
 // provide relevant information via ADS
 _com.Publish.Request.Stop := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Stop);
 _com.Publish.Request.Start := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Automatic);
 _com.Publish.Request.GoHome := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.GoHome);
 _com.Publish.Request.Halt := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Halt);
+_com.Publish.Request.MoveTransportXThrice := _stateMachine.IsTransitionAllowed(QuickstartState.MoveTransportXThrice);
+_com.Publish.Request.MoveBrieflyUpAction := _stateMachine.IsTransitionAllowed(QuickstartState.MoveBrieflyUpAction);
+
 
 _com.Publish.State := _stateMachine.State();
 ]]></ST>
@@ -71,6 +80,9 @@ _statemachine.SetSequence(ZApplication.UnitStateMachineState.FaultReaction, _fau
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.GoHome, _gohome);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Stop, _stop);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Automatic, _automatic);
+
+_statemachine.SetUserdefinedStateSequence(QuickstartState.MoveTransportXThrice, 'MoveTransportXThrice', _moveTransportXThrice);
+_statemachine.SetUserdefinedActionSequence(QuickstartState.MoveBrieflyUpAction, 'MoveBrieflyUpAction', _MoveBrieflyUpAction);
 
 _statemachine.SetName(_name);
 _statemachine.SetListener(THIS^);

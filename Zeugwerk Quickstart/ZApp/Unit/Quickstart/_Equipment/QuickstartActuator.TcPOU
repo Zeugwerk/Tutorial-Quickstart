@@ -34,7 +34,7 @@ END_IF
   CylinderY.SetName(name:='CylinderY', movePlusName:='Up', moveMinusName:='Down', plusName:='IsUp', minusName:='IsDown');
   CylinderY.Simulation:=ZEquipment.ActuatorDigitalSimulation.Manual;
   CylinderY.SetSimulationUncertainty(uncertainty:=10);
-  CylinderY.SetDelay(plusStartDuration:=0, plusEndDuration:=0, minusStartDuration:=0, minusEndDuration:=0, stop:=0);
+  CylinderY.SetDelay(plusStartDuration:=0, plusEndDuration:=0.2, minusStartDuration:=0, minusEndDuration:=0.2, stop:=0);
   CylinderY.SetSwitchDuration(plusDuration:=0.2, minusDuration:=0.2);
   CylinderY.SetMovementDuration(plusDuration:=1, minusDuration:=1);
   CylinderY.SetTimeout(plusDuration:=5, minusDuration:=5);
