@@ -3,16 +3,15 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 # TwinCAT-specific files
+.Zeugwerk/libraries
 _Boot
 **/*/_Boot/
 **/*/_Config
 **/*/_CompileInfo
 **/*/_Libraries
 *.tpy
-*.tmc
 *.bak
 *.dbg
-*.tmc
 *.library
 *.compiled-library
 *.~u
