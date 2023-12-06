@@ -6,12 +6,14 @@
       "name": "Zeugwerk Quickstart",
       "plcs": [
         {
-          "version": "1.2.0.1",
+          "version": "1.0.0.0",
+          "distributor-name": null,
           "name": "Zeugwerk Quickstart",
+          "title": "Zeugwerk Quickstart",
           "type": "Application",
           "frameworks": {
             "zeugwerk": {
-              "version": "1.2.0.23",
+              "version": "1.2.0.1",
               "references": [
                 "ZApplication",
                 "ZAux",
@@ -26,25 +28,74 @@
               "qualified-only": true
             }
           },
+          "packages": [
+            {
+              "version": "1.2.0.33",
+              "repository": "bot",
+              "name": "ZApplication",
+              "branch": "release/1.2",
+              "target": "TC3.1",
+              "configuration": "Distribution",
+              "distributor-name": "Zeugwerk GmbH"
+            },
+            {
+              "version": "1.2.0.33",
+              "repository": "bot",
+              "name": "ZCore",
+              "branch": "release/1.2",
+              "target": "TC3.1",
+              "configuration": "Distribution",
+              "distributor-name": "Zeugwerk GmbH"
+            },
+            {
+              "version": "1.2.0.33",
+              "repository": "bot",
+              "name": "ZPlatform",
+              "branch": "release/1.2",
+              "target": "TC3.1",
+              "configuration": "Distribution",
+              "distributor-name": "Zeugwerk GmbH"
+            },
+            {
+              "version": "1.2.0.33",
+              "repository": "bot",
+              "name": "ZAux",
+              "branch": "release/1.2",
+              "target": "TC3.1",
+              "configuration": "Distribution",
+              "distributor-name": "Zeugwerk GmbH"
+            },
+            {
+              "version": "1.2.0.33",
+              "repository": "bot",
+              "name": "ZEquipment",
+              "branch": "release/1.2",
+              "target": "TC3.1",
+              "configuration": "Distribution",
+              "distributor-name": "Zeugwerk GmbH"
+            }
+          ],
           "references": {
             "*": [
               "Tc3_Module=*"
             ]
           },
-          "repositories": [
-            "https://framework.zeugwerk.dev/Distribution"
-          ],
-          "bindings": {
-            "cs": [
-              "QuickstartCom",
-              "ZApplication.AlarmingCom"
-            ]
-          },
+          "repositories": [],
+          "bindings": {},
           "patches": {
             "platform": {},
             "argument": {},
             "license": {}
-          }
+          },
+          "description": "",
+          "icon-file": "",
+          "project-url": "",
+          "display-name": "Zeugwerk Quickstart",
+          "authors": "",
+          "entitlement": "",
+          "license": "",
+          "license-file": "",
+          "license-tmc-file": ""
         }
       ]
     }
