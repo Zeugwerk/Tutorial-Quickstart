@@ -29,59 +29,49 @@
           },
           "packages": [
             {
-              "version": "1.4.0.1",
+              "version": "1.4.0.4",
               "repository": "bot",
               "name": "ZApplication",
               "branch": "release/1.4",
               "target": "TC3.1",
               "configuration": "Distribution",
-              "distributor-name": "Zeugwerk GmbH",
-              "qualified-only": true,
-              "framework": "Zeugwerk"
+              "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.4.0.1",
-              "repository": "bot",
-              "name": "ZAux",
-              "branch": "release/1.4",
-              "target": "TC3.1",
-              "configuration": "Distribution",
-              "distributor-name": "Zeugwerk GmbH",
-              "qualified-only": true,
-              "framework": "Zeugwerk"
-            },
-            {
-              "version": "1.4.0.1",
-              "repository": "bot",
-              "name": "ZCore",
-              "branch": "release/1.4",
-              "target": "TC3.1",
-              "configuration": "Distribution",
-              "distributor-name": "Zeugwerk GmbH",
-              "qualified-only": true,
-              "framework": "Zeugwerk"
-            },
-            {
-              "version": "1.4.0.1",
+              "version": "1.4.0.4",
               "repository": "bot",
               "name": "ZEquipment",
               "branch": "release/1.4",
               "target": "TC3.1",
               "configuration": "Distribution",
-              "distributor-name": "Zeugwerk GmbH",
-              "qualified-only": true,
-              "framework": "Zeugwerk"
+              "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.4.0.1",
+              "version": "1.4.0.4",
+              "repository": "bot",
+              "name": "ZAux",
+              "branch": "release/1.4",
+              "target": "TC3.1",
+              "configuration": "Distribution",
+              "distributor-name": "Zeugwerk GmbH"
+            },
+            {
+              "version": "1.4.0.4",
               "repository": "bot",
               "name": "ZPlatform",
               "branch": "release/1.4",
               "target": "TC3.1",
               "configuration": "Distribution",
-              "distributor-name": "Zeugwerk GmbH",
-              "qualified-only": true,
-              "framework": "Zeugwerk"
+              "distributor-name": "Zeugwerk GmbH"
+            },
+            {
+              "version": "1.4.0.4",
+              "repository": "bot",
+              "name": "ZCore",
+              "branch": "release/1.4",
+              "target": "TC3.1",
+              "configuration": "Distribution",
+              "distributor-name": "Zeugwerk GmbH"
             }
           ],
           "references": {
