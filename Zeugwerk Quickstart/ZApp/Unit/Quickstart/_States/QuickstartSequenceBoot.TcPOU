@@ -27,7 +27,7 @@ REPEAT
       
       _parent._objectManager.Cyclic();      
       Assert(_parent._objectManager);
-      IF _parent._objectManager.Done
+      IF _parent._objectManager.Booted
       THEN
         _step.SetNext(QuickstartStep.BootEnd);
       END_IF
