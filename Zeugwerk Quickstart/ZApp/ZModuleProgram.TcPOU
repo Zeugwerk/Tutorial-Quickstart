@@ -40,5 +40,15 @@ END_VAR
 {attribute '__ZwPlcApplicationModuleProgramImplementation__'} // Do not remove this attribute! It is used for code generation.
 ]]></ST>
     </Implementation>
+    <Method Name="SetLogLevel" Id="{04caeaf9-8c76-4089-8963-8c62e1fc677d}">
+      <Declaration><![CDATA[METHOD SetLogLevel
+VAR_INPUT
+  logLevel : ZCore.LogLevel;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[LoggerFile.MinimumLevel := logLevel;]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>
