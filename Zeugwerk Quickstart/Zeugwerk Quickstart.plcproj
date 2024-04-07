@@ -211,11 +211,6 @@
       <Resolution>ZPlatform, 1.5.1.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
-  <ItemGroup>
-    <None Include="Zeugwerk Quickstart.tmc">
-      <SubType>Content</SubType>
-    </None>
-  </ItemGroup>
   <ProjectExtensions>
     <PlcProjectOptions>
       <XmlArchive>
