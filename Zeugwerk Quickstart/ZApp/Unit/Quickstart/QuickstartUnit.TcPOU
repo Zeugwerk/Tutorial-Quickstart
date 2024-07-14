@@ -2,7 +2,7 @@
 <TcPlcObject Version="1.1.0.1">
   <POU Name="QuickstartUnit" Id="{2d3324c2-1ab8-4b80-99f6-287d65ac5b3e}" SpecialFunc="None">
     <Declaration><![CDATA[/// Declaration of a distinct unit of this application
-FUNCTION_BLOCK QuickstartUnit EXTENDS ZApplication.Unit IMPLEMENTS IQuickstart, ZAux.IStateMachineListener
+FUNCTION_BLOCK QuickstartUnit EXTENDS ZApplication.Unit IMPLEMENTS IQuickstart
 VAR
   _equipment : QuickstartEquipment(THIS^);
   _data : QuickstartDataRef;
@@ -85,7 +85,6 @@ _statemachine.SetUserdefinedStateSequence(QuickstartState.MoveTransportXThrice, 
 _statemachine.SetUserdefinedActionSequence(QuickstartState.MoveBrieflyUpAction, 'MoveBrieflyUpAction', _MoveBrieflyUpAction);
 
 _statemachine.SetName(_name);
-_statemachine.SetListener(THIS^);
 _statemachine.SetLogger(_logger);
 
 // set initial state

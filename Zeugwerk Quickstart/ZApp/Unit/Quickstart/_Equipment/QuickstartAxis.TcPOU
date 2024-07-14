@@ -16,6 +16,7 @@ VAR_INPUT
   {attribute 'ZId' := 'e83772ec-58b4-4f30-b8fb-1d0c4a21c70f'}
 {endregion}
 
+  TransportXListener : DummyAxisListenerSequence(TransportX);
 {attribute '__ZwPlcUnitEquipmentDeclaration__'} // Do not remove this attribute! It is used for code generation.
 END_VAR
 ]]></Declaration>

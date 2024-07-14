@@ -109,6 +109,9 @@
     <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartIo.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_Listener\DummyAxisListenerSequence.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceAutomatic.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -159,6 +162,7 @@
     <Folder Include="ZApp\App" />
     <Folder Include="ZApp\Unit" />
     <Folder Include="ZApp\Unit\Quickstart" />
+    <Folder Include="ZApp\Unit\Quickstart\_Listener" />
     <Folder Include="ZApp\Unit\Quickstart\_Com" />
     <Folder Include="ZApp\Unit\Quickstart\_Data" />
     <Folder Include="ZApp\Unit\Quickstart\_DataTypes" />
