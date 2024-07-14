@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>﻿
-﻿<TcPlcObject Version="1.1.0.1">﻿
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
 ﻿  <POU Name="ZAppSequenceBoot" Id="{c4cdc74a-19bb-4ff2-9bb0-e4bd3343a925}" SpecialFunc="None">﻿
 ﻿    <Declaration><![CDATA[FUNCTION_BLOCK ZAppSequenceBoot EXTENDS ZAppSequence IMPLEMENTS ZCore.ISequence﻿
 ﻿VAR﻿
