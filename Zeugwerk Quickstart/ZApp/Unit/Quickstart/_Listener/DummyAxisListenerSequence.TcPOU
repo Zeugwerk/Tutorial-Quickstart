@@ -7,7 +7,12 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF OnStart(0)
+      <ST><![CDATA[IF NOT Busy
+THEN
+  RETURN;
+END_IF
+
+IF OnStart(0)
 THEN
   _logger.AtInfo().Append('Enter AxisListener (')
                   .AppendParamString('ListenerType:', ListenerTypeDecoded(THIS^.ListenerType))
