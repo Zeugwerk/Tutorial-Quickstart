@@ -35,23 +35,22 @@ OF
             _logger.Info('Waited 5s');
             SetBusy(FALSE);      
 					END_IF      
-    ELSE
-      _logger.AtInfo().Append('Exit AxisListener (')
-                      .AppendParamString('ListenerType:', ListenerTypeDecoded(THIS^.ListenerType))
-                      .Append('; ')                      
-                      .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState))
-                      .LogMessage(')');     
+    ELSE  
       SetBusy(FALSE);
     END_CASE
   
 ELSE
+  SetBusy(FALSE);
+END_CASE
+
+IF NOT Busy
+THEN
   _logger.AtInfo().Append('Exit AxisListener (')
                   .AppendParamString('ListenerType:', ListenerTypeDecoded(THIS^.ListenerType))
-                  .Append('; ')                  
+                  .Append('; ')                      
                   .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState))
                   .LogMessage(')');   
-  SetBusy(FALSE);
-END_CASE]]></ST>
+END_IF]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>
