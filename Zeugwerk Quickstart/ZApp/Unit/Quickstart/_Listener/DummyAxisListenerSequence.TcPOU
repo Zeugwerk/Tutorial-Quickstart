@@ -11,7 +11,9 @@ END_VAR
 THEN
   _logger.AtInfo().Append('Enter AxisListener (')
                   .AppendParamString('ListenerType:', ListenerTypeDecoded(THIS^.ListenerType))
-                  .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState)).LogMessage(')');   
+                  .Append('; ')
+                  .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState))
+                  .LogMessage(')');   
   _timer.WaitAsync(5);
 END_IF
 
@@ -36,14 +38,18 @@ OF
     ELSE
       _logger.AtInfo().Append('Exit AxisListener (')
                       .AppendParamString('ListenerType:', ListenerTypeDecoded(THIS^.ListenerType))
-                      .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState)).LogMessage(')');     
+                      .Append('; ')                      
+                      .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState))
+                      .LogMessage(')');     
       SetBusy(FALSE);
     END_CASE
   
 ELSE
   _logger.AtInfo().Append('Exit AxisListener (')
                   .AppendParamString('ListenerType:', ListenerTypeDecoded(THIS^.ListenerType))
-                  .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState)).LogMessage(')');   
+                  .Append('; ')                  
+                  .AppendParamString('ListenerState:', ListenerStateDecoded(THIS^.ListenerState))
+                  .LogMessage(')');   
   SetBusy(FALSE);
 END_CASE]]></ST>
     </Implementation>
