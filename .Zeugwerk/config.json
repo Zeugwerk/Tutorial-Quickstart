@@ -6,7 +6,7 @@
       "name": "Zeugwerk Quickstart",
       "plcs": [
         {
-          "version": "1.5.0.1",
+          "version": "1.5.29.6",
           "distributor-name": "Zeugwerk GmbH",
           "name": "Zeugwerk Quickstart",
           "type": "Application",
@@ -29,34 +29,34 @@
           },
           "packages": [
             {
-              "version": "1.5.20.0",
+              "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZApplication",
-              "branch": "main",
+              "branch": "feature/axis-listeners",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.20.0",
+              "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZEquipment",
-              "branch": "main",
+              "branch": "feature/axis-listeners",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.20.0",
+              "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZAux",
-              "branch": "main",
+              "branch": "feature/axis-listeners",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.20.0",
+              "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZPlatform",
               "branch": "main",
@@ -65,10 +65,10 @@
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.20.0",
+              "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZCore",
-              "branch": "main",
+              "branch": "feature/axis-listeners",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
