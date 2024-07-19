@@ -995,7 +995,7 @@ External Setpoint Generation:
 		</System>
 		<Plc>
 			<Project GUID="{0DCFFBF7-3DB2-4D42-870A-9D294F33CEC3}" Name="Zeugwerk Quickstart" PrjFilePath="Zeugwerk Quickstart\Zeugwerk Quickstart.plcproj" TmcFilePath="Zeugwerk Quickstart\Zeugwerk Quickstart.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="Zeugwerk Quickstart\Zeugwerk Quickstart.tmc" TmcHash="{2E6FF9DA-5868-A452-4788-962E3DC1A761}">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="Zeugwerk Quickstart\Zeugwerk Quickstart.tmc" TmcHash="{48E83F11-F503-4215-4DDB-A38E6334D06C}">
 					<Name>Tutorial_Quickstart Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="1">
