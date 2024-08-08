@@ -15,7 +15,7 @@
               "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZApplication",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Snapshot",
               "distributor-name": "Zeugwerk GmbH"
@@ -24,7 +24,7 @@
               "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZEquipment",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Snapshot",
               "distributor-name": "Zeugwerk GmbH"
@@ -33,7 +33,7 @@
               "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZAux",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Snapshot",
               "distributor-name": "Zeugwerk GmbH"
@@ -51,7 +51,7 @@
               "version": "1.5.29.6",
               "repository": "bot",
               "name": "ZCore",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Snapshot",
               "distributor-name": "Zeugwerk GmbH"
