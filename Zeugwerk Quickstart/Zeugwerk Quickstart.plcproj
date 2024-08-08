@@ -159,6 +159,7 @@
     <Folder Include="ZApp\App" />
     <Folder Include="ZApp\Unit" />
     <Folder Include="ZApp\Unit\Quickstart" />
+    <Folder Include="ZApp\Unit\Quickstart\_Listener" />
     <Folder Include="ZApp\Unit\Quickstart\_Com" />
     <Folder Include="ZApp\Unit\Quickstart\_Data" />
     <Folder Include="ZApp\Unit\Quickstart\_DataTypes" />
@@ -181,6 +182,7 @@
     </PlaceholderReference>
     <PlaceholderReference Include="ZCore">
       <DefaultResolution>ZCore, 1.5.20.0 (Zeugwerk GmbH)</DefaultResolution>
+      <Namespace>ZCore</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZEquipment">
       <DefaultResolution>ZEquipment, 1.5.20.0 (Zeugwerk GmbH)</DefaultResolution>

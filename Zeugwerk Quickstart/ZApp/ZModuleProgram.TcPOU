@@ -3,7 +3,7 @@
   <POU Name="ZModuleProgram" Id="{a86c64be-439d-43f5-a421-6b85f6324ec2}" SpecialFunc="None">
     <Declaration><![CDATA[/// Zeugwerk Application
 PROGRAM ZModuleProgram
-VAR
+VAR_INPUT
 {region "ZModuleProgram : Utility"}
   App : ZApp(name:='Zeugwerk Quickstart', com:=ZGlobal.Com.App);
   Datetime : ZAux.DateTimeUM;
