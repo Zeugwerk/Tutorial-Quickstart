@@ -12,7 +12,7 @@
           "type": "Application",
           "packages": [
             {
-              "version": "1.5.33.0,
+              "version": "1.5.33.0",
               "repository": "bot",
               "name": "ZApplication",
               "branch": "main",
