@@ -6,13 +6,13 @@
       "name": "Zeugwerk Quickstart",
       "plcs": [
         {
-          "version": "1.5.29.6",
+          "version": "1.5.33.0",
           "distributor-name": "Zeugwerk GmbH",
           "name": "Zeugwerk Quickstart",
           "type": "Application",
           "packages": [
             {
-              "version": "1.5.29.6",
+              "version": "1.5.33.0,
               "repository": "bot",
               "name": "ZApplication",
               "branch": "main",
@@ -21,7 +21,7 @@
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": "1.5.33.0",
               "repository": "bot",
               "name": "ZEquipment",
               "branch": "main",
@@ -30,7 +30,7 @@
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": "1.5.33.0",
               "repository": "bot",
               "name": "ZAux",
               "branch": "main",
@@ -39,7 +39,7 @@
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": "1.5.33.0",
               "repository": "bot",
               "name": "ZPlatform",
               "branch": "main",
@@ -48,7 +48,7 @@
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": "1.5.33.0",
               "repository": "bot",
               "name": "ZCore",
               "branch": "main",
