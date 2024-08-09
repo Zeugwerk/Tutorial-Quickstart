@@ -17,7 +17,6 @@ VAR
   _moveTransportXThrice : QuickstartSequenceMoveTransportXThrice(THIS^);
   _MoveBrieflyUpAction : QuickstartSequenceMoveBrieflyUpAction(THIS^);
 
-  _listener1 : DummyUnitListenerSequence(THIS^);
   _statemachine : ZApplication.UnitStateMachine;
 END_VAR
 
