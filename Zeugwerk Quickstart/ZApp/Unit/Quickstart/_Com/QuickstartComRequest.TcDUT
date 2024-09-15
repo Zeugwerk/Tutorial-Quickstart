@@ -1,15 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartComRequest" Id="{d77e73bc-6b0a-47b9-b394-5da1a82e2481}">
+  <DUT Name="QuickstartComRequest" Id="{2396724d-6be7-4e54-a624-b83dda58d4ea}">
     <Declaration><![CDATA[TYPE QuickstartComRequest :
 STRUCT
   Start : BOOL;
   Stop : BOOL;
   GoHome : BOOL;
   Halt : BOOL;
-  
-  MoveTransportXThrice : BOOL; //< Userdefined State to move TransportX three times to the right and then to the left
-  MoveBrieflyUpAction : BOOL;  //< Userdefined Action to move the CylinderY up briefly and the nmove it back to where it was
+{region "31a24173-f7cf-4395-90ed-858a01bad4dc"}
+  MoveTransportXThrice : BOOL;
+{endregion} // #31a24173-f7cf-4395-90ed-858a01bad4dc
+{region "2fa74e91-26f1-4efe-ad6d-ef8080497081"}
+  MoveBrieflyUpAction : BOOL;
+{endregion} // #2fa74e91-26f1-4efe-ad6d-ef8080497081
+{attribute '__ZwPlcUnitState__'}
 END_STRUCT
 END_TYPE
 ]]></Declaration>

@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="ZDataMachine" Id="{6581aad6-6792-4600-b2a1-f446e231a148}">
+  <DUT Name="ZDataMachine" Id="{73c23de2-e8d8-4452-a52c-3dfeed8a38d2}">
     <Declaration><![CDATA[TYPE ZDataMachine :
 STRUCT
 {region "Quickstart"}
 {IF NOT (defined (Quickstart_disabled))}
   Quickstart : QuickstartDataMachine;
-  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
+  {attribute 'ZId' := '7e3f032a-f8a7-4bc7-a390-6e6c7a963ab3'}
 {END_IF}
 {endregion}
 {attribute '__ZwPlcApplicationDataMachineDeclaration__'} // Do not remove this attribute! It is used for code generation.

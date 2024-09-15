@@ -1,6 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartDataMachine" Id="{52f020af-caf3-4658-bd56-f9494fc9b9ba}">
+  <DUT Name="QuickstartDataMachine" Id="{9efb0472-352d-498c-b733-b0664b734f57}">
     <Declaration><![CDATA[/// machine data that is used through most sequences of the unit (motor speed, axes positions, ...)
 TYPE QuickstartDataMachine :
 STRUCT

@@ -1,14 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="ZData" Id="{e804fe48-1ec6-4df6-9f14-72712bc457e6}">
-    <Declaration><![CDATA[/// Persistent data of the application divided into different categories
-TYPE ZData :
+  <DUT Name="ZData" Id="{83f884ee-032e-4b49-b377-1acf76088217}">
+    <Declaration><![CDATA[TYPE ZData :
 STRUCT
-  Config : ZDataConfig;   //< configuration data that is used during boot to configure the application and its units
-  Machine : ZDataMachine; //< machine related data that is used from most sequences of the units (motor speed, axes positions, ...)
-
-{attribute '__ZwPlcAppDataModuleContext__'} // Do not remove this attribute! It is used for code generation.  
-  
+  Config : ZDataConfig;
+  Machine : ZDataMachine;
+  Calibration : ZDataCalibration;
+  Recipe : ZDataRecipe;
 END_STRUCT
 END_TYPE
 ]]></Declaration>

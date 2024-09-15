@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="ZAppSequenceBootFault" Id="{6aba7093-d16b-4610-8f1b-29f4788be3be}" SpecialFunc="None">
+  <POU Name="ZAppSequenceBootFault" Id="{89df147f-ca69-4a0e-b6ab-9b9247737f32}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ZAppSequenceBootFault EXTENDS ZAppSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(ZAppStep.BootFaultBegin, ZAppStep.BootFaultEnd);
@@ -18,7 +18,7 @@ REPEAT
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     ZAppStep.BootFaultBegin:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
-        _step.SetNext(ZAppStep.BootFaultEnd);
+      _step.SetNext(ZAppStep.BootFaultEnd);
       
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     ZAppStep.BootFaultEnd:

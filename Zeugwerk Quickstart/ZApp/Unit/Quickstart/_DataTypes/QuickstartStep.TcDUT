@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartStep" Id="{b3a4b178-c2d5-482b-b3ea-75a73bfbaad4}">
+  <DUT Name="QuickstartStep" Id="{f6ee79b0-6c4f-4052-8d6b-5470f77fc4be}">
     <Declaration><![CDATA[/// This enumeration contains all steps that are used by the various sequences of a unit.
 /// Sequences use a subrange (***Begin to ***End) of this enumeration.
 {attribute 'qualified_only'}

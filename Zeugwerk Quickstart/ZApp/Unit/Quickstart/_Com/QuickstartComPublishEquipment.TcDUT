@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartComPublishEquipment" Id="{e656e35e-c902-4da0-b93f-6f3e0204bfbd}">
+  <DUT Name="QuickstartComPublishEquipment" Id="{e0c9684a-4010-4be1-94e8-f79107ea88d6}">
     <Declaration><![CDATA[TYPE QuickstartComPublishEquipment :
 STRUCT
 
 {region "TransportX : Axis"}
   TransportX : ZApplication.AxisComPublish;
-  {attribute 'ZId' := 'e83772ec-58b4-4f30-b8fb-1d0c4a21c70f'}
+  {attribute 'ZId' := '60ec05e2-1bcf-470f-8c8a-392f7a157d11'}
 {endregion}
 
 {region "CylinderY : ActuatorDigital"}
@@ -15,27 +15,27 @@ STRUCT
   CylinderYUp : ZApplication.DigitalComPublish;
   CylinderYIsDown : ZApplication.DigitalComPublish;
   CylinderYIsUp : ZApplication.DigitalComPublish;
-  {attribute 'ZId' := '7080a48e-fcd5-4d16-aa6f-ba8b7d442901'}
+  {attribute 'ZId' := '53e076d2-a200-4555-bda6-eaf693d77479'}
 {endregion}
 
 {region "MagnetOn : Digital"}
   MagnetOn : ZApplication.DigitalComPublish;
-  {attribute 'ZId' := '3a8586d6-c4ac-4a61-8fad-d838c9189257'}
+  {attribute 'ZId' := 'cb277633-cbd4-4d99-b96e-afc87e0d30bd'}
 {endregion}
 
 {region "LimitSwitchLeft : Digital"}
   LimitSwitchLeft : ZApplication.DigitalComPublish;
-  {attribute 'ZId' := '20d7c48f-46f1-458e-87d0-d4cb18641d60'}
+  {attribute 'ZId' := 'b7f806c5-2270-4d0a-91f9-64ebeb86b3c1'}
 {endregion}
 
 {region "LimitSwitchRight : Digital"}
   LimitSwitchRight : ZApplication.DigitalComPublish;
-  {attribute 'ZId' := '8352223f-9cc2-430e-8e62-6fd0baa995d0'}
+  {attribute 'ZId' := '30d84350-b714-4edf-967b-34b14a2a85f5'}
 {endregion}
 
 {region "ConveyorOn : Digital"}
   ConveyorOn : ZApplication.DigitalComPublish;
-  {attribute 'ZId' := '4759e894-8402-4043-9f7f-8a4df750482b'}
+  {attribute 'ZId' := '9dbfb9d3-4e4e-4cfc-8829-8aed91b09f0b'}
 {endregion}
 
 {attribute '__ZwPlcUnitComDeclaration__'} // Do not remove this attribute! It is used for code generation.

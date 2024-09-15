@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartSequenceMoveTransportXThrice" Id="{25d184f7-a73f-4282-9380-87dd058ae3c6}" SpecialFunc="None">
+  <POU Name="QuickstartSequenceMoveTransportXThrice" Id="{86e08b65-56d2-4775-8db6-32d9024bea00}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceMoveTransportXThrice EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(QuickstartStep.MoveTransportXThriceBegin, QuickstartStep.MoveTransportXThriceEnd);
@@ -13,14 +13,12 @@ END_VAR]]></Declaration>
   RETURN;
 END_IF
 
-IF OnStart(_step)
-THEN
-  ;
+IF OnStart(_step) THEN
+  ; // init custom sequence variables here ...
 END_IF
 
-IF OnStop()
-THEN
-  ;// external stop was called ...
+IF OnStop() THEN
+  RETURN; // external stop was triggered
 END_IF
 
 IF OnHalt()

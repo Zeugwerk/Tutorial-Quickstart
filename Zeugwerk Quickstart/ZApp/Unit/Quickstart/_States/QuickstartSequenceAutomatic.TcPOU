@@ -1,6 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartSequenceAutomatic" Id="{6507795a-03f1-4ae0-9dac-3efe4d29dc0d}" SpecialFunc="None">
+  <POU Name="QuickstartSequenceAutomatic" Id="{af4f23da-ad69-4a4e-8ef0-ad3f24485faf}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceAutomatic EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(QuickstartStep.AutomaticBegin, QuickstartStep.AutomaticEnd);
@@ -11,14 +11,12 @@ END_VAR]]></Declaration>
   RETURN;
 END_IF
 
-IF OnStart(_step)
-THEN
-  ;// init custom sequence variables here ...
+IF OnStart(_step) THEN
+  ; // init custom sequence variables here ...
 END_IF
 
-IF OnStop()
-THEN
-  ;// external stop was called ...
+IF OnStop() THEN
+  RETURN; // external stop was triggered
 END_IF
 
 IF OnHalt()

@@ -1,10 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartSequenceMoveBrieflyUpAction" Id="{cbf0c194-9031-4601-9ac0-1eb52147c807}" SpecialFunc="None">
+  <POU Name="QuickstartSequenceMoveBrieflyUpAction" Id="{7cff9e63-1995-4c68-a253-4525b58adfb9}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceMoveBrieflyUpAction EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(QuickstartStep.MoveBrieflyUpActionBegin, QuickstartStep.MoveBrieflyUpActionEnd);
-  _timer : ZAux.Timer;
   _initiallyDown : BOOL;
 END_VAR]]></Declaration>
     <Implementation>
@@ -12,19 +11,16 @@ END_VAR]]></Declaration>
   RETURN;
 END_IF
 
-IF OnStart(_step)
-THEN
-  ;// init custom sequence variables here ...
+IF OnStart(_step) THEN
+  ; // init custom sequence variables here ...
 END_IF
 
-IF OnStop()
-THEN
-  ;// external stop was called ...
+IF OnStop() THEN
+  RETURN; // external stop was triggered
 END_IF
 
-IF OnHalt()
-THEN
-  ; //Halting := TRUE; // Uncomment to acknowledge that the sequence is halting
+IF OnHalt() THEN
+  ; // Halting := TRUE; // Uncomment to acknowledge that the sequence is halting
 END_IF
 
 REPEAT

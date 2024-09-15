@@ -1,6 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartSequenceStop" Id="{cd58faa7-938c-45d7-9100-da511aa622d0}" SpecialFunc="None">
+  <POU Name="QuickstartSequenceStop" Id="{a1602603-cc5c-433b-a55a-59d5986f6132}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceStop EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(QuickstartStep.StopBegin, QuickstartStep.StopEnd);
@@ -8,7 +8,7 @@ VAR
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF OnStart(_step) THEN
-  // init custom sequence variables here ...
+  ; // init custom sequence variables here ...
 END_IF
 
 REPEAT

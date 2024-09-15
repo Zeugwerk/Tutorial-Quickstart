@@ -1,34 +1,34 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartIo" Id="{102d870a-ee49-4d67-bae1-3eb77ff7042a}" SpecialFunc="None">
+  <POU Name="QuickstartIo" Id="{55799a98-042e-45cb-aa6f-6f68097a8aaa}" SpecialFunc="None">
     <Declaration><![CDATA[/// This function block is a container for all I/Os that are used by this unit.
 /// The parent of all objects can be directly transfered in their constructor (this is only relevant for equipment objects
 /// that have to be managed (e.g. [DebouncedInput](xref:ZEquipment.DebouncedInput), [Light](xref:ZEquipment.Light), ...).
 FUNCTION_BLOCK QuickstartIo EXTENDS QuickstartContainer
 VAR
-  {attribute 'hide'}  
+  {attribute 'hide'}
   _iobridge : ZApplication.IoBridge(_parent);
 END_VAR
 VAR_INPUT
 
 {region "MagnetOn : DigitalOutput"}
   MagnetOn : ZEquipment.DigitalOutput;
-  {attribute 'ZId' := '3a8586d6-c4ac-4a61-8fad-d838c9189257'}
+  {attribute 'ZId' := 'cb277633-cbd4-4d99-b96e-afc87e0d30bd'}
 {endregion}
 
 {region "LimitSwitchLeft : DigitalInput"}
   LimitSwitchLeft : ZEquipment.DigitalInput;
-  {attribute 'ZId' := '20d7c48f-46f1-458e-87d0-d4cb18641d60'}
+  {attribute 'ZId' := 'b7f806c5-2270-4d0a-91f9-64ebeb86b3c1'}
 {endregion}
 
 {region "LimitSwitchRight : DigitalInput"}
   LimitSwitchRight : ZEquipment.DigitalInput;
-  {attribute 'ZId' := '8352223f-9cc2-430e-8e62-6fd0baa995d0'}
+  {attribute 'ZId' := '30d84350-b714-4edf-967b-34b14a2a85f5'}
 {endregion}
 
 {region "ConveyorOn : DigitalOutput"}
   ConveyorOn : ZEquipment.DigitalOutput;
-  {attribute 'ZId' := '4759e894-8402-4043-9f7f-8a4df750482b'}
+  {attribute 'ZId' := '9dbfb9d3-4e4e-4cfc-8829-8aed91b09f0b'}
 {endregion}
 
 {attribute '__ZwPlcUnitEquipmentDeclaration__'} // Do not remove this attribute! It is used for code generation.
@@ -44,8 +44,8 @@ END_IF
 
 {region "MagnetOn : DigitalOutput"}
   MagnetOn.SetLogger(_parent._logger);
-  MagnetOn.SetName('MagnetOn');
-  MagnetOn.Simulation:=_parent._data.Config.Simulated;
+  MagnetOn.SetName('Magnet On');
+  MagnetOn.SetSimulation(on:=_parent._data.Config.Simulated);
   MagnetOn.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalOutput(MagnetOn, publish := _parent._com.Publish.Equipment.MagnetOn, subscribe := _parent._com.Subscribe.Equipment.MagnetOn);
 
@@ -53,13 +53,13 @@ END_IF
   // put your individual init code for this I/O here
   {endregion}
 
-  {attribute 'ZId' := '3a8586d6-c4ac-4a61-8fad-d838c9189257'}
+  {attribute 'ZId' := 'cb277633-cbd4-4d99-b96e-afc87e0d30bd'}
 {endregion}
 
 {region "LimitSwitchLeft : DigitalInput"}
   LimitSwitchLeft.SetLogger(_parent._logger);
-  LimitSwitchLeft.SetName('LimitSwitchLeft');
-  LimitSwitchLeft.Simulation:=_parent._data.Config.Simulated;
+  LimitSwitchLeft.SetName('Limit Switch Left');
+  LimitSwitchLeft.SetSimulation(on:=_parent._data.Config.Simulated);
   LimitSwitchLeft.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalInput(LimitSwitchLeft, publish := _parent._com.Publish.Equipment.LimitSwitchLeft, subscribe := _parent._com.Subscribe.Equipment.LimitSwitchLeft);
 
@@ -67,13 +67,13 @@ END_IF
   // put your individual init code for this I/O here
   {endregion}
 
-  {attribute 'ZId' := '20d7c48f-46f1-458e-87d0-d4cb18641d60'}
+  {attribute 'ZId' := 'b7f806c5-2270-4d0a-91f9-64ebeb86b3c1'}
 {endregion}
 
 {region "LimitSwitchRight : DigitalInput"}
   LimitSwitchRight.SetLogger(_parent._logger);
-  LimitSwitchRight.SetName('LimitSwitchRight');
-  LimitSwitchRight.Simulation:=_parent._data.Config.Simulated;
+  LimitSwitchRight.SetName('Limit Switch Right');
+  LimitSwitchRight.SetSimulation(on:=_parent._data.Config.Simulated);
   LimitSwitchRight.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalInput(LimitSwitchRight, publish := _parent._com.Publish.Equipment.LimitSwitchRight, subscribe := _parent._com.Subscribe.Equipment.LimitSwitchRight);
 
@@ -81,13 +81,13 @@ END_IF
   // put your individual init code for this I/O here
   {endregion}
 
-  {attribute 'ZId' := '8352223f-9cc2-430e-8e62-6fd0baa995d0'}
+  {attribute 'ZId' := '30d84350-b714-4edf-967b-34b14a2a85f5'}
 {endregion}
 
 {region "ConveyorOn : DigitalOutput"}
   ConveyorOn.SetLogger(_parent._logger);
-  ConveyorOn.SetName('ConveyorOn');
-  ConveyorOn.Simulation:=_parent._data.Config.Simulated;
+  ConveyorOn.SetName('Conveyor On');
+  ConveyorOn.SetSimulation(on:=_parent._data.Config.Simulated);
   ConveyorOn.SetLogic(ZEquipment.DigitalLogic.Normal);
   _ioBridge.AddDigitalOutput(ConveyorOn, publish := _parent._com.Publish.Equipment.ConveyorOn, subscribe := _parent._com.Subscribe.Equipment.ConveyorOn);
 
@@ -95,7 +95,7 @@ END_IF
   // put your individual init code for this I/O here
   {endregion}
 
-  {attribute 'ZId' := '4759e894-8402-4043-9f7f-8a4df750482b'}
+  {attribute 'ZId' := '9dbfb9d3-4e4e-4cfc-8829-8aed91b09f0b'}
 {endregion}
 
 {attribute '__ZwPlcUnitEquipmentImplementation__'} // Do not remove this attribute! It is used for code generation.

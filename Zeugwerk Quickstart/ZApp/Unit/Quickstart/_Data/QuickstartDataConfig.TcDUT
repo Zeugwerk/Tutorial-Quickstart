@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartDataConfig" Id="{7b91c312-55e3-41e1-aa70-65d30f18f7a2}">
-    <Declaration><![CDATA[/// configuration data that is used during boot to configure the unit
+  <DUT Name="QuickstartDataConfig" Id="{a1d3dd90-cd42-4a07-a080-fbce64763a79}">
+    <Declaration><![CDATA[/// configuration data that is used during boot to configure the Units equipment
 TYPE QuickstartDataConfig :
 STRUCT
   Simulated : BOOL; //< should the unit instance and its equipment be simulated by the framework

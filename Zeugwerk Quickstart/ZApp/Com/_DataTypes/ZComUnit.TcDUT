@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="ZComUnit" Id="{d8a9c2b0-85a0-4931-80b8-d13e03eb1ae5}">
+  <DUT Name="ZComUnit" Id="{5d570e1f-309f-4062-8559-98fa4e73c2e4}">
     <Declaration><![CDATA[TYPE ZComUnit :
 STRUCT
 {region "Quickstart"}
 {IF NOT (defined (Quickstart_disabled))}
   Quickstart : QuickstartCom;
-  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
+  {attribute 'ZId' := '7e3f032a-f8a7-4bc7-a390-6e6c7a963ab3'}
 {END_IF}
 {endregion}
 {attribute '__ZwPlcApplicationComUnitDeclaration__'} // Do not remove this attribute! It is used for code generation.

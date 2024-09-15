@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ZDataCalibration" Id="{4b365a72-bcd8-4759-9f61-f2aa9a7209ca}">
+    <Declaration><![CDATA[TYPE ZDataCalibration :
+STRUCT
+{region "Quickstart"}
+{IF NOT (defined (Quickstart_disabled))}
+  Quickstart : QuickstartDataCalibration;
+  {attribute 'ZId' := '7e3f032a-f8a7-4bc7-a390-6e6c7a963ab3'}
+{END_IF}
+{endregion}
+{attribute '__ZwPlcApplicationDataCalibrationDeclaration__'} // Do not remove this attribute! It is used for code generation.
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

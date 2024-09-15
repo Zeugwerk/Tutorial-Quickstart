@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="ZAppSequence" Id="{e034c4a7-5bd0-4eb8-982e-817fc2f26f1e}" SpecialFunc="None">
+  <POU Name="ZAppSequence" Id="{fe6c4b22-f3e3-47d2-a068-7124f26d7e94}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ABSTRACT ZAppSequence EXTENDS ZApplication.Sequence IMPLEMENTS ZCore.ISequence
 ]]></Declaration>
     <Implementation>

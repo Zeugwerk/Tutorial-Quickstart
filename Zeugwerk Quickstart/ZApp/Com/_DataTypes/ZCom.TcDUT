@@ -1,13 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="ZCom" Id="{4338eaf6-6b1c-406e-8228-fa74cc418a2b}">
+  <DUT Name="ZCom" Id="{a7d373e7-bceb-4c5c-91e9-bc0cbea896df}">
     <Declaration><![CDATA[TYPE ZCom :
 STRUCT
   // module context
   App : ZApplication.ApplicationComPublish;
   Alarming : ZApplication.AlarmingCom;
-
-{attribute '__ZwPlcAppComModuleContext__'} // Do not remove this attribute! It is used for code generation.
+  Messages : ZApplication.MessagingCom;
   
   // unit context
   Unit : ZComUnit;

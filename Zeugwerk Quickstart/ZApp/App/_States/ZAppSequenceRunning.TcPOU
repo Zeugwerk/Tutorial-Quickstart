@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="ZAppSequenceRunning" Id="{b47e2f8c-cbb6-4802-a75c-31dd94c0b2a7}" SpecialFunc="None">
+  <POU Name="ZAppSequenceRunning" Id="{bd670101-a6b2-4a2f-bcba-27d4f9a08d9d}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ZAppSequenceRunning EXTENDS ZAppSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(ZAppStep.RunningBegin, ZAppStep.RunningEnd);
@@ -18,7 +18,7 @@ REPEAT
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     ZAppStep.RunningBegin:
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
-        ; // implement me
+      ; // implement me
       
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     ZAppStep.RunningEnd:

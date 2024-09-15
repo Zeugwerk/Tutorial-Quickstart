@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartState" Id="{d6265105-8d54-499b-a0f8-e1ca9ac77ae8}">
+  <DUT Name="QuickstartState" Id="{ffc79a13-3e3a-484c-8815-6ac61311cd74}">
     <Declaration><![CDATA[/// This enumeration contains all used defined sequences of a unit.
 /// Per default a unit makes use of the states that are contained in (UnitStateDefault)[xref:ZApplication.UnitStateDefault]. However,
 /// most of the time a unit need to perform some application depend sequences that can be performed by putting the unit into userdefined states.
@@ -9,7 +9,8 @@
 {attribute 'qualified_only'}
 TYPE QuickstartState :
 (
-	MoveTransportXThrice := ZApplication.UnitStateMachineState.Last
+	UserdefinedState1 := ZApplication.UnitStateMachineState.Last+1
+  ,MoveTransportXThrice
   ,MoveBrieflyUpAction
 );
 END_TYPE

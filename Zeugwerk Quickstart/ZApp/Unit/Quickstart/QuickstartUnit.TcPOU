@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartUnit" Id="{2d3324c2-1ab8-4b80-99f6-287d65ac5b3e}" SpecialFunc="None">
+  <POU Name="QuickstartUnit" Id="{929145fe-5081-468d-a87c-4533c6df7ba5}" SpecialFunc="None">
     <Declaration><![CDATA[/// Declaration of a distinct unit of this application
 FUNCTION_BLOCK QuickstartUnit EXTENDS ZApplication.Unit IMPLEMENTS IQuickstart
 VAR
@@ -13,38 +13,50 @@ VAR
   _stop : QuickstartSequenceStop(THIS^);
   _gohome : QuickstartSequenceGoHome(THIS^);
   _faultReaction : QuickstartSequenceFaultReaction(THIS^);
-
+  
+{region "31a24173-f7cf-4395-90ed-858a01bad4dc"}
   _moveTransportXThrice : QuickstartSequenceMoveTransportXThrice(THIS^);
-  _MoveBrieflyUpAction : QuickstartSequenceMoveBrieflyUpAction(THIS^);
-
+{endregion} // #31a24173-f7cf-4395-90ed-858a01bad4dc
+{region "2fa74e91-26f1-4efe-ad6d-ef8080497081"}
+  _moveBrieflyUpAction : QuickstartSequenceMoveBrieflyUpAction(THIS^);
+{endregion} // #2fa74e91-26f1-4efe-ad6d-ef8080497081
+{attribute '__ZwPlcUnitState__'}
   _statemachine : ZApplication.UnitStateMachine;
+
+  _observeTimer : ZAux.Timer;
 END_VAR
 
-{attribute 'ZId' := 'b296fd1e-19a7-48a9-af5b-a51b8d353780'}]]></Declaration>
+{attribute 'ZId' := '8f8b9683-0997-429a-bde6-79aaa87e66fe'}]]></Declaration>
     <Implementation>
-      <ST><![CDATA[// monitor _com for requested actions (e.g. start homing, start automatic mode, ...)
-ObserveRequest(_com.Subscribe.Request.Start, ZApplication.UnitStateMachineState.Automatic);
-ObserveRequest(_com.Subscribe.Request.Stop, ZApplication.UnitStateMachineState.Stop);
-ObserveRequest(_com.Subscribe.Request.GoHome, ZApplication.UnitStateMachineState.GoHome);
-ObserveRequest(_com.Subscribe.Request.Halt, ZApplication.UnitStateMachineState.Halt);
-ObserveRequest(_com.Subscribe.Request.MoveTransportXThrice, QuickstartState.MoveTransportXThrice);
-ObserveRequest(_com.Subscribe.Request.MoveBrieflyUpAction, QuickstartState.MoveBrieflyUpAction);
+      <ST><![CDATA[IF _observeTimer.Done THEN
+  _observeTimer.WaitAsync(0.1);
+  
+  // monitor _com for requested actions (e.g. start homing, start automatic mode, ...)
+  ObserveRequest(_com.Subscribe.Request.Start, ZApplication.UnitStateMachineState.Automatic);
+  ObserveRequest(_com.Subscribe.Request.Stop, ZApplication.UnitStateMachineState.Stop);
+  ObserveRequest(_com.Subscribe.Request.GoHome, ZApplication.UnitStateMachineState.GoHome);
+  ObserveRequest(_com.Subscribe.Request.Halt, ZApplication.UnitStateMachineState.Halt);
+  
+  // provide relevant information via ADS
+  _com.Publish.Request.Stop := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Stop);
+  _com.Publish.Request.Start := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Automatic);
+  _com.Publish.Request.GoHome := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.GoHome);
+  _com.Publish.Request.Halt := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Halt);
 
-
-// provide relevant information via ADS
-_com.Publish.Request.Stop := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Stop);
-_com.Publish.Request.Start := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Automatic);
-_com.Publish.Request.GoHome := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.GoHome);
-_com.Publish.Request.Halt := _stateMachine.IsTransitionAllowed(ZApplication.UnitStateMachineState.Halt);
-_com.Publish.Request.MoveTransportXThrice := _stateMachine.IsTransitionAllowed(QuickstartState.MoveTransportXThrice);
-_com.Publish.Request.MoveBrieflyUpAction := _stateMachine.IsTransitionAllowed(QuickstartState.MoveBrieflyUpAction);
-
-
-_com.Publish.State := _stateMachine.State();
-]]></ST>
+{region "31a24173-f7cf-4395-90ed-858a01bad4dc"}
+  ObserveRequest(_com.Subscribe.Request.MoveTransportXThrice, QuickstartState.MoveTransportXThrice);
+  _com.Publish.Request.MoveTransportXThrice := _stateMachine.IsTransitionAllowed(QuickstartState.MoveTransportXThrice);
+{endregion} // #31a24173-f7cf-4395-90ed-858a01bad4dc
+{region "2fa74e91-26f1-4efe-ad6d-ef8080497081"}
+  ObserveRequest(_com.Subscribe.Request.MoveBrieflyUpAction, QuickstartState.MoveBrieflyUpAction);
+  _com.Publish.Request.MoveBrieflyUpAction := _stateMachine.IsTransitionAllowed(QuickstartState.MoveBrieflyUpAction);
+{endregion} // #2fa74e91-26f1-4efe-ad6d-ef8080497081
+{attribute '__ZwPlcUnitState__'}
+  _com.Publish.State := _stateMachine.State();
+END_IF]]></ST>
     </Implementation>
-    <Folder Name="UnitInterface" Id="{42e521a4-09aa-4285-a632-1f399a751452}" />
-    <Method Name="FB_init" Id="{f90342dc-e550-4e52-9365-55a5b484500a}">
+    <Folder Name="UnitInterface" Id="{1789fb23-5241-4db5-a4aa-d0c857d19df3}" />
+    <Method Name="FB_init" Id="{e45f6e7b-0bfa-4d9b-a162-fcfd51e1c863}">
       <Declaration><![CDATA[METHOD FB_init : BOOL
 VAR_INPUT
   bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
@@ -53,9 +65,8 @@ VAR_INPUT
   name : ZCore.ZString;  // name of this unit as it should show up in the logger
   configdata : REFERENCE TO QuickstartDataConfig;  // reference to the configuration data that is used during boot to configure the Units equipment
   machinedata : REFERENCE TO QuickstartDataMachine; // reference to the machine data that is used through most sequences of the unit (motor speed, axes positions, ...)
+  calibrationdata : REFERENCE TO QuickstartDataCalibration;  // reference to calibration that is determined by calibration sequences of the unit (static offsets, shifts)
   com : REFERENCE TO QuickstartCom;  // reference to the communication interface that is used to control this Unit via ADS
-
-{attribute '__ZwPlcUnitConstructData__'} // Do not remove this attribute! It is used for code generation.
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_name := name;
@@ -67,28 +78,30 @@ _alarmingDecorator.FB_init(bInitRetains, bInCopyCode, name, ZModuleProgram.Alarm
 // setup data
 _data.Config REF= configdata;
 _data.Machine REF= machinedata;
+_data.Calibration REF= calibrationdata;
 _com.Publish REF= com.Publish;
 _com.Subscribe REF= com.Subscribe;
-
-{attribute '__ZwPlcUnitConstructData__'} // Do not remove this attribute! It is used for code generation.
 
 // ------- sequence initialization, map sequences of this unit to the statemachine -------
 {attribute '__ZwPlcUnitInitSequenceImplementation__'} // Do not remove this attribute! It is used for code generation.
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Boot, _boot);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.FaultReaction, _faultReaction);
-_statemachine.SetSequence(ZApplication.UnitStateMachineState.GoHome, _gohome);
+_statemachine.SetSequence(ZApplication.UnitStateMachineState.Gohome, _gohome);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Stop, _stop);
 _statemachine.SetSequence(ZApplication.UnitStateMachineState.Automatic, _automatic);
 
-_statemachine.SetUserdefinedStateSequence(QuickstartState.MoveTransportXThrice, 'MoveTransportXThrice', _moveTransportXThrice);
-_statemachine.SetUserdefinedActionSequence(QuickstartState.MoveBrieflyUpAction, 'MoveBrieflyUpAction', _MoveBrieflyUpAction);
-
+{region "31a24173-f7cf-4395-90ed-858a01bad4dc"}
+_statemachine.SetUserdefinedStateSequence(QuickstartState.MoveTransportXThrice, 'Move Transport X Thrice', _moveTransportXThrice);
+{endregion} // #31a24173-f7cf-4395-90ed-858a01bad4dc
+{region "2fa74e91-26f1-4efe-ad6d-ef8080497081"}
+_statemachine.SetUserdefinedActionSequence(QuickstartState.MoveBrieflyUpAction, 'Move Briefly Up Action', _moveBrieflyUpAction);
+{endregion} // #2fa74e91-26f1-4efe-ad6d-ef8080497081
+{attribute '__ZwPlcUnitState__'}
 _statemachine.SetName(_name);
 _statemachine.SetLogger(_logger);
 
 // set initial state
 _statemachine.SetState(ZApplication.UnitStateMachineState.Boot);
-
 SetStateMachine(_statemachine);]]></ST>
       </Implementation>
     </Method>

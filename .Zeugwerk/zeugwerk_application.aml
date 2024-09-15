@@ -1,23 +1,23 @@
 ﻿<CAEXFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.dke.de/CAEX" SchemaVersion="3.0" FileName="zeugwerk_application.aml" xsi:schemaLocation="http://www.dke.de/CAEX CAEX_ClassModel_V.3.0.xsd">
   <AdditionalInformation AutomationMLVersion="2.0" />
   <AdditionalInformation DocumentVersions="Recommendations">
-    <Document DocumentIdentifier="Z.AmlLibs" Version="1.6.1" />
+    <Document DocumentIdentifier="Z.AmlLibs" Version="1.7.0" />
   </AdditionalInformation>
   <SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
-  <SourceDocumentInformation OriginName="AutomationML Editor" OriginID="916578CA-FE0D-474E-A4FC-9E1719892369" OriginVersion="5.6.2.0" LastWritingDateTime="2022-02-25T20:27:08.971026+01:00" OriginVendor="Zeugwerk" OriginVendorURL="https://zeugwerk.at/" OriginRelease="5.6.2.0" OriginProjectTitle="Zeugwerk Framework Aml-Template" OriginProjectID="Z.AmlLibs" />
+  <SourceDocumentInformation OriginName="AutomationML Editor" OriginID="916578CA-FE0D-474E-A4FC-9E1719892369" OriginVersion="5.6.2.0" LastWritingDateTime="2024-05-25T18:28:12.4968914+02:00" OriginVendor="Zeugwerk" OriginVendorURL="https://zeugwerk.at/" OriginRelease="5.6.2.0" OriginProjectTitle="Zeugwerk Framework Aml-Template" OriginProjectID="Z.AmlLibs" />
   <InstanceHierarchy Name="zeugwerk_application">
     <Version>0</Version>
-    <InternalElement Name="Zeugwerk Quickstart" ID="63149bcc-de1d-4724-9a9c-cb651b9fb90a" RefBaseSystemUnitPath="ZObjectLib/Common/ZAutomationProject">
+    <InternalElement Name="Zeugwerk Quickstart" ID="b665de95-4f44-4273-8b26-49764741b730" RefBaseSystemUnitPath="ZObjectLib/Common/ZAutomationProject">
       <Attribute Name="ProjectManufacturer" AttributeDataType="xs:string"></Attribute>
       <Attribute Name="ProjectSign" AttributeDataType="xs:string"></Attribute>
       <Attribute Name="ProjectRevision" AttributeDataType="xs:string"></Attribute>
       <Attribute Name="ProjectInformation" AttributeDataType="xs:string"></Attribute>
-      <InternalElement Name="Zeugwerk Quickstart" ID="73907d77-3387-4a17-94f8-290e39f1a0cb" RefBaseSystemUnitPath="ZObjectLib/Common/ZPLC">
-        <InternalElement Name="Quickstart" ID="b296fd1e-19a7-48a9-af5b-a51b8d353780" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnit">
-          <InternalElement Name="Instance" ID="133534de-06d3-47c9-a632-a04cb4a4d200">
-            <InternalElement Name="Quickstart" ID="5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnitInstance">
+      <InternalElement Name="Zeugwerk Quickstart" ID="ac7afd2e-b188-4212-a1fd-3d5f7697624b" RefBaseSystemUnitPath="ZObjectLib/Common/ZPLC">
+        <InternalElement Name="Quickstart" ID="8f8b9683-0997-429a-bde6-79aaa87e66fe" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnit">
+          <InternalElement Name="Instance" ID="aa35bf34-7af2-4f97-84e7-3f2941b3bf2f">
+            <InternalElement Name="Quickstart" ID="7e3f032a-f8a7-4bc7-a390-6e6c7a963ab3" RefBaseSystemUnitPath="ZObjectLib/Unit/ZUnitInstance">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>Quickstart Unit</Value>
+                <Value>Quickstart</Value>
               </Attribute>
               <Attribute Name="RunInSeparateProgram" AttributeDataType="xs:boolean">
                 <Description>Shall the unit run in its own program (task)</Description>
@@ -34,10 +34,10 @@
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
             </InternalElement>
           </InternalElement>
-          <InternalElement Name="Equipment" ID="8e7a1c4c-3dcd-4776-abd5-34fc7045c339">
-            <InternalElement Name="ConveyorOn" ID="4759e894-8402-4043-9f7f-8a4df750482b" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+          <InternalElement Name="Equipment" ID="1780512e-23cf-423a-982d-4e0d87d795ae">
+            <InternalElement Name="ConveyorOn" ID="9dbfb9d3-4e4e-4cfc-8829-8aed91b09f0b" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>ConveyorOn</Value>
+                <Value>Conveyor On</Value>
               </Attribute>
               <Attribute Name="Logger" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
                 <Value>ZObjectLib/Common/Logger</Value>
@@ -164,9 +164,9 @@
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="LimitSwitchRight" ID="8352223f-9cc2-430e-8e62-6fd0baa995d0" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+            <InternalElement Name="LimitSwitchRight" ID="30d84350-b714-4edf-967b-34b14a2a85f5" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>LimitSwitchRight</Value>
+                <Value>Limit Switch Right</Value>
               </Attribute>
               <Attribute Name="Logger" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
                 <Value>ZObjectLib/Common/Logger</Value>
@@ -293,9 +293,9 @@
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="LimitSwitchLeft" ID="20d7c48f-46f1-458e-87d0-d4cb18641d60" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+            <InternalElement Name="LimitSwitchLeft" ID="b7f806c5-2270-4d0a-91f9-64ebeb86b3c1" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>LimitSwitchLeft</Value>
+                <Value>Limit Switch Left</Value>
               </Attribute>
               <Attribute Name="Logger" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
                 <Value>ZObjectLib/Common/Logger</Value>
@@ -422,9 +422,9 @@
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="MagnetOn" ID="3a8586d6-c4ac-4a61-8fad-d838c9189257" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+            <InternalElement Name="MagnetOn" ID="cb277633-cbd4-4d99-b96e-afc87e0d30bd" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>MagnetOn</Value>
+                <Value>Magnet On</Value>
               </Attribute>
               <Attribute Name="Logger" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
                 <Value>ZObjectLib/Common/Logger</Value>
@@ -551,9 +551,9 @@
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="CylinderY" ID="7080a48e-fcd5-4d16-aa6f-ba8b7d442901" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentActuator">
+            <InternalElement Name="CylinderY" ID="53e076d2-a200-4555-bda6-eaf693d77479" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentActuator">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>CylinderY</Value>
+                <Value>Cylinder Y</Value>
               </Attribute>
               <Attribute Name="Logger" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
                 <Value>ZObjectLib/Common/Logger</Value>
@@ -608,7 +608,7 @@
                   </Attribute>
                   <Attribute Name="EndDelay" AttributeDataType="xs:double">
                     <Description>Delay after a move before it ends</Description>
-                    <Value>0</Value>
+                    <Value>0.2</Value>
                   </Attribute>
                   <Attribute Name="Stop" AttributeDataType="xs:double">
                     <Description>Delay after a stop has been triggered</Description>
@@ -639,7 +639,7 @@
                   </Attribute>
                   <Attribute Name="EndDelay" AttributeDataType="xs:double">
                     <Description>Delay after a move before it ends</Description>
-                    <Value>0</Value>
+                    <Value>0.2</Value>
                   </Attribute>
                   <Attribute Name="Stop" AttributeDataType="xs:double">
                     <Description>Delay after a stop has been triggered</Description>
@@ -658,9 +658,9 @@
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="TransportX" ID="e83772ec-58b4-4f30-b8fb-1d0c4a21c70f" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentAxis">
+            <InternalElement Name="TransportX" ID="60ec05e2-1bcf-470f-8c8a-392f7a157d11" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentAxis">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
-                <Value>TransportX</Value>
+                <Value>Transport X</Value>
               </Attribute>
               <Attribute Name="Logger" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
                 <Value>ZObjectLib/Common/Logger</Value>
@@ -699,6 +699,36 @@
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
           </InternalElement>
+          <InternalElement Name="Logic" ID="ca19ea24-87c5-46fd-ad1d-53fef963a069">
+            <InternalElement Name="MoveBrieflyUpAction" ID="2fa74e91-26f1-4efe-ad6d-ef8080497081" RefBaseSystemUnitPath="ZObjectLib/Unit/Logic/State">
+              <Attribute Name="DisplayName" AttributeDataType="xs:string">
+                <Value>Move Briefly Up Action</Value>
+              </Attribute>
+              <Attribute Name="Type" AttributeDataType="xs:string">
+                <Value>Userdefined Action</Value>
+              </Attribute>
+              <Attribute Name="Requestable" AttributeDataType="xs:boolean">
+                <DefaultValue>true</DefaultValue>
+                <Value>True</Value>
+              </Attribute>
+              <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
+              <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZLogic" />
+            </InternalElement>
+            <InternalElement Name="MoveTransportXThrice" ID="31a24173-f7cf-4395-90ed-858a01bad4dc" RefBaseSystemUnitPath="ZObjectLib/Unit/Logic/State">
+              <Attribute Name="DisplayName" AttributeDataType="xs:string">
+                <Value>Move Transport X Thrice</Value>
+              </Attribute>
+              <Attribute Name="Type" AttributeDataType="xs:string">
+                <Value>Userdefined State</Value>
+              </Attribute>
+              <Attribute Name="Requestable" AttributeDataType="xs:boolean">
+                <DefaultValue>true</DefaultValue>
+                <Value>True</Value>
+              </Attribute>
+              <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
+              <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZLogic" />
+            </InternalElement>
+          </InternalElement>
           <RoleRequirements RefBaseRoleClassPath="AutomationMLExtendedRoleClassLib/Unit" />
         </InternalElement>
         <RoleRequirements RefBaseRoleClassPath="AutomationMLCSRoleClassLib/ControlEquipment/Controller/PLC" />
@@ -706,43 +736,6 @@
       <RoleRequirements RefBaseRoleClassPath="AutomationProjectConfigurationRoleClassLib/AutomationProject" />
     </InternalElement>
   </InstanceHierarchy>
-  <InterfaceClassLib Name="AutomationMLInterfaceClassLib">
-    <Description>Standard Automation Markup Language Interface Class Library</Description>
-    <Version>2.2.5</Version>
-    <InterfaceClass Name="AutomationMLBaseInterface">
-      <InterfaceClass Name="Order" RefBaseClassPath="AutomationMLBaseInterface">
-        <Attribute Name="Direction" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/Direction" />
-      </InterfaceClass>
-      <InterfaceClass Name="Port" RefBaseClassPath="AutomationMLBaseInterface">
-        <Attribute Name="Direction" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/Direction">
-          <Constraint Name="AllowedValues">
-            <NominalScaledType>
-              <RequiredValue>In</RequiredValue>
-              <RequiredValue>Out</RequiredValue>
-              <RequiredValue>InOut</RequiredValue>
-            </NominalScaledType>
-          </Constraint>
-        </Attribute>
-        <Attribute Name="Cardinality" RefAttributeType="AutomationMLBaseAttributeTypeLib/Cardinality">
-          <Attribute Name="MinOccur" AttributeDataType="xs:unsignedInt" />
-          <Attribute Name="MaxOccur" AttributeDataType="xs:unsignedInt" />
-        </Attribute>
-        <Attribute Name="Category" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/Category" />
-      </InterfaceClass>
-      <InterfaceClass Name="PPRConnector" RefBaseClassPath="AutomationMLBaseInterface" />
-      <InterfaceClass Name="ExternalDataConnector" RefBaseClassPath="AutomationMLBaseInterface">
-        <Attribute Name="refURI" AttributeDataType="xs:anyURI" RefAttributeType="AutomationMLBaseAttributeTypeLib/refURI" />
-        <InterfaceClass Name="COLLADAInterface" RefBaseClassPath="ExternalDataConnector" />
-        <InterfaceClass Name="PLCopenXMLInterface" RefBaseClassPath="ExternalDataConnector" />
-        <InterfaceClass Name="ExternalDataReference" RefBaseClassPath="ExternalDataConnector">
-          <Attribute Name="MIMEType" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/MIMEType" />
-        </InterfaceClass>
-      </InterfaceClass>
-      <InterfaceClass Name="Communication" RefBaseClassPath="AutomationMLBaseInterface">
-        <InterfaceClass Name="SignalInterface" RefBaseClassPath="Communication" />
-      </InterfaceClass>
-    </InterfaceClass>
-  </InterfaceClassLib>
   <InterfaceClassLib Name="CommunicationInterfaceClassLib">
     <Description>AutomationML Communication Interface Class Library</Description>
     <Version>1.0.0</Version>
@@ -753,7 +746,7 @@
   <InterfaceClassLib Name="AutomationProjectConfigurationInterfaceClassLib">
     <Description>Automation Markup Language Automation Project Configuration InterfaceClass Library</Description>
     <Version>1.2.0</Version>
-    <InterfaceClass Name="Tag" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector/PLCopenXMLInterface/VariableInterface">
+    <InterfaceClass Name="Tag">
       <Attribute Name="DataType" AttributeDataType="xs:string">
         <Attribute Name="Customized" AttributeDataType="xs:boolean">
           <DefaultValue>false</DefaultValue>
@@ -774,11 +767,104 @@
     </InterfaceClass>
     <InterfaceClass Name="ModuleAssignment" RefBaseClassPath="CommunicationInterfaceClassLib/LogicalEndPoint" />
   </InterfaceClassLib>
-  <RoleClassLib Name="ZRoleClassLib">
+  <InterfaceClassLib Name="AutomationMLInterfaceClassLib">
+    <Description>Standard Automation Markup Language Interface Class Library - Part 1 Content extended with Part 3 Content</Description>
+    <Version>2.2.1</Version>
+    <InterfaceClass Name="AutomationMLBaseInterface">
+      <InterfaceClass Name="Order" RefBaseClassPath="AutomationMLBaseInterface">
+        <Attribute Name="Direction" AttributeDataType="xs:string" />
+      </InterfaceClass>
+      <InterfaceClass Name="PortConnector" RefBaseClassPath="AutomationMLBaseInterface" />
+      <InterfaceClass Name="InterlockingConnector" RefBaseClassPath="AutomationMLBaseInterface" />
+      <InterfaceClass Name="PPRConnector" RefBaseClassPath="AutomationMLBaseInterface" />
+      <InterfaceClass Name="ExternalDataConnector" RefBaseClassPath="AutomationMLBaseInterface">
+        <Attribute Name="refURI" AttributeDataType="xs:anyURI" />
+        <InterfaceClass Name="COLLADAInterface" RefBaseClassPath="ExternalDataConnector">
+          <Attribute Name="refType" AttributeDataType="xs:string" />
+          <Attribute Name="target" AttributeDataType="xs:token" />
+        </InterfaceClass>
+        <InterfaceClass Name="PLCopenXMLInterface" RefBaseClassPath="ExternalDataConnector" />
+      </InterfaceClass>
+      <InterfaceClass Name="Communication" RefBaseClassPath="AutomationMLBaseInterface">
+        <InterfaceClass Name="SignalInterface" RefBaseClassPath="Communication" />
+      </InterfaceClass>
+      <InterfaceClass Name="AttachmentInterface" RefBaseClassPath="AutomationMLBaseInterface" />
+    </InterfaceClass>
+  </InterfaceClassLib>
+  <InterfaceClassLib Name="AutomationMLLogicInterfaceClassLib">
+    <Description>AutomationMLLogicInterfaceClassLib specifies all logic related interface classes for referencing AML logic XML documents.</Description>
     <Version>1.0.0</Version>
-    <RoleClass Name="ZObject" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
-    <RoleClass Name="ZEquipment" RefBaseClassPath="AutomationMLCSRoleClassLib/ControlEquipment" />
-    <RoleClass Name="ZLogic" RefBaseClassPath="AutomationMLLogicRoleClassLib/LogicModelObject" />
+    <InterfaceClass Name="LogicModelInterface" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector" />
+    <InterfaceClass Name="SequencingLogicModelInterface" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/LogicModelInterface" />
+    <InterfaceClass Name="BehaviourLogicModelInterface" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/LogicModelInterface" />
+    <InterfaceClass Name="InterlockingLogicModelInterface" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/LogicModelInterface" />
+    <InterfaceClass Name="LogicModelElementInterface" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector" />
+    <InterfaceClass Name="VariableInterface" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/LogicModelElementInterface">
+      <Attribute Name="Direction" AttributeDataType="xs:string" />
+    </InterfaceClass>
+    <InterfaceClass Name="InterlockingVariableInterface" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/VariableInterface">
+      <Attribute Name="SafeConditionEquals" AttributeDataType="xs:boolean" />
+    </InterfaceClass>
+  </InterfaceClassLib>
+  <InterfaceClassLib Name="AutomationMLPLCopenXMLInterfaceClassLib">
+    <Description>AutomationMLPLCopenXMLInterfaceClassLib specifies the logic related interface class for referencing IEC 61131-10 documents</Description>
+    <Version>1.0.0</Version>
+    <InterfaceClass Name="VariableInterface" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector/PLCopenXMLInterface" />
+  </InterfaceClassLib>
+  <RoleClassLib Name="AutomationMLBaseRoleClassLib">
+    <Description>Automation Markup Language base role class library</Description>
+    <Version>2.2.5</Version>
+    <RoleClass Name="AutomationMLBaseRole">
+      <RoleClass Name="Group" RefBaseClassPath="AutomationMLBaseRole">
+        <Attribute Name="AssociatedFacet" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/AssociatedFacet" />
+      </RoleClass>
+      <RoleClass Name="Facet" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Resource" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Product" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Process" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Structure" RefBaseClassPath="AutomationMLBaseRole">
+        <RoleClass Name="ProductStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ProcessStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ResourceStructure" RefBaseClassPath="Structure" />
+      </RoleClass>
+      <RoleClass Name="ExternalData" RefBaseClassPath="AutomationMLBaseRole" />
+    </RoleClass>
+  </RoleClassLib>
+  <RoleClassLib Name="AutomationMLCSRoleClassLib">
+    <Description>Automation Markup Language Control Industry Role Class Library</Description>
+    <Version>2.3.0</Version>
+    <RoleClass Name="ControlEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
+      <RoleClass Name="Communication" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="ControlHardware" RefBaseClassPath="ControlEquipment">
+        <RoleClass Name="PC" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="IPC" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="EmbeddedDevice" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="Handheld" RefBaseClassPath="ControlHardware" />
+      </RoleClass>
+      <RoleClass Name="Sensor" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="Actuator" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="Controller" RefBaseClassPath="ControlEquipment">
+        <RoleClass Name="PLC" RefBaseClassPath="Controller" />
+        <RoleClass Name="NC" RefBaseClassPath="Controller" />
+        <RoleClass Name="RC" RefBaseClassPath="Controller" />
+        <RoleClass Name="PAC" RefBaseClassPath="Controller" />
+      </RoleClass>
+    </RoleClass>
+  </RoleClassLib>
+  <RoleClassLib Name="AutomationMLDMIRoleClassLib">
+    <Description>Automation Markup Language  Discrete Manufacturing Industry Role Class Library</Description>
+    <Version>2.4.0</Version>
+    <RoleClass Name="DiscManufacturingEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
+      <RoleClass Name="Transport" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Storage" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Fixture" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Gate" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Robot" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Tool" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Carrier" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Machine" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="StaticObject" RefBaseClassPath="DiscManufacturingEquipment" />
+    </RoleClass>
   </RoleClassLib>
   <RoleClassLib Name="AutomationMLExtendedRoleClassLib">
     <Version>2.7.0</Version>
@@ -825,60 +911,11 @@
     <RoleClass Name="Loader" RefBaseClassPath="AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Storage" />
     <RoleClass Name="Unloader" RefBaseClassPath="AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Storage" />
   </RoleClassLib>
-  <RoleClassLib Name="AutomationMLDMIRoleClassLib">
-    <Description>Automation Markup Language  Discrete Manufacturing Industry Role Class Library</Description>
-    <Version>2.4.0</Version>
-    <RoleClass Name="DiscManufacturingEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
-      <RoleClass Name="Transport" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Storage" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Fixture" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Gate" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Robot" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Tool" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Carrier" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Machine" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="StaticObject" RefBaseClassPath="DiscManufacturingEquipment" />
-    </RoleClass>
-  </RoleClassLib>
-  <RoleClassLib Name="AutomationMLCSRoleClassLib">
-    <Description>Automation Markup Language Control Industry Role Class Library</Description>
-    <Version>2.3.0</Version>
-    <RoleClass Name="ControlEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
-      <RoleClass Name="Communication" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="ControlHardware" RefBaseClassPath="ControlEquipment">
-        <RoleClass Name="PC" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="IPC" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="EmbeddedDevice" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="Handheld" RefBaseClassPath="ControlHardware" />
-      </RoleClass>
-      <RoleClass Name="Sensor" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="Actuator" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="Controller" RefBaseClassPath="ControlEquipment">
-        <RoleClass Name="PLC" RefBaseClassPath="Controller" />
-        <RoleClass Name="NC" RefBaseClassPath="Controller" />
-        <RoleClass Name="RC" RefBaseClassPath="Controller" />
-        <RoleClass Name="PAC" RefBaseClassPath="Controller" />
-      </RoleClass>
-    </RoleClass>
-  </RoleClassLib>
-  <RoleClassLib Name="AutomationMLBaseRoleClassLib">
-    <Description>Automation Markup Language base role class library</Description>
-    <Version>2.2.5</Version>
-    <RoleClass Name="AutomationMLBaseRole">
-      <RoleClass Name="Group" RefBaseClassPath="AutomationMLBaseRole">
-        <Attribute Name="AssociatedFacet" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/AssociatedFacet" />
-      </RoleClass>
-      <RoleClass Name="Facet" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Resource" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Product" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Process" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Structure" RefBaseClassPath="AutomationMLBaseRole">
-        <RoleClass Name="ProductStructure" RefBaseClassPath="Structure" />
-        <RoleClass Name="ProcessStructure" RefBaseClassPath="Structure" />
-        <RoleClass Name="ResourceStructure" RefBaseClassPath="Structure" />
-      </RoleClass>
-      <RoleClass Name="ExternalData" RefBaseClassPath="AutomationMLBaseRole" />
-    </RoleClass>
+  <RoleClassLib Name="ZRoleClassLib">
+    <Version>1.0.0</Version>
+    <RoleClass Name="ZObject" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
+    <RoleClass Name="ZEquipment" RefBaseClassPath="AutomationMLCSRoleClassLib/ControlEquipment" />
+    <RoleClass Name="ZLogic" RefBaseClassPath="AutomationMLLogicRoleClassLib/LogicModelObject" />
   </RoleClassLib>
   <RoleClassLib Name="CommunicationRoleClassLib">
     <Description>AutomationML Communication Role Class Library</Description>
@@ -1009,12 +1046,64 @@
     <RoleClass Name="NodeBusExtension" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
     <RoleClass Name="CommunicationInterfaceBusExtension" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
   </RoleClassLib>
-  <AttributeTypeLib Name="ZAttributeTypeLib">
+  <RoleClassLib Name="AutomationMLBaseRoleClassLib">
+    <Description>Automation Markup Language Base Role class Library - Part 1 Content extended with Part 3 Content</Description>
+    <Version>2.2.1</Version>
+    <RoleClass Name="AutomationMLBaseRole">
+      <RoleClass Name="Group" RefBaseClassPath="AutomationMLBaseRole">
+        <Attribute Name="AssociatedFacet" AttributeDataType="xs:string" />
+      </RoleClass>
+      <RoleClass Name="Facet" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Port" RefBaseClassPath="AutomationMLBaseRole">
+        <Attribute Name="Direction" AttributeDataType="xs:string" />
+        <Attribute Name="Cardinality">
+          <Attribute Name="MinOccur" AttributeDataType="xs:unsignedInt" />
+          <Attribute Name="MaxOccur" AttributeDataType="xs:unsignedInt" />
+        </Attribute>
+        <Attribute Name="Category" AttributeDataType="xs:string" />
+        <ExternalInterface Name="ConnectionPoint" ID="9942bd9c-c19d-44e4-a197-11b9edf264e7" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/PortConnector" />
+      </RoleClass>
+      <RoleClass Name="Resource" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Product" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Process" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Structure" RefBaseClassPath="AutomationMLBaseRole">
+        <RoleClass Name="ProductStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ProcessStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ResourceStructure" RefBaseClassPath="Structure" />
+      </RoleClass>
+      <RoleClass Name="PropertySet" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Frame" RefBaseClassPath="AutomationMLBaseRole" />
+    </RoleClass>
+  </RoleClassLib>
+  <RoleClassLib Name="AutomationMLLogicRoleClassLib">
+    <Description>AutomationMLLogicRoleClassLib specifies all logic related role classes.</Description>
     <Version>1.0.0</Version>
-    <AttributeType Name="ZObjectRelation" AttributeDataType="xs:string">
-      <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-    </AttributeType>
-  </AttributeTypeLib>
+    <RoleClass Name="InterlockingTargetGroup" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Group">
+      <ExternalInterface Name="ConnectionInterlockingSourceGroup" ID="1d3bfa87-5538-40e2-b36a-6b31c76208db" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/InterlockingConnector" />
+      <ExternalInterface Name="ReferenceInterlockingLogicModel" ID="b1fd5920-a553-4e68-b571-c672bf00592a" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/InterlockingLogicModelInterface">
+        <Attribute Name="refURI" AttributeDataType="xs:anyURI" />
+      </ExternalInterface>
+    </RoleClass>
+    <RoleClass Name="InterlockingSourceGroup" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Group">
+      <ExternalInterface Name="ConnectionInterlockingTargetGroup" ID="3cc169e6-1e34-4d50-907f-df361c9a6d03" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/InterlockingConnector" />
+      <ExternalInterface Name="ReferenceInterlockingLogicModel" ID="59fcfe8e-7531-4f35-9b13-bd1eb9fecc88" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/InterlockingLogicModelInterface">
+        <Attribute Name="refURI" AttributeDataType="xs:anyURI" />
+      </ExternalInterface>
+      <ExternalInterface Name="ReferenceInterlockingVariable" ID="09546c38-cca7-4eec-85b1-a5f33f11f8bd" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/InterlockingVariableInterface">
+        <Attribute Name="refURI" AttributeDataType="xs:anyURI" />
+        <Attribute Name="Direction" AttributeDataType="xs:string" />
+        <Attribute Name="SafeConditionEquals" AttributeDataType="xs:boolean" />
+      </ExternalInterface>
+    </RoleClass>
+    <RoleClass Name="LogicModelObject" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole">
+      <ExternalInterface Name="ReferenceSequence" ID="dbbb8615-3003-43ea-81e5-5b78e0654a79" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/SequencingLogicModelInterface">
+        <Attribute Name="refURI" AttributeDataType="xs:anyURI" />
+      </ExternalInterface>
+      <ExternalInterface Name="ReferenceBehaviour" ID="b34a2b98-dd40-4d94-b5ad-110d46729650" RefBaseClassPath="AutomationMLLogicInterfaceClassLib/BehaviourLogicModelInterface">
+        <Attribute Name="refURI" AttributeDataType="xs:anyURI" />
+      </ExternalInterface>
+    </RoleClass>
+  </RoleClassLib>
   <AttributeTypeLib Name="AutomationMLBaseAttributeTypeLib">
     <Description>Standard Automation Markup Language Attribute Type Library</Description>
     <Version>1.0</Version>
@@ -1040,5 +1129,11 @@
     <AttributeType Name="AssociatedValue" />
     <AttributeType Name="MIMEType" AttributeDataType="xs:string" />
     <AttributeType Name="DocLang" AttributeDataType="xs:string" />
+  </AttributeTypeLib>
+  <AttributeTypeLib Name="ZAttributeTypeLib">
+    <Version>1.0.0</Version>
+    <AttributeType Name="ZObjectRelation" AttributeDataType="xs:string">
+      <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
+    </AttributeType>
   </AttributeTypeLib>
 </CAEXFile>

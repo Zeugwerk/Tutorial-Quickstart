@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="ZModuleProgram" Id="{a86c64be-439d-43f5-a421-6b85f6324ec2}" SpecialFunc="None">
+  <POU Name="ZModuleProgram" Id="{a120f957-5953-492b-ac4f-29b84ddfacdc}" SpecialFunc="None">
     <Declaration><![CDATA[/// Zeugwerk Application
 PROGRAM ZModuleProgram
 VAR_INPUT
@@ -11,6 +11,7 @@ VAR_INPUT
 {endregion}
 {region "ZModuleProgram : Logging"}
   Alarming : ZApplication.Alarming(App, datetime := Datetime, com := ZGlobal.Com.Alarming);
+  LoggerHmi : ZApplication.Messaging(App, datetime := Datetime, com := ZGlobal.Com.Messages);
   LoggerFile : ZAux.LoggerFile7FF(App, datetime := Datetime, filePath:='C:\Zeugwerk\logs\messages.log', target:='');
   Logger : ZAux.Logging;
   {attribute 'ZId' := ''}
@@ -19,13 +20,14 @@ VAR_INPUT
 {region "Quickstart"}
 {undefine RunInSeparateProgram}
 {IF NOT (defined (Quickstart_disabled)) AND NOT (defined (RunInSeparateProgram))}
-  Quickstart : QuickstartUnit(name := 'Quickstart Unit', // name of the unit (for logging)
-                              parent := App, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
-                              configdata := ZGlobal.Data.Config.Quickstart,
-                              machinedata := ZGlobal.Data.Machine.Quickstart,
-                              com := ZGlobal.Com.Unit.Quickstart);
+  Quickstart : QuickstartUnit(name := 'Quickstart', // name of the unit (for logging)
+					  parent := App, // caller of the Unit's cyclic method. If the Unit runs in its own context use 0
+						configdata := ZGlobal.Data.Config.Quickstart,
+						machinedata := ZGlobal.Data.Machine.Quickstart,
+						calibrationdata := ZGlobal.Data.Calibration.Quickstart,
+						com := ZGlobal.Com.Unit.Quickstart);
   {attribute 'section' := '__ZwPlcUnitProgramDeclaration__'}
-  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
+  {attribute 'ZId' := '7e3f032a-f8a7-4bc7-a390-6e6c7a963ab3'}
 {END_IF}
 {endregion}
 {attribute '__ZwPlcUnitProgramDeclaration__'} // Do not remove this attribute! It is used for code generation.
@@ -40,15 +42,5 @@ END_VAR
 {attribute '__ZwPlcApplicationModuleProgramImplementation__'} // Do not remove this attribute! It is used for code generation.
 ]]></ST>
     </Implementation>
-    <Method Name="SetLogLevel" Id="{04caeaf9-8c76-4089-8963-8c62e1fc677d}">
-      <Declaration><![CDATA[METHOD SetLogLevel
-VAR_INPUT
-  logLevel : ZCore.LogLevel;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[LoggerFile.MinimumLevel := logLevel;]]></ST>
-      </Implementation>
-    </Method>
   </POU>
 </TcPlcObject>

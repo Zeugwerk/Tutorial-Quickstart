@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="ZAppSequenceBoot" Id="{c4cdc74a-19bb-4ff2-9bb0-e4bd3343a925}" SpecialFunc="None">
+  <POU Name="ZAppSequenceBoot" Id="{9dbb4ad9-5041-4f42-bc2f-a1e42cc778c8}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ZAppSequenceBoot EXTENDS ZAppSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(ZAppStep.BootBegin, ZAppStep.BootEnd);
@@ -24,12 +24,12 @@ REPEAT
         ZModuleProgram.LoggerFile.MinimumLevel := ZCore.LogLevel.Trace;
         ZModuleProgram.Logger.AddLogger(ZModuleProgram.LoggerFile);        
         {attribute '__ZwPlcAppZComModuleContext__'} // Do not remove this attribute! It is used for code generation.      
-			END_IF
+      END_IF
       
-      IF ZModuleProgram.Datetime.State <> ZCore.ObjectState.Booting
+	  IF ZModuleProgram.Datetime.State <> ZCore.ObjectState.Booting
       THEN
         _step.SetNext(ZAppStep.BootLoadDefaultData);        
-			END_IF
+      END_IF
       
     (* -------------------------------------------------------------------------------------------------------------------------------- *)
     ZAppStep.BootLoadDefaultData:
@@ -41,7 +41,7 @@ REPEAT
       IF IsCommissioning()
       THEN
         LoadDefaultData();
-			END_IF
+      END_IF
       
       _step.SetNext(ZAppStep.BootEnd);
       
@@ -65,16 +65,17 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT Busy END_REPEAT]]></ST>
     <Method Name="LoadDefaultConfigData" Id="{033f4bff-60a4-468c-8813-fef0ea28cd35}">
       <Declaration><![CDATA[METHOD FINAL LoadDefaultConfigData]]></Declaration>
       <Implementation>
-        <ST><![CDATA[{region "Quickstart"}
+        <ST><![CDATA[
+{region "Quickstart"}
   {IF NOT (defined (Quickstart_disabled))}
   ZGlobal.Data.Config.Quickstart.Simulated := TRUE;
   {region "UserInitCode"}
   // put your individual init code for this unit here
   {endregion}
   {END_IF}
-  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
+  {attribute 'ZId' := '7e3f032a-f8a7-4bc7-a390-6e6c7a963ab3'}
 {endregion}
-   
+
 {attribute '__ZwPlcUnitLoadDefaultConfigData__'} // Do not remove this attribute! It is used for code generation.
 ]]></ST>
       </Implementation>
@@ -88,7 +89,7 @@ UNTIL _step.IsNotRepeatable() OR_ELSE NOT Busy END_REPEAT]]></ST>
   ZGlobal.Data.Machine.Quickstart.Lowspeed := 0.7;
   ZGlobal.Data.Machine.Quickstart.Highspeed := 1.50;
   {endregion}
-  {attribute 'ZId' := '5b2ebd0b-7703-458e-b3c9-0ebcef4c29a2'}
+  {attribute 'ZId' := '7e3f032a-f8a7-4bc7-a390-6e6c7a963ab3'}
 {endregion}
 
 {attribute '__ZwPlcUnitLoadDefaultData__'} // Do not remove this attribute! It is used for code generation.]]></ST>

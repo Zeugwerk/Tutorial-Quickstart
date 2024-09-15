@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="QuickstartLinkedUnit" Id="{5724ea48-8770-41a1-b53a-b20227ad0581}" SpecialFunc="None">
+    <Declaration><![CDATA[/// This function block is a container for all linked units that are used by this unit.
+/// Linked units can be addressed through their individual interface.
+FUNCTION_BLOCK QuickstartLinkedUnit EXTENDS QuickstartContainer
+VAR_INPUT
+
+{attribute '__ZwPlcUnitEquipmentDeclaration__'} // Do not remove this attribute! It is used for code generation.
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF _isInitialized
+THEN
+  RETURN;
+END_IF
+
+{attribute '__ZwPlcUnitEquipmentImplementation__'} // Do not remove this attribute! It is used for code generation.]]>
+
+_isInitialized := TRUE;</ST></Implementation>
+  </POU>
+</TcPlcObject>

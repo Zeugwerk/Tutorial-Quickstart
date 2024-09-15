@@ -8,15 +8,14 @@
     <DownloadApplicationInfo>true</DownloadApplicationInfo>
     <WriteProductVersion>false</WriteProductVersion>
     <GenerateTpy>false</GenerateTpy>
-    <Name>ZTemplate</Name>
+    <Name>Zeugwerk_Quickstart</Name>
     <ProgramVersion>3.1.4024.0</ProgramVersion>
-    <Application>{56d67558-271d-4e7a-bba8-2d3d1c4ccfe6}</Application>
-    <TypeSystem>{425f18f5-4ac5-4102-919c-8ca89b5fb545}</TypeSystem>
-    <Implicit_Task_Info>{672ac140-42da-479f-bfe0-2f2ff8ae7d6b}</Implicit_Task_Info>
-    <Implicit_KindOfTask>{2cabb560-6c3c-4036-adea-da74d542ac29}</Implicit_KindOfTask>
-    <Implicit_Jitter_Distribution>{62aa8151-0a02-48c1-be19-7a19cc972af7}</Implicit_Jitter_Distribution>
-    <LibraryReferences>{f7c2b99a-018d-4cdf-bc70-24c8429053af}</LibraryReferences>
-    <Released>false</Released>
+    <Application>{95aef6bc-1d8c-4810-a9ba-9edc8fd718e2}</Application>
+    <TypeSystem>{48c3f8dc-d69c-4c9f-b7db-4d8f6ad9924d}</TypeSystem>
+    <Implicit_Task_Info>{e9fe9a20-a61a-4b26-bd4f-40dc3ff97e27}</Implicit_Task_Info>
+    <Implicit_KindOfTask>{a445f3ac-6edd-49b6-9c0f-716122a983df}</Implicit_KindOfTask>
+    <Implicit_Jitter_Distribution>{554f94b8-4668-4434-915f-c2937d7158ce}</Implicit_Jitter_Distribution>
+    <LibraryReferences>{b31c3df0-a295-4aa4-96bc-1e77339ea77c}</LibraryReferences>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="ZApp\App\ZApp.TcPOU">
@@ -52,10 +51,19 @@
     <Compile Include="ZApp\Data\_DataTypes\ZDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Data\_DataTypes\ZDataCalibration.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\Data\_DataTypes\ZDataRecipe.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\IQuickstart.TcIO">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\QuickstartUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\QuickstartUnitProgram.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartCom.TcDUT">
@@ -67,6 +75,9 @@
     <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComPublishEquipment.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComRef.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComRequest.TcDUT">
       <SubType>Code</SubType>
     </Compile>
@@ -76,22 +87,22 @@
     <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComSubscribeEquipment.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Com\QuickstartComRef.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_DataTypes\QuickstartStep.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataRef.TcDUT">
+    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataCalibration.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataConfig.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataMachine.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_Data\QuickstartDataRef.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartActuator.TcPOU">
@@ -106,13 +117,16 @@
     <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartEquipment.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartFieldbus.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartIo.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceAutomatic.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_Equipment\QuickstartLinkedUnit.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceMoveTransportXThrice.TcPOU">
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceAutomatic.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceBoot.TcPOU">
@@ -127,6 +141,9 @@
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceMoveBrieflyUpAction.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceMoveTransportXThrice.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ZApp\Unit\Quickstart\_States\QuickstartSequenceStop.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -136,18 +153,19 @@
     <Compile Include="ZApp\Unit\Quickstart\_SubObjects\QuickstartSequence.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ZApp\ZGlobal.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
     <Compile Include="ZApp\ZModuleProgram.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ZApp\ZModuleTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ZApp\ZGlobal.TcGVL">
-      <SubType>Code</SubType>
-      <LinkAlways>true</LinkAlways>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="ZApp\App" />
     <Folder Include="ZApp\App\_DataTypes" />
     <Folder Include="ZApp\App\_States" />
     <Folder Include="ZApp\App\_SubObjects" />
@@ -156,10 +174,8 @@
     <Folder Include="ZApp\Data" />
     <Folder Include="ZApp\Data\_DataTypes" />
     <Folder Include="ZApp" />
-    <Folder Include="ZApp\App" />
     <Folder Include="ZApp\Unit" />
     <Folder Include="ZApp\Unit\Quickstart" />
-    <Folder Include="ZApp\Unit\Quickstart\_Listener" />
     <Folder Include="ZApp\Unit\Quickstart\_Com" />
     <Folder Include="ZApp\Unit\Quickstart\_Data" />
     <Folder Include="ZApp\Unit\Quickstart\_DataTypes" />
@@ -172,46 +188,50 @@
       <DefaultResolution>Tc3_Module, * (Beckhoff Automation GmbH)</DefaultResolution>
       <Namespace>Tc3_Module</Namespace>
     </PlaceholderReference>
+  </ItemGroup>
+  <ItemGroup>
     <PlaceholderReference Include="ZApplication">
-      <DefaultResolution>ZApplication, 1.5.20.0 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZApplication, 1.5.37.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZApplication</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZAux">
-      <DefaultResolution>ZAux, 1.5.20.0 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZAux, 1.5.37.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZAux</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZCore">
-      <DefaultResolution>ZCore, 1.5.20.0 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZCore, 1.5.37.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZCore</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZEquipment">
-      <DefaultResolution>ZEquipment, 1.5.20.0 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZEquipment, 1.5.37.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZEquipment</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZPlatform">
-      <DefaultResolution>ZPlatform, 1.5.20.0 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZPlatform, 1.5.37.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZPlatform</Namespace>
     </PlaceholderReference>
   </ItemGroup>
   <ItemGroup>
-    <PlaceholderResolution Include="Tc3_Module">
-      <Resolution>Tc3_Module, * (Beckhoff Automation GmbH)</Resolution>
-    </PlaceholderResolution>
     <PlaceholderResolution Include="ZApplication">
-      <Resolution>ZApplication, 1.5.20.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZApplication, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZAux">
-      <Resolution>ZAux, 1.5.20.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZAux, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZCore">
-      <Resolution>ZCore, 1.5.20.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZCore, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZEquipment">
-      <Resolution>ZEquipment, 1.5.20.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZEquipment, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZPlatform">
-      <Resolution>ZPlatform, 1.5.20.0 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZPlatform, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Zeugwerk Quickstart.tmc">
+      <SubType>Content</SubType>
+    </None>
   </ItemGroup>
   <ProjectExtensions>
     <PlcProjectOptions>
@@ -219,23 +239,7 @@
         <Data>
           <o xml:space="preserve" t="OptionKey">
       <v n="Name">"&lt;ProjectRoot&gt;"</v>
-      <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
-        <v>{40450F57-0AA3-4216-96F3-5444ECB29763}</v>
-        <o>
-          <v n="Name">"{40450F57-0AA3-4216-96F3-5444ECB29763}"</v>
-          <d n="SubKeys" t="Hashtable" />
-          <d n="Values" t="Hashtable" ckt="String" cvt="String">
-            <v>ActiveVisuProfile</v>
-            <v>IR0whWr8bwfwBwAAiD2qpQAAAABVAgAA37x72QAAAAABAAAAAAAAAAEaUwB5AHMAdABlAG0ALgBTAHQAcgBpAG4AZwACTHsAZgA5ADUAYgBiADQAMgA2AC0ANQA1ADIANAAtADQAYgA0ADUALQA5ADQAMAAwAC0AZgBiADAAZgAyAGUANwA3AGUANQAxAGIAfQADCE4AYQBtAGUABDBUAHcAaQBuAEMAQQBUACAAMwAuADEAIABCAHUAaQBsAGQAIAA0ADAAMgA0AC4ANwAFFlAAcgBvAGYAaQBsAGUARABhAHQAYQAGTHsAMQA2AGUANQA1AGIANgAwAC0ANwAwADQAMwAtADQAYQA2ADMALQBiADYANQBiAC0ANgAxADQANwAxADMAOAA3ADgAZAA0ADIAfQAHEkwAaQBiAHIAYQByAGkAZQBzAAhMewAzAGIAZgBkADUANAA1ADkALQBiADAANwBmAC0ANABkADYAZQAtAGEAZQAxAGEALQBhADgAMwAzADUANgBhADUANQAxADQAMgB9AAlMewA5AGMAOQA1ADgAOQA2ADgALQAyAGMAOAA1AC0ANAAxAGIAYgAtADgAOAA3ADEALQA4ADkANQBmAGYAMQBmAGUAZABlADEAYQB9AAoOVgBlAHIAcwBpAG8AbgALBmkAbgB0AAwKVQBzAGEAZwBlAA0KVABpAHQAbABlAA4aVgBpAHMAdQBFAGwAZQBtAE0AZQB0AGUAcgAPDkMAbwBtAHAAYQBuAHkAEAxTAHkAcwB0AGUAbQARElYAaQBzAHUARQBsAGUAbQBzABIwVgBpAHMAdQBFAGwAZQBtAHMAUwBwAGUAYwBpAGEAbABDAG8AbgB0AHIAbwBsAHMAEyhWAGkAcwB1AEUAbABlAG0AcwBXAGkAbgBDAG8AbgB0AHIAbwBsAHMAFCRWAGkAcwB1AEUAbABlAG0AVABlAHgAdABFAGQAaQB0AG8AcgAVIlYAaQBzAHUATgBhAHQAaQB2AGUAQwBvAG4AdAByAG8AbAAWFHYAaQBzAHUAaQBuAHAAdQB0AHMAFwxzAHkAcwB0AGUAbQAYGFYAaQBzAHUARQBsAGUAbQBCAGEAcwBlABkmRABlAHYAUABsAGEAYwBlAGgAbwBsAGQAZQByAHMAVQBzAGUAZAAaCGIAbwBvAGwAGyJQAGwAdQBnAGkAbgBDAG8AbgBzAHQAcgBhAGkAbgB0AHMAHEx7ADQAMwBkADUAMgBiAGMAZQAtADkANAAyAGMALQA0ADQAZAA3AC0AOQBlADkANAAtADEAYgBmAGQAZgAzADEAMABlADYAMwBjAH0AHRxBAHQATABlAGEAcwB0AFYAZQByAHMAaQBvAG4AHhRQAGwAdQBnAGkAbgBHAHUAaQBkAB8WUwB5AHMAdABlAG0ALgBHAHUAaQBkACBIYQBmAGMAZAA1ADQANAA2AC0ANAA5ADEANAAtADQAZgBlADcALQBiAGIANwA4AC0AOQBiAGYAZgBlAGIANwAwAGYAZAAxADcAIRRVAHAAZABhAHQAZQBJAG4AZgBvACJMewBiADAAMwAzADYANgBhADgALQBiADUAYwAwAC0ANABiADkAYQAtAGEAMAAwAGUALQBlAGIAOAA2ADAAMQAxADEAMAA0AGMAMwB9ACMOVQBwAGQAYQB0AGUAcwAkTHsAMQA4ADYAOABmAGYAYwA5AC0AZQA0AGYAYwAtADQANQAzADIALQBhAGMAMAA2AC0AMQBlADMAOQBiAGIANQA1ADcAYgA2ADkAfQAlTHsAYQA1AGIAZAA0ADgAYwAzAC0AMABkADEANwAtADQAMQBiADUALQBiADEANgA0AC0ANQBmAGMANgBhAGQAMgBiADkANgBiADcAfQAmFk8AYgBqAGUAYwB0AHMAVAB5AHAAZQAnVFUAcABkAGEAdABlAEwAYQBuAGcAdQBhAGcAZQBNAG8AZABlAGwARgBvAHIAQwBvAG4AdgBlAHIAdABpAGIAbABlAEwAaQBiAHIAYQByAGkAZQBzACgQTABpAGIAVABpAHQAbABlACkUTABpAGIAQwBvAG0AcABhAG4AeQAqHlUAcABkAGEAdABlAFAAcgBvAHYAaQBkAGUAcgBzACs4UwB5AHMAdABlAG0ALgBDAG8AbABsAGUAYwB0AGkAbwBuAHMALgBIAGEAcwBoAHQAYQBiAGwAZQAsEnYAaQBzAHUAZQBsAGUAbQBzAC1INgBjAGIAMQBjAGQAZQAxAC0AZAA1AGQAYwAtADQAYQAzAGIALQA5ADAANQA0AC0AMgAxAGYAYQA3ADUANgBhADMAZgBhADQALihJAG4AdABlAHIAZgBhAGMAZQBWAGUAcgBzAGkAbwBuAEkAbgBmAG8AL0x7AGMANgAxADEAZQA0ADAAMAAtADcAZgBiADkALQA0AGMAMwA1AC0AYgA5AGEAYwAtADQAZQAzADEANABiADUAOQA5ADYANAAzAH0AMBhNAGEAagBvAHIAVgBlAHIAcwBpAG8AbgAxGE0AaQBuAG8AcgBWAGUAcgBzAGkAbwBuADIMTABlAGcAYQBjAHkAMzBMAGEAbgBnAHUAYQBnAGUATQBvAGQAZQBsAFYAZQByAHMAaQBvAG4ASQBuAGYAbwA0MEwAbwBhAGQATABpAGIAcgBhAHIAaQBlAHMASQBuAHQAbwBQAHIAbwBqAGUAYwB0ADUaQwBvAG0AcABhAHQAaQBiAGkAbABpAHQAeQDQAAIaA9ADAS0E0AUGGgfQBwgaAUUHCQjQAAkaBEUKCwQDAAAABQAAAA0AAAAAAAAA0AwLrQIAAADQDQEtDtAPAS0Q0AAJGgRFCgsEAwAAAAUAAAANAAAAKAAAANAMC60BAAAA0A0BLRHQDwEtENAACRoERQoLBAMAAAAFAAAADQAAAAAAAADQDAutAgAAANANAS0S0A8BLRDQAAkaBEUKCwQDAAAABQAAAA0AAAAUAAAA0AwLrQIAAADQDQEtE9APAS0Q0AAJGgRFCgsEAwAAAAUAAAANAAAAAAAAANAMC60CAAAA0A0BLRTQDwEtENAACRoERQoLBAMAAAAFAAAADQAAAAAAAADQDAutAgAAANANAS0V0A8BLRDQAAkaBEUKCwQDAAAABQAAAA0AAAAAAAAA0AwLrQIAAADQDQEtFtAPAS0X0AAJGgRFCgsEAwAAAAUAAAANAAAAKAAAANAMC60EAAAA0A0BLRjQDwEtENAZGq0BRRscAdAAHBoCRR0LBAMAAAAFAAAADQAAAAAAAADQHh8tINAhIhoCRSMkAtAAJRoFRQoLBAMAAAADAAAAAAAAAAoAAADQJgutAAAAANADAS0n0CgBLRHQKQEtENAAJRoFRQoLBAMAAAADAAAAAAAAAAoAAADQJgutAQAAANADAS0n0CgBLRHQKQEtEJoqKwFFAAEC0AABLSzQAAEtF9AAHy0t0C4vGgPQMAutAQAAANAxC60XAAAA0DIarQDQMy8aA9AwC60CAAAA0DELrQMAAADQMhqtANA0Gq0A0DUarQA=</v>
-          </d>
-        </o>
-        <v>{192FAD59-8248-4824-A8DE-9177C94C195A}</v>
-        <o>
-          <v n="Name">"{192FAD59-8248-4824-A8DE-9177C94C195A}"</v>
-          <d n="SubKeys" t="Hashtable" />
-          <d n="Values" t="Hashtable" />
-        </o>
-      </d>
+      <d n="SubKeys" t="Hashtable" />
       <d n="Values" t="Hashtable" />
     </o>
         </Data>

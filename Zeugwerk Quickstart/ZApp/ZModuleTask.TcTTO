@@ -1,16 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <Task Name="ZModuleTask" Id="{2aa678ee-aba5-4b9a-87cf-883a8a77271e}">
+  <Task Name="ZModuleTask" Id="{3516c20b-6741-4fe7-b4a4-90f3cb109aee}">
     <!--CycleTime in micro seconds.-->
     <CycleTime>10000</CycleTime>
     <Priority>20</Priority>
     <PouCall>
       <Name>ZModuleProgram</Name>
     </PouCall>
-    <TaskFBGuid>{a377e5c0-859e-4863-a781-04b8858920f3}</TaskFBGuid>
-    <Fb_init>{d391bf74-b8d6-41ae-bc0b-d7771c9928a6}</Fb_init>
-    <Fb_exit>{334d01cd-a023-4713-82c5-e4a728b888b4}</Fb_exit>
-    <CycleUpdate>{bf59bab4-044d-452d-97e0-f2435b2c3f07}</CycleUpdate>
-    <PostCycleUpdate>{19c45174-6b32-401d-898c-aed8c1b10c19}</PostCycleUpdate>
+    <TaskFBGuid>{e2a1158c-6e81-40c3-bd5c-6c90ed924815}</TaskFBGuid>
+    <Fb_init>{965dd539-29c0-4353-9113-a9790e25ebea}</Fb_init>
+    <Fb_exit>{14bcc2e5-aae7-4d29-8a93-f2c00cc5cdaf}</Fb_exit>
+    <CycleUpdate>{85a57bb9-8319-42d4-81cc-d3de6636fc32}</CycleUpdate>
+    <PostCycleUpdate>{cf12a878-c2ed-44dd-9ec3-93d2b71a5abe}</PostCycleUpdate>
   </Task>
 </TcPlcObject>

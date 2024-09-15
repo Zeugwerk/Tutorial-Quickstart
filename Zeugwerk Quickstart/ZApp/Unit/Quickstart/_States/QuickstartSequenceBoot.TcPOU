@@ -1,13 +1,13 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartSequenceBoot" Id="{4cccf4c1-347a-445a-bae8-4be319083bed}" SpecialFunc="None">
+  <POU Name="QuickstartSequenceBoot" Id="{24d116c3-b1a2-49d2-853e-8c053ae2047c}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartSequenceBoot EXTENDS QuickstartSequence IMPLEMENTS ZCore.ISequence
 VAR
   _step : ZCore.Step(QuickstartStep.BootBegin, QuickstartStep.BootEnd);
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF OnStart(_step) THEN
-  // init custom sequence variables here ...
+  ; // init custom sequence variables here ...
 END_IF
 
 REPEAT
@@ -22,7 +22,9 @@ REPEAT
         // initialize equipment
         _io();
         _actuator();
+        _fieldbus();
         _axis();
+        _unit();
       END_IF
       
       _parent._objectManager.Cyclic();      

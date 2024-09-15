@@ -1,11 +1,12 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartDataRef" Id="{5eb8cc7f-b20c-4384-a71c-0f2f6806aa9a}">
+  <DUT Name="QuickstartDataRef" Id="{3a82fb55-a2e8-4c4d-88aa-a208416041dd}">
     <Declaration><![CDATA[/// container for all data that are used by the unit
 TYPE QuickstartDataRef :
 STRUCT
-  Config : REFERENCE TO QuickstartDataConfig; //< data required for booting the unit (axes configuration, simulation, parameters that have to be written in PREOP, ...)
-  Machine : REFERENCE TO QuickstartDataMachine; //< speeds, positions, ...
+  Config : REFERENCE TO QuickstartDataConfig; // data required for booting the unit (axes configuration, simulation, parameters that have to be written in PREOP, ...)
+  Machine : REFERENCE TO QuickstartDataMachine; // speeds, positions, ...
+  Calibration : REFERENCE TO QuickstartDataCalibration; // offsets, shifts of nominal to actual values
 END_STRUCT
 END_TYPE
 ]]></Declaration>

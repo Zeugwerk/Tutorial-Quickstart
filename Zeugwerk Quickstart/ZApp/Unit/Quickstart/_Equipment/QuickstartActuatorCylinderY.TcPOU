@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartActuatorCylinderY" Id="{02fa5d72-9c81-4824-ba19-5291c312832f}" SpecialFunc="None">
+  <POU Name="QuickstartActuatorCylinderY" Id="{c153a3a6-44f6-4d9e-aedd-1ec33f5424ea}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartActuatorCylinderY EXTENDS ZEquipment.ActuatorDigitalBiLsPlusMinus]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="DownAsync" Id="{c31ab7dc-5c2f-40c5-8913-394da617c353}">
+    <Method Name="DownAsync" Id="{123509bd-6ac3-4ed2-a6d8-0a19cab7ad91}">
       <Declaration><![CDATA[METHOD PUBLIC DownAsync
 VAR_INPUT
   startToken : ZCore.IStartToken;
@@ -15,7 +15,7 @@ END_VAR
         <ST><![CDATA[MoveMinusAsync(startToken:=startToken);]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsDown" Id="{c35402ec-55a0-4878-bbf1-34cca8d7c4be}">
+    <Method Name="IsDown" Id="{ff034370-4296-4f50-a386-0a60449e4134}">
       <Declaration><![CDATA[METHOD PUBLIC IsDown : BOOL
 VAR_INPUT
 END_VAR
@@ -24,7 +24,7 @@ END_VAR
         <ST><![CDATA[IsDown := IsAtMinus();]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsUp" Id="{3eaf5b78-4f91-45be-b6f1-afa330831cb8}">
+    <Method Name="IsUp" Id="{e59140c2-710c-4f78-b60d-7649685db83a}">
       <Declaration><![CDATA[METHOD PUBLIC IsUp : BOOL
 VAR_INPUT
 END_VAR
@@ -33,7 +33,7 @@ END_VAR
         <ST><![CDATA[IsUp := IsAtPlus();]]></ST>
       </Implementation>
     </Method>
-    <Method Name="UpAsync" Id="{1297cc3e-78f0-462b-9af4-239adca9aab8}">
+    <Method Name="UpAsync" Id="{5599be92-816d-4a82-834b-767a1ac40ed4}">
       <Declaration><![CDATA[METHOD PUBLIC UpAsync
 VAR_INPUT
   startToken : ZCore.IStartToken;

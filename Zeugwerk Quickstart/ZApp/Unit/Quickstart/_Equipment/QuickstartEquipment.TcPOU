@@ -1,6 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartEquipment" Id="{1ad214ce-7b90-4965-9df1-67bdfbccfc69}" SpecialFunc="None">
+  <POU Name="QuickstartEquipment" Id="{6b3779a3-3bed-422d-b4c2-55bb407a93de}" SpecialFunc="None">
     <Declaration><![CDATA[/// This function block is a container for equipment that is used by this unit.
 /// Equipment is grouped by its kind (actuator, axes, io, ...).
 /// It extends from [ManagedObjectContainer](xref:ZCore.ManagedObjectContainer) such that the parent
@@ -10,6 +10,8 @@ VAR_INPUT
   Io : QuickstartIo(_parent);
   Actuator : QuickstartActuator(_parent);
   Axis : QuickstartAxis(_parent);
+  Fieldbus : QuickstartFieldbus(_parent);
+  Unit : QuickstartLinkedUnit(_parent);
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

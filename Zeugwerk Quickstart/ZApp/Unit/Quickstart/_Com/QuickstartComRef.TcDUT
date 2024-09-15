@@ -1,10 +1,11 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="QuickstartComRef" Id="{c7657402-de75-4b2c-885d-a14f8ac7a9fc}">
-    <Declaration><![CDATA[TYPE QuickstartComRef :
+  <DUT Name="QuickstartComRef" Id="{715301f8-3d21-470c-9185-54d72a4d19d9}">
+    <Declaration><![CDATA[/// container for all communication data types that are used by the unit
+TYPE QuickstartComRef :
 STRUCT
-  Publish : REFERENCE TO QuickstartComPublish;
-  Subscribe : REFERENCE TO QuickstartComSubscribe;
+  Publish : REFERENCE TO QuickstartComPublish; 
+  Subscribe : REFERENCE TO QuickstartComSubscribe; 
 END_STRUCT
 END_TYPE
 ]]></Declaration>

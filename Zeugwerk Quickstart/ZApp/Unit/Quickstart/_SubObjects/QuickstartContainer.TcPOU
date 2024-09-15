@@ -1,17 +1,21 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="QuickstartContainer" Id="{00d1fe46-b71a-4183-94a4-3e2a2c8b2071}" SpecialFunc="None">
+  <POU Name="QuickstartContainer" Id="{b69e40a3-c30e-492d-a822-5d7397921a7a}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK QuickstartContainer EXTENDS ZCore.ObjectContainer
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
 VAR
-  {attribute 'hide'}  
+  {attribute 'hide'}
   _parent : REFERENCE TO QuickstartUnit;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="FB_init" Id="{e6d2e72c-de8c-48b0-8ff9-2d09f4517604}">
-      <Declaration><![CDATA[{ attribute 'hide' }
+    <Method Name="FB_init" Id="{0fbaf116-735a-4cba-8d5a-baa0d8c35cac}">
+      <Declaration><![CDATA[{attribute 'hide' }
 METHOD FB_init : BOOL
 VAR_INPUT
 	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
