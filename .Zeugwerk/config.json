@@ -10,53 +10,36 @@
           "distributor-name": "Zeugwerk GmbH",
           "name": "Zeugwerk Quickstart",
           "type": "Application",
-          "frameworks": {
-            "zeugwerk": {
-              "version": "1.5.0.1",
-              "references": [
-                "ZApplication",
-                "ZAux",
-                "ZCore",
-                "ZEquipment",
-                "ZPlatform"
-              ],
-              "repositories": [
-                "https://framework.zeugwerk.dev/Distribution"
-              ],
-              "hide": false,
-              "qualified-only": true
-            }
-          },
           "packages": [
             {
-              "version": "1.5.29.6",
+              "version": null,
               "repository": "bot",
               "name": "ZApplication",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": null,
               "repository": "bot",
               "name": "ZEquipment",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": null,
               "repository": "bot",
               "name": "ZAux",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": null,
               "repository": "bot",
               "name": "ZPlatform",
               "branch": "main",
@@ -65,10 +48,10 @@
               "distributor-name": "Zeugwerk GmbH"
             },
             {
-              "version": "1.5.29.6",
+              "version": null,
               "repository": "bot",
               "name": "ZCore",
-              "branch": "feature/axis-listeners",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH"
@@ -79,9 +62,6 @@
               "Tc3_Module=*"
             ]
           },
-          "repositories": [
-            "https://framework.zeugwerk.dev/Distribution"
-          ],
           "bindings": {
             "cs": [
               "QuickstartCom",
@@ -92,16 +72,7 @@
             "platform": {},
             "argument": {},
             "license": {}
-          },
-          "description": "",
-          "icon-file": "",
-          "project-url": "",
-          "display-name": "",
-          "authors": "",
-          "entitlement": "",
-          "license": "",
-          "license-file": "",
-          "license-tmc-file": ""
+          }
         }
       ]
     }
