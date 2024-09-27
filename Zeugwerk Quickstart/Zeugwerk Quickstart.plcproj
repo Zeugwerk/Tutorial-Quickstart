@@ -213,19 +213,7 @@
   </ItemGroup>
   <ItemGroup>
     <PlaceholderResolution Include="ZApplication">
-      <Resolution>ZApplication, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
-    </PlaceholderResolution>
-    <PlaceholderResolution Include="ZAux">
-      <Resolution>ZAux, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
-    </PlaceholderResolution>
-    <PlaceholderResolution Include="ZCore">
-      <Resolution>ZCore, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
-    </PlaceholderResolution>
-    <PlaceholderResolution Include="ZEquipment">
-      <Resolution>ZEquipment, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
-    </PlaceholderResolution>
-    <PlaceholderResolution Include="ZPlatform">
-      <Resolution>ZPlatform, 1.5.37.1 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZApplication, 1.5.0.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
   <ProjectExtensions>
