@@ -6,14 +6,22 @@
       "name": "Zeugwerk Quickstart",
       "plcs": [
         {
-          "version": "1.5.33.0",
+          "version": "1.6.0.1",
           "distributor-name": "Zeugwerk GmbH",
           "name": "Zeugwerk Quickstart",
           "type": "Application",
+          "frameworks": {
+            "zeugwerk": {
+              "version": "",
+              "references": [],
+              "repositories": [],
+              "hide": false,
+              "qualified-only": true
+            }
+          },
           "packages": [
             {
               "version": "1.5.33.0",
-              "repository": "bot",
               "name": "ZApplication",
               "branch": "main",
               "target": "TC3.1",
@@ -22,7 +30,6 @@
             },
             {
               "version": "1.5.33.0",
-              "repository": "bot",
               "name": "ZEquipment",
               "branch": "main",
               "target": "TC3.1",
@@ -31,7 +38,6 @@
             },
             {
               "version": "1.5.33.0",
-              "repository": "bot",
               "name": "ZAux",
               "branch": "main",
               "target": "TC3.1",
@@ -40,7 +46,6 @@
             },
             {
               "version": "1.5.33.0",
-              "repository": "bot",
               "name": "ZPlatform",
               "branch": "main",
               "target": "TC3.1",
@@ -49,7 +54,6 @@
             },
             {
               "version": "1.5.33.0",
-              "repository": "bot",
               "name": "ZCore",
               "branch": "main",
               "target": "TC3.1",
@@ -62,6 +66,7 @@
               "Tc3_Module=*"
             ]
           },
+          "repositories": [],
           "bindings": {
             "cs": [
               "QuickstartCom",
@@ -72,9 +77,19 @@
             "platform": {},
             "argument": {},
             "license": {}
-          }
+          },
+          "description": "",
+          "icon-file": "",
+          "project-url": "",
+          "display-name": "",
+          "authors": "",
+          "entitlement": "",
+          "license": "",
+          "license-file": "",
+          "license-tmc-file": ""
         }
       ]
     }
-  ]
+  ],
+  "directories": null
 }
