@@ -22,7 +22,7 @@ REPEAT
       THEN
         _io.ConveyorOn.Enable(FALSE);
         _axis.TransportX.StopAsync(THIS^);
-        _actuator.CylinderY.StopAsync();	
+        _actuator.CylinderY.StopAsync(THIS^);	
       END_IF
       
       Await2(_actuator.CylinderY, _axis.TransportX, nextStep:=QuickstartStep.StopEnd);
