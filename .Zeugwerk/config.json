@@ -79,6 +79,12 @@
             "*": [
               "Tc3_Module=*"
             ]
+          },
+          "bindings": {
+            "cs": [
+              "QuickstartCom",
+              "ZApplication.AlarmingCom"
+            ]
           }
         }
       ]
