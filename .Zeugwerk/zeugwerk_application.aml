@@ -1,7 +1,7 @@
 ﻿<CAEXFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.dke.de/CAEX" SchemaVersion="3.0" FileName="zeugwerk_application.aml" xsi:schemaLocation="http://www.dke.de/CAEX CAEX_ClassModel_V.3.0.xsd">
   <AdditionalInformation AutomationMLVersion="2.0" />
   <AdditionalInformation DocumentVersions="Recommendations">
-    <Document DocumentIdentifier="Z.AmlLibs" Version="1.7.0" />
+    <Document DocumentIdentifier="Z.AmlLibs" Version="1.8.0" />
   </AdditionalInformation>
   <SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
   <SourceDocumentInformation OriginName="AutomationML Editor" OriginID="916578CA-FE0D-474E-A4FC-9E1719892369" OriginVersion="5.6.2.0" LastWritingDateTime="2024-05-25T18:28:12.4968914+02:00" OriginVendor="Zeugwerk" OriginVendorURL="https://zeugwerk.at/" OriginRelease="5.6.2.0" OriginProjectTitle="Zeugwerk Framework Aml-Template" OriginProjectID="Z.AmlLibs" />
@@ -31,11 +31,14 @@
               <Attribute Name="Simulated" AttributeDataType="xs:string">
                 <Value>true</Value>
               </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
+              </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
             </InternalElement>
           </InternalElement>
           <InternalElement Name="Equipment" ID="1780512e-23cf-423a-982d-4e0d87d795ae">
-            <InternalElement Name="ConveyorOn" ID="9dbfb9d3-4e4e-4cfc-8829-8aed91b09f0b" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+            <InternalElement Name="ConveyorOn" ID="9dbfb9d3-4e4e-4cfc-8829-8aed91b09f0b" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/DigitalOutput">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
                 <Value>Conveyor On</Value>
               </Attribute>
@@ -59,112 +62,23 @@
                 <DefaultValue>false</DefaultValue>
                 <Value>True</Value>
               </Attribute>
-              <Attribute Name="DigitalIo" AttributeDataType="xs:string">
-                <Attribute Name="Logic" AttributeDataType="xs:string">
-                  <DefaultValue>Normal</DefaultValue>
-                  <Value>Normal</Value>
-                  <Constraint Name="AllowedValues">
-                    <NominalScaledType>
-                      <RequiredValue>Normal</RequiredValue>
-                      <RequiredValue>Inverted</RequiredValue>
-                    </NominalScaledType>
-                  </Constraint>
-                </Attribute>
+              <Attribute Name="Logic" AttributeDataType="xs:string">
+                <DefaultValue>Normal</DefaultValue>
+                <Value>Normal</Value>
+                <Constraint Name="AllowedValues">
+                  <NominalScaledType>
+                    <RequiredValue>Normal</RequiredValue>
+                    <RequiredValue>Inverted</RequiredValue>
+                  </NominalScaledType>
+                </Constraint>
               </Attribute>
-              <Attribute Name="DebouncedInput" AttributeDataType="xs:string">
-                <Attribute Name="EnabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-                <Attribute Name="DisabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="AnalogIo" AttributeDataType="xs:string">
-                <Attribute Name="DataType" AttributeDataType="xs:string">
-                  <Value>Int</Value>
-                </Attribute>
-                <Attribute Name="Slope" AttributeDataType="xs:double">
-                  <Description>Slope for conversion from physical to electrical</Description>
-                  <Value>6.4</Value>
-                </Attribute>
-                <Attribute Name="Intercept" AttributeDataType="xs:double">
-                  <Description>Offset for conversion from physical to electrical</Description>
-                  <Value>-0.4</Value>
-                </Attribute>
-                <Attribute Name="Resolution" AttributeDataType="xs:string" Unit="Bit">
-                  <Value>16</Value>
-                </Attribute>
-                <Attribute Name="TerminalMin" AttributeDataType="xs:double">
-                  <Value>4</Value>
-                </Attribute>
-                <Attribute Name="TerminalMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="TerminalUnit" AttributeDataType="xs:string">
-                  <Value>mA</Value>
-                </Attribute>
-                <Attribute Name="ElecMin" AttributeDataType="xs:double">
-                  <Value>10</Value>
-                </Attribute>
-                <Attribute Name="ElecMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="PhysMin" AttributeDataType="xs:double">
-                  <Value>2</Value>
-                </Attribute>
-                <Attribute Name="PhysMax" AttributeDataType="xs:double">
-                  <Value>6</Value>
-                </Attribute>
-                <Attribute Name="PhysUnit" AttributeDataType="xs:string">
-                  <Value>bar</Value>
-                </Attribute>
-                <Attribute Name="DecimalPlaces" AttributeDataType="xs:int">
-                  <Value>1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="OnOffController" AttributeDataType="xs:double">
-                <Attribute Name="Output" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Output'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>DigitalOutput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="Feedback" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Feedback'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>AnalogInput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="SwitchOffAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SwitchOnAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>30</Value>
-                </Attribute>
-                <Attribute Name="MaxSettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>120</Value>
-                </Attribute>
-                <Attribute Name="FeedbackTolerance" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
               </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="LimitSwitchRight" ID="30d84350-b714-4edf-967b-34b14a2a85f5" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+            <InternalElement Name="LimitSwitchRight" ID="30d84350-b714-4edf-967b-34b14a2a85f5" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/DigitalInput">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
                 <Value>Limit Switch Right</Value>
               </Attribute>
@@ -188,112 +102,23 @@
                 <DefaultValue>false</DefaultValue>
                 <Value>True</Value>
               </Attribute>
-              <Attribute Name="DigitalIo" AttributeDataType="xs:string">
-                <Attribute Name="Logic" AttributeDataType="xs:string">
-                  <DefaultValue>Normal</DefaultValue>
-                  <Value>Normal</Value>
-                  <Constraint Name="AllowedValues">
-                    <NominalScaledType>
-                      <RequiredValue>Normal</RequiredValue>
-                      <RequiredValue>Inverted</RequiredValue>
-                    </NominalScaledType>
-                  </Constraint>
-                </Attribute>
+              <Attribute Name="Logic" AttributeDataType="xs:string">
+                <DefaultValue>Normal</DefaultValue>
+                <Value>Normal</Value>
+                <Constraint Name="AllowedValues">
+                  <NominalScaledType>
+                    <RequiredValue>Normal</RequiredValue>
+                    <RequiredValue>Inverted</RequiredValue>
+                  </NominalScaledType>
+                </Constraint>
               </Attribute>
-              <Attribute Name="DebouncedInput" AttributeDataType="xs:string">
-                <Attribute Name="EnabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-                <Attribute Name="DisabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="AnalogIo" AttributeDataType="xs:string">
-                <Attribute Name="DataType" AttributeDataType="xs:string">
-                  <Value>Int</Value>
-                </Attribute>
-                <Attribute Name="Slope" AttributeDataType="xs:double">
-                  <Description>Slope for conversion from physical to electrical</Description>
-                  <Value>6.4</Value>
-                </Attribute>
-                <Attribute Name="Intercept" AttributeDataType="xs:double">
-                  <Description>Offset for conversion from physical to electrical</Description>
-                  <Value>-0.4</Value>
-                </Attribute>
-                <Attribute Name="Resolution" AttributeDataType="xs:string" Unit="Bit">
-                  <Value>16</Value>
-                </Attribute>
-                <Attribute Name="TerminalMin" AttributeDataType="xs:double">
-                  <Value>4</Value>
-                </Attribute>
-                <Attribute Name="TerminalMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="TerminalUnit" AttributeDataType="xs:string">
-                  <Value>mA</Value>
-                </Attribute>
-                <Attribute Name="ElecMin" AttributeDataType="xs:double">
-                  <Value>10</Value>
-                </Attribute>
-                <Attribute Name="ElecMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="PhysMin" AttributeDataType="xs:double">
-                  <Value>2</Value>
-                </Attribute>
-                <Attribute Name="PhysMax" AttributeDataType="xs:double">
-                  <Value>6</Value>
-                </Attribute>
-                <Attribute Name="PhysUnit" AttributeDataType="xs:string">
-                  <Value>bar</Value>
-                </Attribute>
-                <Attribute Name="DecimalPlaces" AttributeDataType="xs:int">
-                  <Value>1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="OnOffController" AttributeDataType="xs:double">
-                <Attribute Name="Output" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Output'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>DigitalOutput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="Feedback" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Feedback'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>AnalogInput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="SwitchOffAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SwitchOnAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>30</Value>
-                </Attribute>
-                <Attribute Name="MaxSettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>120</Value>
-                </Attribute>
-                <Attribute Name="FeedbackTolerance" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
               </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="LimitSwitchLeft" ID="b7f806c5-2270-4d0a-91f9-64ebeb86b3c1" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+            <InternalElement Name="LimitSwitchLeft" ID="b7f806c5-2270-4d0a-91f9-64ebeb86b3c1" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/DigitalInput">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
                 <Value>Limit Switch Left</Value>
               </Attribute>
@@ -317,112 +142,23 @@
                 <DefaultValue>false</DefaultValue>
                 <Value>True</Value>
               </Attribute>
-              <Attribute Name="DigitalIo" AttributeDataType="xs:string">
-                <Attribute Name="Logic" AttributeDataType="xs:string">
-                  <DefaultValue>Normal</DefaultValue>
-                  <Value>Normal</Value>
-                  <Constraint Name="AllowedValues">
-                    <NominalScaledType>
-                      <RequiredValue>Normal</RequiredValue>
-                      <RequiredValue>Inverted</RequiredValue>
-                    </NominalScaledType>
-                  </Constraint>
-                </Attribute>
+              <Attribute Name="Logic" AttributeDataType="xs:string">
+                <DefaultValue>Normal</DefaultValue>
+                <Value>Normal</Value>
+                <Constraint Name="AllowedValues">
+                  <NominalScaledType>
+                    <RequiredValue>Normal</RequiredValue>
+                    <RequiredValue>Inverted</RequiredValue>
+                  </NominalScaledType>
+                </Constraint>
               </Attribute>
-              <Attribute Name="DebouncedInput" AttributeDataType="xs:string">
-                <Attribute Name="EnabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-                <Attribute Name="DisabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="AnalogIo" AttributeDataType="xs:string">
-                <Attribute Name="DataType" AttributeDataType="xs:string">
-                  <Value>Int</Value>
-                </Attribute>
-                <Attribute Name="Slope" AttributeDataType="xs:double">
-                  <Description>Slope for conversion from physical to electrical</Description>
-                  <Value>6.4</Value>
-                </Attribute>
-                <Attribute Name="Intercept" AttributeDataType="xs:double">
-                  <Description>Offset for conversion from physical to electrical</Description>
-                  <Value>-0.4</Value>
-                </Attribute>
-                <Attribute Name="Resolution" AttributeDataType="xs:string" Unit="Bit">
-                  <Value>16</Value>
-                </Attribute>
-                <Attribute Name="TerminalMin" AttributeDataType="xs:double">
-                  <Value>4</Value>
-                </Attribute>
-                <Attribute Name="TerminalMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="TerminalUnit" AttributeDataType="xs:string">
-                  <Value>mA</Value>
-                </Attribute>
-                <Attribute Name="ElecMin" AttributeDataType="xs:double">
-                  <Value>10</Value>
-                </Attribute>
-                <Attribute Name="ElecMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="PhysMin" AttributeDataType="xs:double">
-                  <Value>2</Value>
-                </Attribute>
-                <Attribute Name="PhysMax" AttributeDataType="xs:double">
-                  <Value>6</Value>
-                </Attribute>
-                <Attribute Name="PhysUnit" AttributeDataType="xs:string">
-                  <Value>bar</Value>
-                </Attribute>
-                <Attribute Name="DecimalPlaces" AttributeDataType="xs:int">
-                  <Value>1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="OnOffController" AttributeDataType="xs:double">
-                <Attribute Name="Output" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Output'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>DigitalOutput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="Feedback" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Feedback'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>AnalogInput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="SwitchOffAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SwitchOnAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>30</Value>
-                </Attribute>
-                <Attribute Name="MaxSettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>120</Value>
-                </Attribute>
-                <Attribute Name="FeedbackTolerance" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
               </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="MagnetOn" ID="cb277633-cbd4-4d99-b96e-afc87e0d30bd" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentIo">
+            <InternalElement Name="MagnetOn" ID="cb277633-cbd4-4d99-b96e-afc87e0d30bd" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/DigitalOutput">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
                 <Value>Magnet On</Value>
               </Attribute>
@@ -446,107 +182,18 @@
                 <DefaultValue>false</DefaultValue>
                 <Value>True</Value>
               </Attribute>
-              <Attribute Name="DigitalIo" AttributeDataType="xs:string">
-                <Attribute Name="Logic" AttributeDataType="xs:string">
-                  <DefaultValue>Normal</DefaultValue>
-                  <Value>Normal</Value>
-                  <Constraint Name="AllowedValues">
-                    <NominalScaledType>
-                      <RequiredValue>Normal</RequiredValue>
-                      <RequiredValue>Inverted</RequiredValue>
-                    </NominalScaledType>
-                  </Constraint>
-                </Attribute>
+              <Attribute Name="Logic" AttributeDataType="xs:string">
+                <DefaultValue>Normal</DefaultValue>
+                <Value>Normal</Value>
+                <Constraint Name="AllowedValues">
+                  <NominalScaledType>
+                    <RequiredValue>Normal</RequiredValue>
+                    <RequiredValue>Inverted</RequiredValue>
+                  </NominalScaledType>
+                </Constraint>
               </Attribute>
-              <Attribute Name="DebouncedInput" AttributeDataType="xs:string">
-                <Attribute Name="EnabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-                <Attribute Name="DisabledDebouncingTime" AttributeDataType="xs:double" Unit="s">
-                  <Value>0.1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="AnalogIo" AttributeDataType="xs:string">
-                <Attribute Name="DataType" AttributeDataType="xs:string">
-                  <Value>Int</Value>
-                </Attribute>
-                <Attribute Name="Slope" AttributeDataType="xs:double">
-                  <Description>Slope for conversion from physical to electrical</Description>
-                  <Value>6.4</Value>
-                </Attribute>
-                <Attribute Name="Intercept" AttributeDataType="xs:double">
-                  <Description>Offset for conversion from physical to electrical</Description>
-                  <Value>-0.4</Value>
-                </Attribute>
-                <Attribute Name="Resolution" AttributeDataType="xs:string" Unit="Bit">
-                  <Value>16</Value>
-                </Attribute>
-                <Attribute Name="TerminalMin" AttributeDataType="xs:double">
-                  <Value>4</Value>
-                </Attribute>
-                <Attribute Name="TerminalMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="TerminalUnit" AttributeDataType="xs:string">
-                  <Value>mA</Value>
-                </Attribute>
-                <Attribute Name="ElecMin" AttributeDataType="xs:double">
-                  <Value>10</Value>
-                </Attribute>
-                <Attribute Name="ElecMax" AttributeDataType="xs:double">
-                  <Value>20</Value>
-                </Attribute>
-                <Attribute Name="PhysMin" AttributeDataType="xs:double">
-                  <Value>2</Value>
-                </Attribute>
-                <Attribute Name="PhysMax" AttributeDataType="xs:double">
-                  <Value>6</Value>
-                </Attribute>
-                <Attribute Name="PhysUnit" AttributeDataType="xs:string">
-                  <Value>bar</Value>
-                </Attribute>
-                <Attribute Name="DecimalPlaces" AttributeDataType="xs:int">
-                  <Value>1</Value>
-                </Attribute>
-              </Attribute>
-              <Attribute Name="OnOffController" AttributeDataType="xs:double">
-                <Attribute Name="Output" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Output'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>DigitalOutput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="Feedback" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'OnOffController.Feedback'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentIo</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>AnalogInput</Value>
-                  </Attribute>
-                </Attribute>
-                <Attribute Name="SwitchOffAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SwitchOnAt" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
-                <Attribute Name="SettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>30</Value>
-                </Attribute>
-                <Attribute Name="MaxSettlingDuration" AttributeDataType="xs:double" Unit="s">
-                  <Value>120</Value>
-                </Attribute>
-                <Attribute Name="FeedbackTolerance" AttributeDataType="xs:double" Unit="Physical Value of Feedback Input">
-                  <Value>0</Value>
-                </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
               </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
@@ -655,10 +302,13 @@
                   </Attribute>
                 </Attribute>
               </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
+              </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
-            <InternalElement Name="TransportX" ID="60ec05e2-1bcf-470f-8c8a-392f7a157d11" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/ZEquipmentAxis">
+            <InternalElement Name="TransportX" ID="60ec05e2-1bcf-470f-8c8a-392f7a157d11" RefBaseSystemUnitPath="ZObjectLib/Unit/Equipment/AxisPlcOpenMc">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
                 <Value>Transport X</Value>
               </Attribute>
@@ -672,58 +322,49 @@
                 <Description>Shall the Unit Logger be added to the I/O.</Description>
                 <DefaultValue>true</DefaultValue>
               </Attribute>
-              <Attribute Name="Type" AttributeDataType="xs:string">
-                <Description>PLC Type of the Axis</Description>
-                <Value>AxisPlcOpenMc</Value>
-              </Attribute>
               <Attribute Name="AxisTest" AttributeDataType="xs:boolean">
                 <Description>Should the Axis be added to the axisbridge for Axis Test purposes on an HMI</Description>
                 <DefaultValue>false</DefaultValue>
                 <Value>True</Value>
               </Attribute>
-              <Attribute Name="AxisPlcOpenMc" AttributeDataType="xs:string" />
-              <Attribute Name="AxisStepperEL7031" AttributeDataType="xs:string">
-                <Attribute Name="EthercatSlave" AttributeDataType="" RefAttributeType="">
-                  <Description>Type description of the coresponding mirror object 'AxisStepperEL7031.EthercatSlave'</Description>
-                  <Value></Value>
-                  <Attribute Name="RefBaseClass" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
-                    <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-                    <Value>ZObjectLib/Unit/Equipment/ZEquipmentFieldbusDevice</Value>
-                  </Attribute>
-                  <Attribute Name="Type" AttributeDataType="xs:string">
-                    <Value>EthercatSlave</Value>
-                  </Attribute>
-                </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
               </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZEquipment" />
             </InternalElement>
           </InternalElement>
           <InternalElement Name="Logic" ID="ca19ea24-87c5-46fd-ad1d-53fef963a069">
-            <InternalElement Name="MoveBrieflyUpAction" ID="2fa74e91-26f1-4efe-ad6d-ef8080497081" RefBaseSystemUnitPath="ZObjectLib/Unit/Logic/State">
+            <InternalElement Name="MoveBrieflyUpAction" ID="2fa74e91-26f1-4efe-ad6d-ef8080497081" RefBaseSystemUnitPath="ZObjectLib/Unit/Logic/UserdefinedAction">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
                 <Value>Move Briefly Up Action</Value>
               </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
-                <Value>Userdefined Action</Value>
+                <Value>UserdefinedAction</Value>
               </Attribute>
               <Attribute Name="Requestable" AttributeDataType="xs:boolean">
                 <DefaultValue>true</DefaultValue>
                 <Value>True</Value>
+              </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
               </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZLogic" />
             </InternalElement>
-            <InternalElement Name="MoveTransportXThrice" ID="31a24173-f7cf-4395-90ed-858a01bad4dc" RefBaseSystemUnitPath="ZObjectLib/Unit/Logic/State">
+            <InternalElement Name="MoveTransportXThrice" ID="31a24173-f7cf-4395-90ed-858a01bad4dc" RefBaseSystemUnitPath="ZObjectLib/Unit/Logic/UserdefinedState">
               <Attribute Name="DisplayName" AttributeDataType="xs:string">
                 <Value>Move Transport X Thrice</Value>
               </Attribute>
               <Attribute Name="Type" AttributeDataType="xs:string">
-                <Value>Userdefined State</Value>
+                <Value>UserdefinedState</Value>
               </Attribute>
               <Attribute Name="Requestable" AttributeDataType="xs:boolean">
                 <DefaultValue>true</DefaultValue>
                 <Value>True</Value>
+              </Attribute>
+              <Attribute Name="Unit" AttributeDataType="xs:string" RefAttributeType="ZAttributeTypeLib/ZObjectRelation">
+                <Value>8f8b9683-0997-429a-bde6-79aaa87e66fe</Value>
               </Attribute>
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZObject" />
               <RoleRequirements RefBaseRoleClassPath="ZRoleClassLib/ZLogic" />
@@ -811,60 +452,11 @@
     <Version>1.0.0</Version>
     <InterfaceClass Name="VariableInterface" RefBaseClassPath="AutomationMLInterfaceClassLib/AutomationMLBaseInterface/ExternalDataConnector/PLCopenXMLInterface" />
   </InterfaceClassLib>
-  <RoleClassLib Name="AutomationMLBaseRoleClassLib">
-    <Description>Automation Markup Language base role class library</Description>
-    <Version>2.2.5</Version>
-    <RoleClass Name="AutomationMLBaseRole">
-      <RoleClass Name="Group" RefBaseClassPath="AutomationMLBaseRole">
-        <Attribute Name="AssociatedFacet" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/AssociatedFacet" />
-      </RoleClass>
-      <RoleClass Name="Facet" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Resource" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Product" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Process" RefBaseClassPath="AutomationMLBaseRole" />
-      <RoleClass Name="Structure" RefBaseClassPath="AutomationMLBaseRole">
-        <RoleClass Name="ProductStructure" RefBaseClassPath="Structure" />
-        <RoleClass Name="ProcessStructure" RefBaseClassPath="Structure" />
-        <RoleClass Name="ResourceStructure" RefBaseClassPath="Structure" />
-      </RoleClass>
-      <RoleClass Name="ExternalData" RefBaseClassPath="AutomationMLBaseRole" />
-    </RoleClass>
-  </RoleClassLib>
-  <RoleClassLib Name="AutomationMLCSRoleClassLib">
-    <Description>Automation Markup Language Control Industry Role Class Library</Description>
-    <Version>2.3.0</Version>
-    <RoleClass Name="ControlEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
-      <RoleClass Name="Communication" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="ControlHardware" RefBaseClassPath="ControlEquipment">
-        <RoleClass Name="PC" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="IPC" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="EmbeddedDevice" RefBaseClassPath="ControlHardware" />
-        <RoleClass Name="Handheld" RefBaseClassPath="ControlHardware" />
-      </RoleClass>
-      <RoleClass Name="Sensor" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="Actuator" RefBaseClassPath="ControlEquipment" />
-      <RoleClass Name="Controller" RefBaseClassPath="ControlEquipment">
-        <RoleClass Name="PLC" RefBaseClassPath="Controller" />
-        <RoleClass Name="NC" RefBaseClassPath="Controller" />
-        <RoleClass Name="RC" RefBaseClassPath="Controller" />
-        <RoleClass Name="PAC" RefBaseClassPath="Controller" />
-      </RoleClass>
-    </RoleClass>
-  </RoleClassLib>
-  <RoleClassLib Name="AutomationMLDMIRoleClassLib">
-    <Description>Automation Markup Language  Discrete Manufacturing Industry Role Class Library</Description>
-    <Version>2.4.0</Version>
-    <RoleClass Name="DiscManufacturingEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
-      <RoleClass Name="Transport" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Storage" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Fixture" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Gate" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Robot" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Tool" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Carrier" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="Machine" RefBaseClassPath="DiscManufacturingEquipment" />
-      <RoleClass Name="StaticObject" RefBaseClassPath="DiscManufacturingEquipment" />
-    </RoleClass>
+  <RoleClassLib Name="ZRoleClassLib">
+    <Version>1.0.0</Version>
+    <RoleClass Name="ZObject" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
+    <RoleClass Name="ZEquipment" RefBaseClassPath="AutomationMLCSRoleClassLib/ControlEquipment" />
+    <RoleClass Name="ZLogic" RefBaseClassPath="AutomationMLLogicRoleClassLib/LogicModelObject" />
   </RoleClassLib>
   <RoleClassLib Name="AutomationMLExtendedRoleClassLib">
     <Version>2.7.0</Version>
@@ -911,11 +503,60 @@
     <RoleClass Name="Loader" RefBaseClassPath="AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Storage" />
     <RoleClass Name="Unloader" RefBaseClassPath="AutomationMLDMIRoleClassLib/DiscManufacturingEquipment/Storage" />
   </RoleClassLib>
-  <RoleClassLib Name="ZRoleClassLib">
-    <Version>1.0.0</Version>
-    <RoleClass Name="ZObject" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole" />
-    <RoleClass Name="ZEquipment" RefBaseClassPath="AutomationMLCSRoleClassLib/ControlEquipment" />
-    <RoleClass Name="ZLogic" RefBaseClassPath="AutomationMLLogicRoleClassLib/LogicModelObject" />
+  <RoleClassLib Name="AutomationMLDMIRoleClassLib">
+    <Description>Automation Markup Language  Discrete Manufacturing Industry Role Class Library</Description>
+    <Version>2.4.0</Version>
+    <RoleClass Name="DiscManufacturingEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
+      <RoleClass Name="Transport" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Storage" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Fixture" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Gate" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Robot" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Tool" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Carrier" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="Machine" RefBaseClassPath="DiscManufacturingEquipment" />
+      <RoleClass Name="StaticObject" RefBaseClassPath="DiscManufacturingEquipment" />
+    </RoleClass>
+  </RoleClassLib>
+  <RoleClassLib Name="AutomationMLCSRoleClassLib">
+    <Description>Automation Markup Language Control Industry Role Class Library</Description>
+    <Version>2.3.0</Version>
+    <RoleClass Name="ControlEquipment" RefBaseClassPath="AutomationMLBaseRoleClassLib/AutomationMLBaseRole/Resource">
+      <RoleClass Name="Communication" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="ControlHardware" RefBaseClassPath="ControlEquipment">
+        <RoleClass Name="PC" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="IPC" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="EmbeddedDevice" RefBaseClassPath="ControlHardware" />
+        <RoleClass Name="Handheld" RefBaseClassPath="ControlHardware" />
+      </RoleClass>
+      <RoleClass Name="Sensor" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="Actuator" RefBaseClassPath="ControlEquipment" />
+      <RoleClass Name="Controller" RefBaseClassPath="ControlEquipment">
+        <RoleClass Name="PLC" RefBaseClassPath="Controller" />
+        <RoleClass Name="NC" RefBaseClassPath="Controller" />
+        <RoleClass Name="RC" RefBaseClassPath="Controller" />
+        <RoleClass Name="PAC" RefBaseClassPath="Controller" />
+      </RoleClass>
+    </RoleClass>
+  </RoleClassLib>
+  <RoleClassLib Name="AutomationMLBaseRoleClassLib">
+    <Description>Automation Markup Language base role class library</Description>
+    <Version>2.2.5</Version>
+    <RoleClass Name="AutomationMLBaseRole">
+      <RoleClass Name="Group" RefBaseClassPath="AutomationMLBaseRole">
+        <Attribute Name="AssociatedFacet" AttributeDataType="xs:string" RefAttributeType="AutomationMLBaseAttributeTypeLib/AssociatedFacet" />
+      </RoleClass>
+      <RoleClass Name="Facet" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Resource" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Product" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Process" RefBaseClassPath="AutomationMLBaseRole" />
+      <RoleClass Name="Structure" RefBaseClassPath="AutomationMLBaseRole">
+        <RoleClass Name="ProductStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ProcessStructure" RefBaseClassPath="Structure" />
+        <RoleClass Name="ResourceStructure" RefBaseClassPath="Structure" />
+      </RoleClass>
+      <RoleClass Name="ExternalData" RefBaseClassPath="AutomationMLBaseRole" />
+    </RoleClass>
   </RoleClassLib>
   <RoleClassLib Name="CommunicationRoleClassLib">
     <Description>AutomationML Communication Role Class Library</Description>
@@ -1104,6 +745,12 @@
       </ExternalInterface>
     </RoleClass>
   </RoleClassLib>
+  <AttributeTypeLib Name="ZAttributeTypeLib">
+    <Version>1.0.0</Version>
+    <AttributeType Name="ZObjectRelation" AttributeDataType="xs:string">
+      <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
+    </AttributeType>
+  </AttributeTypeLib>
   <AttributeTypeLib Name="AutomationMLBaseAttributeTypeLib">
     <Description>Standard Automation Markup Language Attribute Type Library</Description>
     <Version>1.0</Version>
@@ -1129,11 +776,5 @@
     <AttributeType Name="AssociatedValue" />
     <AttributeType Name="MIMEType" AttributeDataType="xs:string" />
     <AttributeType Name="DocLang" AttributeDataType="xs:string" />
-  </AttributeTypeLib>
-  <AttributeTypeLib Name="ZAttributeTypeLib">
-    <Version>1.0.0</Version>
-    <AttributeType Name="ZObjectRelation" AttributeDataType="xs:string">
-      <Description>Objekttype als CAEX Pfad, welcher als Interface auf ein anderes Objekt in Form eines Mirrorobjektes für die Verwendung initialisiert werden kann.</Description>
-    </AttributeType>
   </AttributeTypeLib>
 </CAEXFile>

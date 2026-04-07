@@ -30,49 +30,64 @@
           },
           "packages": [
             {
-              "version": "1.6.0.19",
+              "version": "1.7.29.1",
               "name": "ZApplication",
-              "branch": "release/1.6",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
-              "namespace": "ZApplication"
+              "namespace": "ZApplication",
+              "options": {
+                "qualified-only": true
+              }
             },
             {
-              "version": "1.6.0.19",
+              "version": "1.7.29.1",
               "name": "ZAux",
-              "branch": "release/1.6",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
-              "namespace": "ZAux"
+              "namespace": "ZAux",
+              "options": {
+                "qualified-only": true
+              }
             },
             {
-              "version": "1.6.0.19",
+              "version": "1.7.29.1",
               "name": "ZCore",
-              "branch": "release/1.6",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
-              "namespace": "ZCore"
+              "namespace": "ZCore",
+              "options": {
+                "qualified-only": true
+              }
             },
             {
-              "version": "1.6.0.19",
+              "version": "1.7.29.1",
               "name": "ZEquipment",
-              "branch": "release/1.6",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
-              "namespace": "ZEquipment"
+              "namespace": "ZEquipment",
+              "options": {
+                "qualified-only": true
+              }
             },
             {
-              "version": "1.6.0.19",
+              "version": "1.7.29.1",
               "name": "ZPlatform",
-              "branch": "release/1.6",
+              "branch": "main",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
-              "namespace": "ZPlatform"
+              "namespace": "ZPlatform",
+              "options": {
+                "qualified-only": true
+              }
             }
           ],
           "references": {
@@ -80,12 +95,27 @@
               "Tc3_Module=*"
             ]
           },
+          "repositories": [],
           "bindings": {
             "cs": [
               "QuickstartCom",
               "ZApplication.AlarmingCom"
             ]
-          }
+          },
+          "patches": {
+            "platform": {},
+            "argument": {},
+            "license": {}
+          },
+          "description": "",
+          "icon-file": "",
+          "project-url": "",
+          "display-name": "",
+          "authors": "",
+          "entitlement": "",
+          "license": "",
+          "license-file": "",
+          "license-tmc-file": ""
         }
       ]
     }

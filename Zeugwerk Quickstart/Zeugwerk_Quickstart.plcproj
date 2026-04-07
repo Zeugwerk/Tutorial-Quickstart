@@ -9,7 +9,7 @@
     <WriteProductVersion>false</WriteProductVersion>
     <GenerateTpy>false</GenerateTpy>
     <Name>Zeugwerk_Quickstart</Name>
-    <ProgramVersion>3.1.4026.20</ProgramVersion>
+    <ProgramVersion>3.1.4026.21</ProgramVersion>
     <Application>{95aef6bc-1d8c-4810-a9ba-9edc8fd718e2}</Application>
     <TypeSystem>{48c3f8dc-d69c-4c9f-b7db-4d8f6ad9924d}</TypeSystem>
     <Implicit_Task_Info>{e9fe9a20-a61a-4b26-bd4f-40dc3ff97e27}</Implicit_Task_Info>
@@ -191,24 +191,29 @@
       <Namespace>Tc3_Module</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="ZApplication">
-      <DefaultResolution>ZApplication, 1.6.0.19 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZApplication, 1.7.29.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZApplication</Namespace>
+      <QualifiedOnly>true</QualifiedOnly>
     </PlaceholderReference>
     <PlaceholderReference Include="ZAux">
-      <DefaultResolution>ZAux, 1.6.0.19 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZAux, 1.7.29.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZAux</Namespace>
+      <QualifiedOnly>true</QualifiedOnly>
     </PlaceholderReference>
     <PlaceholderReference Include="ZCore">
-      <DefaultResolution>ZCore, 1.6.0.19 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZCore, 1.7.29.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZCore</Namespace>
+      <QualifiedOnly>true</QualifiedOnly>
     </PlaceholderReference>
     <PlaceholderReference Include="ZEquipment">
-      <DefaultResolution>ZEquipment, 1.6.0.19 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZEquipment, 1.7.29.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZEquipment</Namespace>
+      <QualifiedOnly>true</QualifiedOnly>
     </PlaceholderReference>
     <PlaceholderReference Include="ZPlatform">
-      <DefaultResolution>ZPlatform, 1.6.0.19 (Zeugwerk GmbH)</DefaultResolution>
+      <DefaultResolution>ZPlatform, 1.7.29.1 (Zeugwerk GmbH)</DefaultResolution>
       <Namespace>ZPlatform</Namespace>
+      <QualifiedOnly>true</QualifiedOnly>
     </PlaceholderReference>
   </ItemGroup>
   <ItemGroup />
@@ -233,19 +238,19 @@
   </ProjectExtensions>
   <ItemGroup>
     <PlaceholderResolution Include="ZApplication">
-      <Resolution>ZApplication, 1.6.0.19 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZApplication, 1.7.29.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZAux">
-      <Resolution>ZAux, 1.6.0.19 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZAux, 1.7.29.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZCore">
-      <Resolution>ZCore, 1.6.0.19 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZCore, 1.7.29.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZEquipment">
-      <Resolution>ZEquipment, 1.6.0.19 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZEquipment, 1.7.29.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="ZPlatform">
-      <Resolution>ZPlatform, 1.6.0.19 (Zeugwerk GmbH)</Resolution>
+      <Resolution>ZPlatform, 1.7.29.1 (Zeugwerk GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
 </Project>
