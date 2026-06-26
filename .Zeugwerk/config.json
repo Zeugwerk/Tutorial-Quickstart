@@ -6,33 +6,16 @@
       "name": "Zeugwerk Quickstart",
       "plcs": [
         {
-          "version": "1.6.0.10",
+          "version": "1.8.0.1",
           "distributor-name": "Zeugwerk GmbH",
           "name": "Zeugwerk_Quickstart",
           "title": "Zeugwerk_Quickstart",
           "type": "Application",
-          "frameworks": {
-            "zeugwerk": {
-              "version": "1.6.0.19",
-              "references": [
-                "ZApplication",
-                "ZAux",
-                "ZCore",
-                "ZEquipment",
-                "ZPlatform"
-              ],
-              "repositories": [
-                "https://framework.zeugwerk.dev/Distribution"
-              ],
-              "hide": false,
-              "qualified-only": true
-            }
-          },
           "packages": [
             {
-              "version": "1.7.29.1",
+              "version": "1.8.0.1",
               "name": "ZApplication",
-              "branch": "main",
+              "branch": "release/1.8",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
@@ -42,9 +25,9 @@
               }
             },
             {
-              "version": "1.7.29.1",
+              "version": "1.8.0.1",
               "name": "ZAux",
-              "branch": "main",
+              "branch": "release/1.8",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
@@ -54,9 +37,9 @@
               }
             },
             {
-              "version": "1.7.29.1",
+              "version": "1.8.0.1",
               "name": "ZCore",
-              "branch": "main",
+              "branch": "release/1.8",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
@@ -66,9 +49,9 @@
               }
             },
             {
-              "version": "1.7.29.1",
+              "version": "1.8.0.1",
               "name": "ZEquipment",
-              "branch": "main",
+              "branch": "release/1.8",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
@@ -78,9 +61,9 @@
               }
             },
             {
-              "version": "1.7.29.1",
+              "version": "1.8.0.1",
               "name": "ZPlatform",
-              "branch": "main",
+              "branch": "release/1.8",
               "target": "TC3.1",
               "configuration": "Distribution",
               "distributor-name": "Zeugwerk GmbH",
@@ -95,7 +78,6 @@
               "Tc3_Module=*"
             ]
           },
-          "repositories": [],
           "bindings": {
             "cs": [
               "QuickstartCom",
